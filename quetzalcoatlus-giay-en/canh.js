@@ -26,7 +26,7 @@ const SCENES = [
     fly(-200 + 260 * ts, 820, 420, ts);
     P("pg-huou", 300, FEET, 470, { rot: 0.01 * Math.sin(ts) });
     stand(770, FEET, 470, ts, { left: 1 });
-    tag("AS TALL AS", 120, 330, -0.03, 1, 108);
+    tag("NECK UP: AS TALL AS", 60, 330, -0.03, 1, 78);
     tag("A GIRAFFE", 190, 520, 0.02, 1, 116);
   } },
   { shots: ["1"], draw(ts) {
@@ -57,7 +57,7 @@ const SCENES = [
     if (up < 1) stand(540, FEET + 50 * crouch - 900 * up, 480, ts, { alpha: 1 - up });
     if (up > 0) fly(540 + 300 * sm(2, 4, ts), FEET - 300 - 600 * up, 500 + 500 * up, ts, { alpha: up });
     tag("TAKE-OFF", 260, 380, -0.03, pop(0.3, ts), 100);
-    tag("PUSHED UP WITH ITS ARMS", 70, 540, 0.02, pop(1.6, ts), 56);
+    tag("PUSHED UP WITH ITS ARMS?", 60, 540, 0.02, pop(1.6, ts), 56);
   } },
   { shots: ["kết"], draw(ts) {
     back(ts, 6);
@@ -66,4 +66,4 @@ const SCENES = [
   } },
 ];
 
-start({ plates: PLATES, cuts: CUTS, scenes: SCENES, card: ["Into Deep Time", '<span style="font-size:44px">QUETZALCOATLUS</span>', "TALL AS A GIRAFFE"] });
+start({ plates: PLATES, cuts: CUTS, scenes: SCENES, card: ["Into Deep Time", '<span style="font-size:44px">QUETZALCOATLUS</span>', "10 M WINGS"] });

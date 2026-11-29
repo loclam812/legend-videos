@@ -26,7 +26,7 @@ const SCENES = [
     snake(560 - 25 * ts, 1330, 1080, ts);
     car(195, 1700, 340); car(540, 1700, 340); car(885, 1700, 340);
     tag("AS LONG AS", 110, 330, -0.03, 1, 112);
-    tag("3 CARS", 290, 540, 0.02, 1, 140);
+    tag("~3 CARS", 260, 540, 0.02, 1, 140);
   } },
   { shots: ["1"], draw(ts) {
     back(ts, 5);
@@ -40,7 +40,7 @@ const SCENES = [
     back(ts, 5);
     snake(540 - 15 * ts, 1250, 1000, ts);
     car(540, 1720, 460);
-    tag("OVER 1 TONNE", 120, 380, -0.03, pop(0.4, ts), 104);
+    tag("~1 TONNE", 230, 380, -0.03, pop(0.4, ts), 104);
     tag("A SMALL CAR", 230, 1830, 0.02, pop(2.4, ts), 70);
   } },
   { shots: ["3"], draw(ts) {
@@ -48,15 +48,15 @@ const SCENES = [
     fish(700 - 120 * ts, 1300, 520, ts * 1.4);
     snake(1300 - 170 * ts, 1600, 1080, ts * 1.4);
     reeds(ts);
-    tag("FISH HUNTER", 170, 380, -0.03, pop(0.3, ts), 100);
+    tag("PROBABLY ATE FISH", 90, 380, -0.03, pop(0.3, ts), 80);
   } },
   { shots: ["4"], draw(ts) {
     back(ts, 6);
     rays(900, 0, ts, 0.22);
     snake(560 - 10 * ts, 1450, 1000, ts * 0.6);
     reeds(ts);
-    tag("BIG SNAKES NEED HEAT", 70, 380, -0.03, pop(0.4, ts), 66);
-    tag("HOTTER TROPICS?", 150, 540, 0.02, pop(2.6, ts), 78);
+    tag("HOTTER TROPICS?", 150, 380, -0.03, pop(0.4, ts), 78);
+    tag("SCIENTISTS DISAGREE", 90, 540, 0.02, pop(2.8, ts), 66);
   } },
   { shots: ["kết"], draw(ts) {
     back(ts, 6);
@@ -66,4 +66,4 @@ const SCENES = [
   } },
 ];
 
-start({ plates: PLATES, cuts: CUTS, scenes: SCENES, card: ["Into Deep Time", "TITANOBOA", "3 CARS LONG"] });
+start({ plates: PLATES, cuts: CUTS, scenes: SCENES, card: ["Into Deep Time", "TITANOBOA", "~3 CARS LONG"] });

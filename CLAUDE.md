@@ -40,6 +40,8 @@ it), because no prompt ever removed it.
 | `chuon-chuon-giay-en/`, `cuon-chieu-giay-en/`, `than-da-giay-en/`, `chay-rung-giay-en/`, `ca-map-giay-en/` | Five tall Shorts cut from the 300-million-year video (Meganeura, Arthropleura, coal, wildfires, sharks), 30 to 45 s each: new scripts, the long video's layers copied and laid out again for 1080x1920 | `<folder>.mp4` |
 | `megalodon-dai-giay-en/`, `megalodon-can-giay-en/`, `megalodon-tuyet-chung-giay-en/` | Three Megalodon Shorts (size, bite, extinction), 17 to 27 s, testing a new hook: the animal and the claim are on screen at frame 0, no opening scene | `<folder>.mp4` |
 | `titanoboa-giay-en/`, `quetzalcoatlus-giay-en/`, `dunkleosteus-giay-en/` | Three "real monsters" Shorts in the same hook format, 27 to 29 s; upload texts in `kenh/dang/quai-vat.md` | `<folder>.mp4` |
+| `argentavis-giay-en/`, `deinosuchus-giay-en/`, `paraceratherium-giay-en/` | Three more "real monsters" Shorts in the same hook format; upload texts in `kenh/dang/quai-vat-2.md` | `<folder>.mp4` |
+| `eratosthenes-giay-en/`, `tuoi-trai-dat-giay-en/`, `can-khung-long-giay-en/` | Three "how we know" Shorts (Earth's size, Earth's age, weighing dinosaurs) testing science-history topics; upload texts in `kenh/dang/do-trai-dat.md` | `<folder>.mp4` |
 
 The stories share some layers (skies, sea, ground, hut, King Hùng): the png or jpg is copied into each
 story's `anh/` and its prompt repeated in `anh.js`, so every folder still builds on its own.
@@ -107,7 +109,7 @@ node giay/quay.js <story-folder>         # <story-folder>/<story-folder>.mp4 and
   pale border (draw it enlarged, see `back` in `300-trieu-nam-giay/canh.js`, or draw it by code, as
   `space` does); slim standing puppets are much taller than wide ones at the same width; an animal
   described as prehistoric comes back as a two-legged dinosaur unless the prompt says four legs and
-  "not a dinosaur"; a globe shows today's continents, so `globe` draws hand-sketched outlines instead.
+  "not a dinosaur"; a globe shows today's continents, so `globe` draws hand-sketched outlines instead; the word "rhinoceros" always brings a horn back; a puppet's background sometimes comes back pale pink and keys only halfway, leaving a see-through box: read a background pixel (min(R,B) - G must be over 100) or look at `kiem.jpg`.
 - Science stories state figures, from published estimates named in a comment at the top of each `loi.js`.
   On 2026-11-23 a web search checked every claim in the two science stories and the wording was softened where
   it overstated (the 4.5 km wave was brief, the heated sky is debated, oxygen as the cause of giant insects is a

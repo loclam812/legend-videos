@@ -28,7 +28,7 @@ const SCENES = [
     back(ts, 4);
     bubbles(ts);
     swim("pg-dunk", "dunk", 580 - 40 * ts, 1350, 1060, ts);
-    tag("NO TEETH", 230, 330, -0.03, 1, 120);
+    tag("NO REAL TEETH", 130, 330, -0.03, 1, 104);
     tag("BLADES OF BONE", 90, 540, 0.02, 1, 96);
   } },
   { shots: ["1"], draw(ts) {
@@ -50,8 +50,8 @@ const SCENES = [
     bubbles(ts);
     closeUp(ts, 1);
     sparkles(260, 1250, 160, ts, 10);
-    tag("SELF-SHARPENING", 110, 380, -0.03, pop(0.4, ts), 92);
-    tag("JAW BLADES", 260, 540, 0.02, pop(1.2, ts), 80);
+    tag("SHARP-EDGED", 220, 380, -0.03, pop(0.4, ts), 92);
+    tag("BONE BLADES", 230, 540, 0.02, pop(1.2, ts), 80);
   } },
   { shots: ["4"], draw(ts) {
     back(ts, 6);
@@ -59,8 +59,8 @@ const SCENES = [
     const w = 1500 - 600 * sm(1.6, 3.4, ts);
     swim("pg-dunk", "dunk", 540, 1450, w, ts * 0.6);
     measure(540 - w / 2, 540 + w / 2, 900, sm(0.2, 1.4, ts));
-    tag("~4 M", 360, 420, -0.03, pop(3.4, ts), 150);
-    tag("SHORTER, CHUNKIER", 110, 1700, 0.02, pop(3.8, ts), 76);
+    tag("~3.4 M", 290, 420, -0.03, pop(3.4, ts), 150);
+    tag("SHORTER, BULKIER", 130, 1700, 0.02, pop(3.8, ts), 76);
   } },
   { shots: ["kết"], draw(ts) {
     back(ts, 5);

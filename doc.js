@@ -15,8 +15,9 @@ const out = path.join(root, "xuat", "tieng");
 const keep = path.join(root, "xuat", "giong-luu");
 const tts = path.join(__dirname, ".venv", "bin", "edge-tts");
 // loi.js declares SHOTS and may declare TEMPO, how much faster than the voice's own pace the story is read (1.1 = 10 % faster),
-// and LANG, "vi" unless set
-const { SHOTS, TEMPO, LANG } = new Function(fs.readFileSync(path.join(root, "loi.js"), "utf8") + "\nreturn { SHOTS, TEMPO: typeof TEMPO === \"undefined\" ? 1 : TEMPO, LANG: typeof LANG === \"undefined\" ? \"vi\" : LANG };")();
+// LANG, "vi" unless set, VOICE, the Kokoro voice of an English story (af_heart unless set), and CAST, the Kokoro voice of each
+// speaker of an English story ({ "Mrs Hale": "bf_emma" }); the narrator and anyone unlisted read with VOICE
+const { SHOTS, TEMPO, LANG, VOICE, CAST } = new Function(fs.readFileSync(path.join(root, "loi.js"), "utf8") + "\nreturn { SHOTS, TEMPO: typeof TEMPO === \"undefined\" ? 1 : TEMPO, LANG: typeof LANG === \"undefined\" ? \"vi\" : LANG, VOICE: typeof VOICE === \"undefined\" ? undefined : VOICE, CAST: typeof CAST === \"undefined\" ? {} : CAST };")();
 const PAD = 0.3;
 const NU = "vi-VN-HoaiMyNeural";
 const NAM = "vi-VN-NamMinhNeural";
@@ -38,7 +39,8 @@ const VOICES = {
   "Chim": [NAM, "+25Hz"],
 };
 
-const EN_VOICE = "af_heart";
+const EN_VOICE = VOICE || "af_heart";
+const enVoice = (who) => (who && CAST[who]) || EN_VOICE;
 const KOKORO = path.join(process.env.HOME, "ai-models", "kokoro", "bin", "python");
 
 const args = process.argv.slice(3);
@@ -51,7 +53,7 @@ const sha1 = (s) => crypto.createHash("sha1").update(s).digest("hex");
 const recorded = (label, j) => [".wav", ".m4a", ".mp3"].map((ext) => path.join(root, "thu", `${label}-${j}${ext}`)).find((p) => fs.existsSync(p));
 // kept by voice and wording, not by position: a rerun fetches only what is missing, and inserting a shot cannot shift audio onto the wrong line
 function savedFile(who, text) {
-  if (LANG === "en") return path.join(keep, sha1(`kokoro|${EN_VOICE}|${text}`) + ".mp3");
+  if (LANG === "en") return path.join(keep, sha1(`kokoro|${enVoice(who)}|${text}`) + ".mp3");
   const [voice, pitch] = VOICES[who || ""] || VOICES[""];
   return path.join(keep, sha1(`${voice}|${pitch}|${text}`) + ".mp3");
 }
@@ -69,7 +71,7 @@ function readEnglish() {
   const jobs = new Map();
   SHOTS.forEach((shot) => shot.lines.forEach(([who, text], j) => {
     const saved = savedFile(who, text);
-    if (text && !recorded(shot.label, j) && !fs.existsSync(saved)) jobs.set(saved, [EN_VOICE, text, saved.replace(/\.mp3$/, ".wav")]);
+    if (text && !recorded(shot.label, j) && !fs.existsSync(saved)) jobs.set(saved, [enVoice(who), text, saved.replace(/\.mp3$/, ".wav")]);
   }));
   if (!jobs.size) return;
   if (!fs.existsSync(KOKORO)) throw new Error(`Kokoro venv missing at ${KOKORO}: see Setup in CLAUDE.md`);

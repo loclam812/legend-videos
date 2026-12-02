@@ -124,6 +124,8 @@ const MELODIES = {
     "G4", null, "F4", "D4", "F4", "G4", "A4", null, "G4", "F4", "D4", "C4", "D4", null, null, null],
   run: ["D4", "D4", "F4", "G4", "A4", "G4", "F4", "D4", "D4", "F4", "G4", "A4", "C5", "A4", "G4", "F4",
     "D5", "C5", "A4", "G4", "A4", "G4", "F4", "D4", "F4", "G4", "F4", "D4", "D4", null, "D4", null],
+  dusk: ["D4", null, null, "C4", "A3", null, null, null, "D4", null, "F4", null, "D4", null, null, null,
+    "A3", null, "C4", null, "D4", null, "A3", null, "D4", null, null, null, null, null, null, null],
   deep: ["A4", null, null, "G4", "D4", null, null, null, "F4", null, "G4", null, "A4", null, null, null,
     "C5", null, "A4", null, "G4", null, "F4", null, "D4", null, null, null, null, null, null, null],
 };
@@ -167,6 +169,12 @@ const PIECES = {
   water: { bpm: 56, shift: -3, melody: "deep", lift: 0, drone: 1, db: -6, beat(k, t, level, R, note) {
     if (k % 4 === 0) { put(pad(R[0] * 2, BEAT * 4.5), t, 0.25); put(pad(R[1] * 2, BEAT * 4.5), t, 0.18); }
     if (note) put(harp(N(note), BEAT * 2), t, 0.4);
+  } },
+  // grave, for a mystery: a low minor chord held over a slow heartbeat, a low harp line an octave down
+  night: { bpm: 50, shift: -2, melody: "dusk", lift: 0, drone: 1, db: -4, beat(k, t, level, R, note) {
+    if (k % 4 === 0) { put(pad(R[0] * 2, BEAT * 4.5), t, 0.26); put(pad(R[0] * 2 * 1.1892, BEAT * 4.5), t, 0.16); put(pad(R[1] * 2, BEAT * 4.5), t, 0.14); }
+    if (k % 2 === 0 || level >= 2) { put(drum(62), t, 0.42); put(drum(58), t + BEAT * 0.28, 0.24); }
+    if (note) put(harp(N(note) / 2, BEAT * 2), t, 0.42);
   } },
   // a harp spelling a major chord in eighths, brighter than the rest
   stone: { bpm: 76, shift: -2, melody: "rise", lift: 0, drone: 0.6, root: "F", db: -6, beat(k, t, level, R, note) {

@@ -15,17 +15,42 @@ const dir = path.join(repo, story);
 const mode = process.argv[3];
 const ff = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args]);
 
-const { SHOTS, WIDE, SUBS } = new Function(fs.readFileSync(path.join(dir, "loi.js"), "utf8") + "\nreturn { SHOTS, WIDE: typeof WIDE !== \"undefined\" && WIDE, SUBS: typeof SUBS === \"undefined\" || SUBS };")();
+const { SHOTS, WIDE, SUBS, SFX, VI } = new Function(fs.readFileSync(path.join(dir, "loi.js"), "utf8") + "\nreturn { SHOTS, WIDE: typeof WIDE !== \"undefined\" && WIDE, SUBS: typeof SUBS === \"undefined\" || SUBS, SFX: typeof SFX !== \"undefined\" && SFX, VI: typeof VI === \"undefined\" ? null : VI };")();
 const durs = JSON.parse(fs.readFileSync(path.join(dir, "xuat", "durs.json"), "utf8"));
-const cut = SHOTS.map((s, i) => ({ label: s.label, hot: s.hot || [], lines: s.lines.map(([, text], j) => ({ text, dur: durs[i][j] / 1000 })) }));
+const cut = SHOTS.map((s, i) => ({ label: s.label, hot: s.hot || [], lines: s.lines.map(([who, text], j) => ({ who, text, dur: durs[i][j] / 1000 })) }));
 fs.writeFileSync(path.join(dir, "xuat", "cut.js"), `window.WIDE = ${!!WIDE};\nwindow.SUBS = ${!!SUBS};\nwindow.CUT = ${JSON.stringify(cut)};\n`);
 
 // the subtitle timeline, one cue per sentence, for an editor such as CapCut; the gap and pad match may.js and doc.js
 const stamp = (s) => new Date(Math.round(s * 1000)).toISOString().slice(11, 23).replace(".", ",");
-let at = 0;
-const cues = cut.flatMap((shot) => { const made = shot.lines.map((line) => { const from = at; at += line.dur; return `${stamp(from)} --> ${stamp(at - 0.3)}\n${line.text}`; }); at += 0.5; return made; });
-fs.writeFileSync(path.join(dir, `${story}.srt`), cues.map((cue, i) => `${i + 1}\n${cue}\n`).join("\n"));
+// `const VI = { <shot label>: [sentence, ...] }` in loi.js also writes <story>.vi.srt, a Vietnamese track on the same timeline
+function srt(file, textOf) {
+  let at = 0;
+  const cues = cut.flatMap((shot) => { const made = shot.lines.map((line, j) => { const from = at, text = textOf(shot, line, j); at += line.dur; return text ? `${stamp(from)} --> ${stamp(at - 0.3)}\n${text}` : null; }); at += 0.5; return made; }).filter(Boolean);
+  fs.writeFileSync(file, cues.map((cue, i) => `${i + 1}\n${cue}\n`).join("\n"));
+}
+srt(path.join(dir, `${story}.srt`), (shot, line) => line.text);
+if (VI) srt(path.join(dir, `${story}.vi.srt`), (shot, line, j) => { if (line.text && !(VI[shot.label] || [])[j]) throw new Error(`VI has no line ${j} of shot ${shot.label}`); return line.text && VI[shot.label][j]; });
 if (mode === "srt") process.exit(0);
+
+// `const SFX = true` in loi.js: a short paper pop where each label first shows and a paper swish at each scene change
+// (`const SFX = "swish"` keeps only the swishes),
+// both synthesized here and mixed over am.m4a, so the narration and music files stay as nhac.js wrote them
+function withSfx(sound, pops, swishes) {
+  const x = path.join(dir, "xuat");
+  const pop = path.join(x, "sfx-pop.wav"), swish = path.join(x, "sfx-swish.wav"), out = path.join(x, "am-sfx.m4a");
+  ff(["-f", "lavfi", "-i", "anoisesrc=d=0.09:c=white:a=0.7:r=44100", "-f", "lavfi", "-i", "sine=f=150:d=0.09:r=44100",
+    "-filter_complex", "[0]highpass=f=1800,lowpass=f=7000,afade=t=out:st=0.004:d=0.086[n];[1]afade=t=out:d=0.09,volume=0.8[s];[n][s]amix=inputs=2:normalize=0,volume=0.35", pop]);
+  ff(["-f", "lavfi", "-i", "anoisesrc=d=0.4:c=pink:a=0.6:r=44100",
+    "-af", "bandpass=f=1100:w=900,afade=t=in:d=0.12,afade=t=out:st=0.16:d=0.24,volume=0.3", swish]);
+  const pts = pops.filter((t) => t >= 0), sws = swishes.map((t) => Math.max(0, t - 0.12));
+  if (!pts.length && !sws.length) return sound;
+  const ms = (t) => Math.round(t * 1000);
+  const split = (src, name, times) => (times.length ? [`[${src}]asplit=${times.length}${times.map((_, i) => `[${name}${i}]`).join("")}`, ...times.map((t, i) => `[${name}${i}]adelay=${ms(t)}:all=1[${name}d${i}]`)] : []);
+  const ins = [...pts.map((_, i) => `[pd${i}]`), ...sws.map((_, i) => `[wd${i}]`)];
+  const graph = [...split(1, "p", pts), ...split(2, "w", sws), `[0]${ins.join("")}amix=inputs=${ins.length + 1}:normalize=0:duration=first[m]`].join(";");
+  ff(["-i", sound, "-i", pop, "-i", swish, "-filter_complex", graph, "-map", "[m]", "-c:a", "aac", "-b:a", "192k", out]);
+  return out;
+}
 
 (async () => {
   const server = spawn("python3", ["-m", "http.server", String(PORT), "--bind", "127.0.0.1"], { cwd: repo, stdio: "ignore" });
@@ -62,8 +87,10 @@ if (mode === "srt") process.exit(0);
       for (let i = 0; i < count; i++) await shot(i / FPS, name(i));
       console.log(`rendered ${count} frames in ${((Date.now() - started) / 1000).toFixed(0)}s`);
       const out = path.join(dir, `${story}.mp4`);
+      let sound = path.join(dir, "xuat", "am.m4a");
+      if (SFX) sound = withSfx(sound, SFX === "swish" ? [] : await page.evaluate("[...window.CUES.values()]"), await page.evaluate("window.SCENE_STARTS"));
       // crf 21: paper grain is expensive to encode, and 18 made a 100 s short weigh 180 MB
-      ff(["-framerate", String(FPS), "-i", path.join(frames, "%04d.jpg"), "-i", path.join(dir, "xuat", "am.m4a"), "-map", "0:v", "-map", "1:a",
+      ff(["-framerate", String(FPS), "-i", path.join(frames, "%04d.jpg"), "-i", sound, "-map", "0:v", "-map", "1:a",
         "-c:v", "libx264", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-af", "apad", "-t", String(total), "-movflags", "+faststart", out]);
       console.log(out);
     }

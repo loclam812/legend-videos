@@ -65,8 +65,12 @@ function sea(name, x, top, w, { flip = 0, alpha = 1, deep = "#1c3a66" } = {}) {
   out.save(); out.globalAlpha = alpha; out.fillStyle = deep; out.fillRect(0, top + h - 4, OW, OH); out.restore();
   P(name, x, top + h, w, { flip, alpha });
 }
+const CUES = (window.CUES = new Map());
 function tag(text, x, y, rot = 0, k = 1, size = 34) {
   if (k <= 0) return;
+  // the first frame a label shows is a sound cue: quay.js puts a paper pop there when loi.js sets `const SFX = true`
+  const key = `${window.SHOT_N}|${text}`;
+  if (!CUES.has(key)) CUES.set(key, window.NOW);
   out.save();
   out.translate(x, y); out.rotate(rot); out.scale(k, k);
   out.font = `800 ${size}px "Avenir Next", "Helvetica Neue", Arial, sans-serif`;
@@ -235,6 +239,7 @@ function start({ plates, cuts, scenes, card }) {
     return shot;
   });
   window.TOTAL = at + 1.5;
+  window.SCENE_STARTS = SHOTS.filter((s) => s.i === 0 && s.t0 > 0).map((s) => s.t0);
   window.STARTS = SHOTS.map((s) => [s.label, s.t0, s.len]);
 
   const grain = Object.assign(document.createElement("canvas"), { width: 270, height: 480 });
@@ -244,6 +249,7 @@ function start({ plates, cuts, scenes, card }) {
     let n = SHOTS.findIndex((s) => t < s.t0 + s.len);
     if (n < 0) n = SHOTS.length - 1;
     const shot = SHOTS[n], u = Math.min(t - shot.t0, shot.len);
+    window.NOW = t; window.SHOT_N = n;
     out.fillStyle = "#1a0d06"; out.fillRect(0, 0, OW, OH);
     const line = shot.lineAt.findLastIndex((from) => u >= from);
     shot.scene.draw(shot.t0 + u - shot.scene.t0, shot.i, u, line, u - shot.lineAt[line]);

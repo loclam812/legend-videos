@@ -20,3 +20,5 @@ giong-thu/
 **/xuat/khung/
 *.srt
 content.json
+**/xuat/am-sfx.m4a
+**/xuat/sfx-*.wav

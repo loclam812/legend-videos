@@ -42,6 +42,11 @@ it), because no prompt ever removed it.
 | `titanoboa-giay-en/`, `quetzalcoatlus-giay-en/`, `dunkleosteus-giay-en/` | Three "real monsters" Shorts in the same hook format, 27 to 29 s; upload texts in `kenh/dang/quai-vat.md` | `<folder>.mp4` |
 | `argentavis-giay-en/`, `deinosuchus-giay-en/`, `paraceratherium-giay-en/` | Three more "real monsters" Shorts in the same hook format; upload texts in `kenh/dang/quai-vat-2.md` | `<folder>.mp4` |
 | `eratosthenes-giay-en/`, `tuoi-trai-dat-giay-en/`, `can-khung-long-giay-en/` | Three "how we know" Shorts (Earth's size, Earth's age, weighing dinosaurs) testing science-history topics; upload texts in `kenh/dang/do-trai-dat.md` | `<folder>.mp4` |
+| `megalodon-tuyet-chung-ngan-giay-en/` | A 20 s test cut of the Megalodon extinction Short: four lines, the camera pushing in from frame 0, captions (`SUBS = true`) and sound effects (`SFX = true`), to compare with the 27 s original | `<folder>.mp4` |
+| `helicoprion-giay-en/` | A 23 s mystery-format test (question at frame 0, wrong answers, the CT answer) with captions and sound effects; the tooth whorl is drawn by code because the model drew a closed ring; upload texts for both tests in `kenh/dang/thu-nghiem.md` | `<folder>.mp4` |
+| `tai-ham-giay-en/`, `da-ga-giay-en/`, `nac-cut-giay-en/`, `duoi-giay-en/`, `co-tai-giay-en/`, `vay-ca-giay-en/`, `ruot-thua-giay-en/`, `nam-tay-giay-en/`, `diem-mu-giay-en/` | Nine "your body is a fossil" topic tests (ear bones, goosebumps, hiccups, the embryonic tail, the ear muscles, Tiktaalik's fin, the appendix, the grasp reflex, the blind spot), about 20 s each, mystery format with captions and sound effects; the bones, skin, glottis, embryo, DNA, gut, ultrasound and eye are drawn by code; upload texts in `kenh/dang/co-the.md` | `<folder>.mp4` |
+| `mat-dien-giay-en/` | "The Blackout at Gull House", a fictional whodunit test (wide, 3.5 minutes, film-noir paper look): every clue shown, a pause shot asking for the answer, then the solution; the candles, wax, empty frame and rolled canvas were first drawn by code, but a viewer found the flat shapes fake and the scenes too still, so they are generated paper pieces and light, smoke, entrances and talking puppets move every scene; each speaker has its own Kokoro voice (`CAST`); upload text in `kenh/dang/trinh-tham.md` | `mat-dien-giay-en.mp4` |
+| `tau-dem-giay-en/`, `quan-tuyet-giay-en/` | Two more fictional whodunits in the same look and format (the night-train pearls; the snowbound inn), stocking a separate mystery channel the user plans; the bow's paper band, the record, the footprints in the snow and the puddle are drawn by code because each solution rests on them; upload texts in `kenh/dang/trinh-tham.md` | `<folder>.mp4` |
 
 The stories share some layers (skies, sea, ground, hut, King Hùng): the png or jpg is copied into each
 story's `anh/` and its prompt repeated in `anh.js`, so every folder still builds on its own.
@@ -53,6 +58,10 @@ A paper-cut story folder holds three files and `anh/`; the engine is shared in `
   labelled `kết` and shows the title card. `const SUBS = false` burns in no subtitles and leaves only the paper labels on things in the picture (the
   user asked for that on the science stories). `const LANG = "en"` makes it an English story (see Narration);
   an English cut is its own `-en` folder with copies of `anh/`, `anh.js` and `canh.js`, its labels and title card in English.
+  `const SFX = true` makes `giay/quay.js` mix a synthesized paper pop where each `tag` first shows and a paper swish at each
+  scene change over `xuat/am.m4a` (into `xuat/am-sfx.m4a`); stories without it sound as before. `const SFX = "swish"` keeps only the scene swishes (the user found the pops too much in the long mystery).
+  `const VI = { <shot label>: [sentence, ...] }` makes `giay/quay.js` also write `<folder>.vi.srt`, Vietnamese subtitles on the English timeline, for YouTube's subtitle track. The cue times come from
+  `window.CUES` and `window.SCENE_STARTS` in `giay/may.js`. Claude cannot hear: the levels are a guess for the user to judge.
   `const WIDE = true` in this file makes the story 1920x1080
   instead of 1080x1920: a long video, several sentences per shot, subtitles along the bottom.
 - `anh.js`: the layers, built with `plate` (full-frame backdrop, stored as jpg), `prop` and `puppet`
@@ -98,7 +107,7 @@ node giay/quay.js <story-folder>         # <story-folder>/<story-folder>.mp4 and
   being fetched, write estimated lengths there (about `1100 + 62 * letters` ms per line); `doc.js`
   overwrites the file when it finishes.
 - `giay/nhac.js` plays one unbroken pentatonic piece and only adds or drops layers with the mood. `const MUSIC = "<piece>"` in
-  `loi.js` picks one of its `PIECES` (`song`, the default, and `air`, `earth`, `fire`, `water`, `stone`: each its own instruments, tempo, key and melody), so Shorts posted day after day do not share one tune (the user asked on 2026-11-25).
+  `loi.js` picks one of its `PIECES` (`song`, the default, and `air`, `earth`, `fire`, `water`, `stone`, and `night`, grave, for the mystery: each its own instruments, tempo, key and melody), so Shorts posted day after day do not share one tune (the user asked on 2026-11-25).
   The root `nhac.js` restarts a random melody at every mood change, which sounds harsh in a cut of
   short shots, and the user disliked it.
 - `giay/quay.js` steps the page frame by frame (`window.renderAt(seconds)`), so no frame is dropped.
@@ -167,8 +176,10 @@ each character with its own pitch in the `VOICES` table of `doc.js`.
 - **edge-tts may not be licensed for monetised videos.** Microsoft staff say commercial use of these voices
   without a paid Azure Speech resource may breach its terms. A story meant to earn money uses Kokoro or the
   user's own voice.
-- A story with `const LANG = "en"` is read by Kokoro (`giay/doc_en.py`, voice `EN_VOICE` in `doc.js`, now
-  `af_heart`) in one run on this machine, offline after the first run downloads the model, cached in `xuat/giong-luu/` like the online voices.
+- A story with `const LANG = "en"` is read by Kokoro (`giay/doc_en.py`, voice `EN_VOICE` in `doc.js`, `af_heart` unless the
+  story's `loi.js` sets `const VOICE`) in one run on this machine, offline after the first run downloads the model, cached in `xuat/giong-luu/` like the online voices.
+  On 2026-11-30 the user accepted `af_heart` and `bm_george` and rejected `am_michael`.
+  `const CAST = { "Mrs Hale": "bf_emma" }` in `loi.js` gives a speaker of an English story its own Kokoro voice; the narrator and anyone unlisted read with `VOICE`.
 - A recording of the user's own at `<story-folder>/thu/<shot label>-<line index>.wav` (or `.m4a`, `.mp3`)
   replaces that line, in any language, and is not sped up by `TEMPO`. Rerun `doc.js`, `giay/nhac.js` and
   `giay/quay.js` after adding one.

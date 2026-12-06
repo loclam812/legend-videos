@@ -1,0 +1,93 @@
+# Draft: the next "Your body is a fossil" batch (2026-12-06, not built)
+
+Six scripts in the series format (hook, two lines, closing line; mystery format, captions and sound effects), to build only if
+the 2026-12-07/08 Shorts confirm the topic (Facebook 3-second views above about 30 % for most of the batch).
+Two research agents checked eight candidate topics on 2026-12-06. PubMed and PMC blocked them, so most sources were read as
+abstracts, search summaries or Wikipedia/UNSW Embryology pages; only Brawand 2008 was read in full. Each script lists what
+still needs a primary-source check before it is recorded. Ranked by how solid the sources are.
+
+## 1. Egg-yolk genes (strongest)
+
+    Your DNA still carries broken egg-yolk genes.
+    Birds, reptiles and fish use these genes to fill their eggs with yolk.
+    Once early mammals fed their young with milk, the yolk genes may have stopped mattering, and broke.
+    The egg-laying platypus still has one that works. You only have the broken pieces.
+
+Source: Brawand, D., Wahli, W. & Kaessmann, H. (2008), "Loss of egg yolk genes in mammals and the origin of lactation and
+placentation", PLoS Biology 6(3): e63 (PMC2267819, read in full, rechecked 2026-12-06): "a few VIT pseudogenic coding sequence
+remnants (mainly from VIT1 and VIT3)" in the human genome; monotremes "retained a functional vitellogenin gene"; caseins appeared
+about 200 to 310 million years ago, and the data are "compatible with the hypothesis" that milk made yolk redundant, hence
+"may have". Verified.
+Do not say: humans can make yolk; milk is yolk.
+
+## 2. Vitamin C
+
+    Most animals make their own vitamin C. You can't.
+    The gene that makes it is still in your DNA, but it is broken.
+    Monkeys and apes carry the same broken copy. It broke in a shared ancestor more than 60 million years ago.
+    Guinea pigs and some bats broke theirs too, so they also need it from food.
+
+Sources: Drouin, G., Godin, J.-R. & Pagé, B. (2011), "The genetics of vitamin C loss in vertebrates", Current Genomics 12
+(PMC3145266, read in full on 2026-12-06): vitamin C "is synthesized by the large majority of vertebrate and invertebrate
+species"; the GLO gene of anthropoid primates "has lost seven of the twelve exons"; teleost fishes, guinea pigs and some bats
+and passerine birds lost it too; the losses "are unrelated to the diet" and look neutral. Lachapelle, M. Y. & Drouin, G. (2011),
+Genetica (abstract): inactivation about 61 million years ago for the primate gene; other estimates run to about 70, so "more
+than 60". Verified. Do not say: we lost it because we ate fruit; all primates lack it (lemurs and lorises make it).
+
+## 3. The recurrent laryngeal nerve
+
+    A nerve in your neck takes a detour through your chest.
+    It runs down past your voice box, loops under a big artery near your heart, then climbs back up.
+    It forms in the early embryo, before there is a neck. As the heart moves down into the chest, the nerve is dragged along.
+    Every four-limbed animal shares this route. In the largest giraffes, the path is nearly 5 m long.
+
+Source: Wedel, M. J. (2012), "A monument of inefficiency: the presumed course of the recurrent laryngeal nerve in sauropod
+dinosaurs", Acta Palaeontologica Polonica 57(2): 251-256 (PDF read in full on 2026-12-06): the nerves "develop caudal to the
+aortic arches early in embryonic development... As the heart and its great vessels descend into the thorax, the RLNs are
+dragged along"; the course "is shared by all extant tetrapods"; giraffe necks reach 2.4 m and the brainstem-to-larynx path
+"approaches 5 m in the largest individuals". Verified. The paper says nothing about fish ancestors, so the script does not
+either. Do not use the popular "4.6 m / 15 ft" (no primary source found).
+
+## 4. The pharyngeal arches
+
+    Every human embryo grows the same neck ridges that hold up gills in fish.
+    About a month after conception, a row of ridges forms in the neck.
+    In fish, these ridges grow into the bars that support the gills.
+    In you, they became your jaw, tiny ear bones and parts of your voice box.
+
+Source: UNSW Embryology (Hill, M. A.), pharyngeal arch development, citing standard embryology texts: arches 1, 2, 3, 4 and 6
+form at about week 4 after fertilisation; arch 1 gives the jaw, malleus and incus, arch 2 the stapes and part of the hyoid,
+arches 4 and 6 the laryngeal cartilages.
+Check: one embryology textbook or review for the week and the derivatives. Never say humans have gills or gill slits.
+The ear bones are only a clause here, because "Two Bones in Your Ear Used to Be a Jaw" is already published.
+
+## 5. The third eyelid (plica semilunaris)
+
+    That pink fold in the corner of your eye is a leftover eyelid.
+    Birds, reptiles and some mammals have a third eyelid that sweeps sideways across the eye.
+    In us it shrank to that small fold. It no longer sweeps across the eye.
+    Darwin listed it among the leftovers in the human body.
+
+Sources: standard anatomy (the plica semilunaris is the remnant of the nictitating membrane); Darwin, C. (1871), The Descent of
+Man, ch. 1.
+Check: the Darwin passage, and a primary anatomy source. Do not say it is useless (a case report suggests immune tissue), and
+make no claim about which primates have one (sources conflict).
+
+## 6. Palmaris longus
+
+    Press your thumb to your little finger and bend your wrist. Do you see a tendon?
+    That is the palmaris longus. On average, roughly one in five people have none.
+    Missing it makes little or no difference to grip. Surgeons often borrow it for repairs.
+    Gibbons and orangutans always have it. One idea is that it mattered more to climbing ancestors.
+
+Sources: pooled analyses of palmaris longus absence (about 20 % overall, from a few percent to over half by population and test);
+reviews finding no significant effect on grip or pinch strength; a primate morphometric study (PMC4016873: always present in
+gibbons and orangutans).
+Check: name the meta-analysis and the primate paper, and read both. Do not say its absence is "evolution in progress".
+
+## Reserves (weaker)
+
+- Wisdom teeth: von Cramon-Taubadel, N. (2011), PNAS links jaw shape to diet; the link to impacted wisdom teeth is an inference,
+  and "about one in five never grow one" (Carter & Worthington 2015, about 22.6 %) was seen only second-hand.
+- Lanugo: the facts are solid (appears about 16 weeks, usually shed at about 33 to 36 weeks), but "a leftover of ancestral fur"
+  was found in no source, so the fossil angle is thin.

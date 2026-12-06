@@ -3,7 +3,7 @@
 Three Shorts testing a new topic: something every viewer does, explained by the deep past. Same options as the format tests in
 `thu-nghiem.md`: captions, sound effects, mystery format, about 20 s each. Schedule (chosen 2026-12-02): tai-ham 5/12 12:00, da-ga 6/12 12:00, nac-cut 7/12 12:00, duoi 7/12 19:00,
 co-tai 8/12 12:00, vay-ca 8/12 19:00, ruot-thua 9/12 12:00, nam-tay 9/12 19:00, diem-mu 10/12 12:00 (UTC+7).
-On YouTube all but diem-mu were scheduled on 2026-12-02; diem-mu hit YouTube's daily upload limit and still needs uploading.
+On YouTube eight were scheduled on 2026-12-02; diem-mu hit the daily upload limit and was scheduled on 2026-12-03.
 All nine are scheduled on Facebook at the same slots (2026-12-02).
 Post each as a YouTube Short (title ends in #shorts) and a Facebook Reel (the caption line).
 

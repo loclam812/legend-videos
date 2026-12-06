@@ -3,6 +3,7 @@
 Figures checked on 2026-11-28: the Argentavis paper was read in full; for Deinosuchus the publisher's press release was read (the paper itself would not load); for Paraceratherium the Fortelius & Kappelman abstract, Wikipedia and National Geographic were read (the papers are paywalled).
 The same frame-zero hook format as `quai-vat.md`, on three new animals.
 Post each as a YouTube Short (title ends in #shorts) and a Facebook Reel (the caption line).
+Argentavis went up on 2026-12-03 19:00. Deinosuchus (10/12 19:00) and Paraceratherium (11/12 12:00, UTC+7) were scheduled on YouTube and Facebook on 2026-12-06.
 
 Every description ends with:
 

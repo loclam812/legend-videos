@@ -56,7 +56,10 @@ always plays white. The challenger castled with that king, then licked his thumb
 ## Built: The Last Light at Gannet Rock (2026-12-08)
 
 `hai-dang-giay-en/hai-dang-giay-en.mp4`, wide, 3 min 28 s, fictional, with `.srt` and `.vi.srt` (Vietnamese) subtitle files.
-The user approved the video on 2026-12-08. Not posted yet; which channel it goes on is still open.
+The user approved the video on 2026-12-08. Uploaded to The Vance Cases (`kenh/vance-cases/`) on 2026-12-08 as
+https://youtu.be/SbK0qLtkUwg, scheduled public for 2026-12-11 19:00 GMT+7, with English and Vietnamese subtitles, not made for
+kids, altered-content answer "No" (chosen by the user: stylised fiction, AI use stated in the description). The pinned
+comment can only be posted once it is public.
 
 **Title:** Can You Solve It? The Last Light at Gannet Rock | A Mystery Puzzle
 
@@ -76,7 +79,8 @@ by code; voices are synthetic (Kokoro).
 ## Built: The Bride Who Never Came Out (2026-12-08)
 
 `co-dau-giay-en/co-dau-giay-en.mp4`, wide, 3 min 31 s, fictional, with `.srt` and `.vi.srt` (Vietnamese) subtitle files.
-Not posted yet. Inspector Vance's second case; post it after Gannet Rock.
+Inspector Vance's second case. Uploaded to The Vance Cases on 2026-12-08 as https://youtu.be/vVtYzlto_L0, scheduled public
+for 2026-12-12 19:00 GMT+7, with English and Vietnamese subtitles; altered-content answer "No", chosen by the user.
 
 **Title:** Can You Solve It? The Bride Who Never Came Out | A Mystery Puzzle
 
@@ -96,7 +100,8 @@ by code; voices are synthetic (Kokoro).
 ## Built: Checkmate for the Wrong Man (2026-12-08)
 
 `co-vua-giay-en/co-vua-giay-en.mp4`, wide, about 3.5 minutes, fictional, with `.srt` and `.vi.srt` (Vietnamese) subtitle files.
-Not posted yet. Inspector Vance's third case. Unlike the premise above, the challenger survives, and no poison is named.
+Inspector Vance's third case. Uploaded to The Vance Cases on 2026-12-08 as https://youtu.be/RE4r4hcXqsI, scheduled public
+for 2026-12-13 19:00 GMT+7, with English and Vietnamese subtitles; altered-content answer "No", chosen by the user. Unlike the premise above, the challenger survives, and no poison is named.
 
 **Title:** Can You Solve It? Checkmate for the Wrong Man | A Mystery Puzzle
 

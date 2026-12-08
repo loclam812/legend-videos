@@ -72,3 +72,23 @@ by code; voices are synthetic (Kokoro).
 **Tags:** mystery, whodunit, locked room mystery, detective puzzle, can you solve it, logic puzzle, lighthouse mystery
 
 **Pinned comment:** The watch says 9:14. Do you believe it? Reply with your answer before you watch the solution.
+
+## Built: The Bride Who Never Came Out (2026-12-08)
+
+`co-dau-giay-en/co-dau-giay-en.mp4`, wide, 3 min 31 s, fictional, with `.srt` and `.vi.srt` (Vietnamese) subtitle files.
+Not posted yet. Inspector Vance's second case; post it after Gannet Rock.
+
+**Title:** Can You Solve It? The Bride Who Never Came Out | A Mystery Puzzle
+
+**Description:**
+
+An hour before her wedding, the bride walks into the library. Six guests are watching the only door. Ten minutes later her
+bridesmaid comes out alone, and the bride is gone. Inspector Ada Vance has every clue, and so do you. Pause before the answer
+and tell us in the comments: what happened to the bride, and who helped her?
+
+This story and its characters are fictional. Paper layers generated with a local AI image model (FLUX.2 klein) and animated
+by code; voices are synthetic (Kokoro).
+
+**Tags:** mystery, whodunit, disappearance mystery, detective puzzle, can you solve it, logic puzzle, wedding mystery
+
+**Pinned comment:** Look closely at the photograph. Reply with your answer before you watch the solution.

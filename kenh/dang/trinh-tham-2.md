@@ -92,3 +92,23 @@ by code; voices are synthetic (Kokoro).
 **Tags:** mystery, whodunit, disappearance mystery, detective puzzle, can you solve it, logic puzzle, wedding mystery
 
 **Pinned comment:** Look closely at the photograph. Reply with your answer before you watch the solution.
+
+## Built: Checkmate for the Wrong Man (2026-12-08)
+
+`co-vua-giay-en/co-vua-giay-en.mp4`, wide, about 3.5 minutes, fictional, with `.srt` and `.vi.srt` (Vietnamese) subtitle files.
+Not posted yet. Inspector Vance's third case. Unlike the premise above, the challenger survives, and no poison is named.
+
+**Title:** Can You Solve It? Checkmate for the Wrong Man | A Mystery Puzzle
+
+**Description:**
+
+Two men sit down to play chess for the club title. Twenty moves later, the young challenger collapses at the board, and
+his glass is clean. Inspector Ada Vance has every clue, and so do you. Pause before the answer and tell us in the
+comments: who poisoned him, and who was the poison really meant for?
+
+This story and its characters are fictional. Paper layers generated with a local AI image model (FLUX.2 klein) and animated
+by code; voices are synthetic (Kokoro).
+
+**Tags:** mystery, whodunit, chess mystery, detective puzzle, can you solve it, logic puzzle, poison mystery
+
+**Pinned comment:** Look at the wall of photographs. Reply with your answer before you watch the solution.

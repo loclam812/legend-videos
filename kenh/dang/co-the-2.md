@@ -91,3 +91,28 @@ Check: name the meta-analysis and the primate paper, and read both. Do not say i
   and "about one in five never grow one" (Carter & Worthington 2015, about 22.6 %) was seen only second-hand.
 - Lanugo: the facts are solid (appears about 16 weeks, usually shed at about 33 to 36 weeks), but "a leftover of ancestral fur"
   was found in no source, so the fossil angle is thin.
+
+## Upload texts for the three built Shorts (2026-12-07)
+
+Schedule (UTC+7): trung 11/12 19:00, vitamin-c 12/12 12:00, than-kinh 12/12 19:00. Post each as a YouTube Short (title ends in
+#shorts) and a Facebook Reel (the caption line). Every description ends with:
+
+    Paper layers generated with a local AI image model (FLUX.2 klein) and animated by code; narration is a synthetic voice (Kokoro). Script and figures checked by the channel.
+
+### trung-giay-en.mp4 (22 s)
+
+    Title:   Your DNA Still Has Broken Egg-Yolk Genes #shorts
+    Caption: Birds, reptiles and fish use vitellogenin genes to make egg yolk. We carry only broken remnants of them; the egg-laying platypus still has a working one. #evolution #dna #biology #science
+    Source:  Brawand, D., Wahli, W. & Kaessmann, H. (2008), "Loss of egg yolk genes in mammals and the origin of lactation and placentation", PLoS Biology 6(3): e63.
+
+### vitamin-c-giay-en.mp4 (23 s)
+
+    Title:   Why Can't You Make Your Own Vitamin C? #shorts
+    Caption: Most animals make their own vitamin C. Our gene for it is broken, and monkeys and apes carry the same broken copy: it broke more than 60 million years ago. #vitaminc #evolution #dna #science
+    Source:  Drouin, G., Godin, J.-R. & Pagé, B. (2011), "The genetics of vitamin C loss in vertebrates", Current Genomics 12; Lachapelle, M. Y. & Drouin, G. (2011), "Inactivation dates of the human and guinea pig vitamin C genes", Genetica.
+
+### than-kinh-giay-en.mp4 (27 s)
+
+    Title:   This Nerve Takes a Detour Through Your Chest #shorts
+    Caption: The recurrent laryngeal nerve loops under a big artery near your heart before it reaches your voice box. It forms before there is a neck, and in the largest giraffes the path approaches 5 m. #anatomy #evolution #giraffe #science
+    Source:  Wedel, M. J. (2012), "A monument of inefficiency: the presumed course of the recurrent laryngeal nerve in sauropod dinosaurs", Acta Palaeontologica Polonica 57(2): 251-256.

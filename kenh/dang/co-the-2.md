@@ -94,7 +94,10 @@ Check: name the meta-analysis and the primate paper, and read both. Do not say i
 
 ## Upload texts for the three built Shorts (2026-12-07)
 
-Schedule (UTC+7): trung 11/12 19:00, vitamin-c 12/12 12:00, than-kinh 12/12 19:00. Post each as a YouTube Short (title ends in
+Schedule (UTC+7): trung 11/12 19:00, vitamin-c 12/12 12:00, than-kinh 12/12 19:00. All three were scheduled on 2026-12-09 on
+YouTube (shorts/yu797VkcjPY, 9fwHt4tFSvU, HJ9a9nUC4Jg) and as Facebook Reels, altered-content answer "No". The browser tool uploads
+at most 10 MB, so `xuat/<name>-tai-len.mp4` is a 2.6 Mbit/s re-encode of each (ignored by git) for YouTube; Facebook's reel
+composer has no file input, so the user picks the file there. Post each as a YouTube Short (title ends in
 #shorts) and a Facebook Reel (the caption line). Every description ends with:
 
     Paper layers generated with a local AI image model (FLUX.2 klein) and animated by code; narration is a synthetic voice (Kokoro). Script and figures checked by the channel.
@@ -116,3 +119,38 @@ Schedule (UTC+7): trung 11/12 19:00, vitamin-c 12/12 12:00, than-kinh 12/12 19:0
     Title:   This Nerve Takes a Detour Through Your Chest #shorts
     Caption: The recurrent laryngeal nerve loops under a big artery near your heart before it reaches your voice box. It forms before there is a neck, and in the largest giraffes the path approaches 5 m. #anatomy #evolution #giraffe #science
     Source:  Wedel, M. J. (2012), "A monument of inefficiency: the presumed course of the recurrent laryngeal nerve in sauropod dinosaurs", Acta Palaeontologica Polonica 57(2): 251-256.
+
+## Titles and captions changed on 2026-12-09
+
+YouTube Analytics (28 days to 2026-12-07) showed 81.7 % of Shorts views from YouTube search and only 15.3 % from the Shorts
+feed, so the titles of every Short not yet out, and of Tiktaalik, now open with the searchable subject: "Recurrent Laryngeal
+Nerve: ...", "Vitamin C: Why Can't Humans Make Their Own?", "Egg-Yolk Genes: Your DNA Still Has Broken Copies",
+"Paraceratherium: ...", "Deinosuchus: The Crocodile That Ate Dinosaurs", "Blind Spot: ...", "Grasp Reflex: ...",
+"Appendix: Is It Really Useless?", "Tiktaalik: ...". On Facebook, each scheduled reel's caption now ends with a question
+before the hashtags ("Do you still have yours?", "Did you know guinea pigs share our problem?", ...) to invite real
+comments. No video was re-uploaded.
+
+## Upload texts for the next three Shorts (2026-12-10)
+
+Schedule (UTC+7): gan-tay 13/12 19:00, mi-mat 14/12 19:00, mosasaurus 15/12 19:00, on YouTube and as Facebook Reels,
+altered-content answer "No". Mosasaurus and gan-tay are over 10 MB, so their YouTube uploads are `xuat/<name>-tai-len.mp4`
+(the 2.6 Mbit/s re-encode above); mi-mat (8.8 MB) is uploaded as built. Titles open with the searchable subject, and each
+Facebook caption ends with a question before the hashtags. Every description ends with the AI line above.
+
+### gan-tay-giay-en.mp4 (27 s)
+
+    Title:   Palmaris Longus: Do You Have This Tendon? #shorts
+    Caption: Press your thumb to your little finger and bend your wrist. About one in five people have no palmaris longus tendon, and grip strength barely changes without it. Gibbons and orangutans always have one. Do you see yours? #anatomy #evolution #humanbody #science
+    Source:  Yammine, K. (2013), "Clinical prevalence of palmaris longus agenesis: a systematic review and meta-analysis", Clinical Anatomy 26(6); Sebastin, S. J. et al. (2005), "Does the absence of the palmaris longus affect grip and pinch strength?", J. Hand Surg. (Br.) 30(4); Aversi-Ferreira, R. A. et al. (2014), BioMed Research International, PMC4016873.
+
+### mi-mat-giay-en.mp4 (23 s)
+
+    Title:   Third Eyelid: You Still Have a Leftover One #shorts
+    Caption: The small pink fold in the inner corner of your eye, the plica semilunaris, is what is left of a third eyelid. In birds and many reptiles it still sweeps sideways across the eye. Darwin listed it among our leftovers. Can you find yours in a mirror? #anatomy #evolution #eye #science
+    Source:  Darwin, C., The Descent of Man (2nd ed., 1874), p. 17; Heralgi, M. M. et al. (2017), on the plica semilunaris, quoting Owen (1866).
+
+### mosasaurus-giay-en.mp4 (27 s)
+
+    Title:   Mosasaurus: As Long as a School Bus, and Not a Dinosaur #shorts
+    Caption: Mosasaurus was a giant sea lizard, related to today's lizards and snakes, not a dinosaur. Fossil stomachs of mosasaurs hold fish and sea turtles, and their young were likely born at sea. The last ones died out 66 million years ago. Would you swim in its sea? #mosasaurus #prehistoric #paleontology #science
+    Source:  Grigoriev, D. W. (2014), Proc. Zool. Inst. RAS 318(2); Simões, T. R. et al. (2017), PLoS ONE; Field, D. J. et al. (2015), Palaeontology 58(3); Mishoulam, J. G. (2016), GSA abstract, doi:10.1130/abs/2016AM-284148; Yamashita, M. et al. (2015), PLoS ONE.

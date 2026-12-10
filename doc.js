@@ -3,6 +3,8 @@
 // and sometimes refuse a request; "nam" makes Nam Minh the narrator and the voice of anyone unlisted instead of Hoài My;
 // "say" uses the built-in macOS voice instead, which never fails but is one voice for everyone (so "nam" means nothing with it).
 // A story whose loi.js sets LANG = "en" is read by Kokoro-82M on this machine instead (see giay/doc_en.py); "nam" means nothing there.
+// A Vietnamese story whose loi.js sets VIENEU = { "": "<narrator>", "<speaker>": "<voice>" } is read by VieNeu-TTS on this machine
+// instead (see giay/doc_vi.py), with the named preset voices; unlisted speakers read with the "" voice and "nam" means nothing.
 // A recording of your own at <project-folder>/thu/<shot label>-<line index>.wav (or .m4a, .mp3) replaces that line's voice.
 // A line written as [who, "", milliseconds] is a silent pause of that length (title cards).
 const fs = require("fs");
@@ -17,7 +19,7 @@ const tts = path.join(__dirname, ".venv", "bin", "edge-tts");
 // loi.js declares SHOTS and may declare TEMPO, how much faster than the voice's own pace the story is read (1.1 = 10 % faster),
 // LANG, "vi" unless set, VOICE, the Kokoro voice of an English story (af_heart unless set), and CAST, the Kokoro voice of each
 // speaker of an English story ({ "Mrs Hale": "bf_emma" }); the narrator and anyone unlisted read with VOICE
-const { SHOTS, TEMPO, LANG, VOICE, CAST } = new Function(fs.readFileSync(path.join(root, "loi.js"), "utf8") + "\nreturn { SHOTS, TEMPO: typeof TEMPO === \"undefined\" ? 1 : TEMPO, LANG: typeof LANG === \"undefined\" ? \"vi\" : LANG, VOICE: typeof VOICE === \"undefined\" ? undefined : VOICE, CAST: typeof CAST === \"undefined\" ? {} : CAST };")();
+const { SHOTS, TEMPO, LANG, VOICE, CAST, VIENEU } = new Function(fs.readFileSync(path.join(root, "loi.js"), "utf8") + "\nreturn { SHOTS, TEMPO: typeof TEMPO === \"undefined\" ? 1 : TEMPO, LANG: typeof LANG === \"undefined\" ? \"vi\" : LANG, VOICE: typeof VOICE === \"undefined\" ? undefined : VOICE, CAST: typeof CAST === \"undefined\" ? {} : CAST, VIENEU: typeof VIENEU === \"undefined\" ? null : VIENEU };")();
 const PAD = 0.3;
 const NU = "vi-VN-HoaiMyNeural";
 const NAM = "vi-VN-NamMinhNeural";
@@ -43,6 +45,8 @@ const VOICES = {
 const EN_VOICE = VOICE || "af_heart";
 const enVoice = (who) => (who && CAST[who]) || EN_VOICE;
 const KOKORO = path.join(process.env.HOME, "ai-models", "kokoro", "bin", "python");
+const VIENEU_PY = path.join(process.env.HOME, "ai-models", "vieneu", "bin", "python");
+const viVoice = (who) => (who && VIENEU[who]) || VIENEU[""];
 
 const args = process.argv.slice(3);
 const useSay = args.includes("say");
@@ -50,11 +54,15 @@ const useSay = args.includes("say");
 if (args.includes("nam") && !useSay) VOICES[""] = [NAM, ""];
 if (!["vi", "en"].includes(LANG)) throw new Error(`unknown LANG ${LANG}: "vi" or "en"`);
 if (useSay && LANG === "en") throw new Error("say reads with the Vietnamese voice Linh: an English story uses Kokoro");
+if (VIENEU && (LANG !== "vi" || !VIENEU[""])) throw new Error("VIENEU is for a Vietnamese story and needs a narrator voice under \"\"");
+// read by a model on this machine, in one batch, rather than line by line from the edge-tts endpoint
+const local = !useSay && (LANG === "en" || !!VIENEU);
 const sha1 = (s) => crypto.createHash("sha1").update(s).digest("hex");
 const recorded = (label, j) => [".wav", ".m4a", ".mp3"].map((ext) => path.join(root, "thu", `${label}-${j}${ext}`)).find((p) => fs.existsSync(p));
 // kept by voice and wording, not by position: a rerun fetches only what is missing, and inserting a shot cannot shift audio onto the wrong line
 function savedFile(who, text) {
   if (LANG === "en") return path.join(keep, sha1(`kokoro|${enVoice(who)}|${text}`) + ".mp3");
+  if (VIENEU) return path.join(keep, sha1(`vieneu|${viVoice(who)}|${text}`) + ".mp3");
   const [voice, pitch] = VOICES[who || ""] || VOICES[""];
   return path.join(keep, sha1(`${voice}|${pitch}|${text}`) + ".mp3");
 }
@@ -67,18 +75,19 @@ function speakSay(text, file) {
   fs.rmSync(aiff);
 }
 
-// Kokoro loads its model once, so every missing English line is read in one run before the timings are measured
-function readEnglish() {
+// Kokoro and VieNeu load their model once, so every missing line is read in one run before the timings are measured
+function readLocal() {
   const jobs = new Map();
   SHOTS.forEach((shot) => shot.lines.forEach(([who, text], j) => {
     const saved = savedFile(who, text);
-    if (text && !recorded(shot.label, j) && !fs.existsSync(saved)) jobs.set(saved, [enVoice(who), text, saved.replace(/\.mp3$/, ".wav")]);
+    if (text && !recorded(shot.label, j) && !fs.existsSync(saved)) jobs.set(saved, [VIENEU ? viVoice(who) : enVoice(who), text, saved.replace(/\.mp3$/, ".wav")]);
   }));
   if (!jobs.size) return;
-  if (!fs.existsSync(KOKORO)) throw new Error(`Kokoro venv missing at ${KOKORO}: see Setup in CLAUDE.md`);
-  const list = path.join(keep, "kokoro-jobs.json");
+  const [python, script] = VIENEU ? [VIENEU_PY, "doc_vi.py"] : [KOKORO, "doc_en.py"];
+  if (!fs.existsSync(python)) throw new Error(`venv missing at ${python}: see Setup in CLAUDE.md`);
+  const list = path.join(keep, "local-jobs.json");
   fs.writeFileSync(list, JSON.stringify([...jobs.values()]));
-  execFileSync(KOKORO, [path.join(__dirname, "giay", "doc_en.py"), list], { stdio: "inherit", env: { ...process.env, HF_HOME: path.join(process.env.HOME, "ai-models", "hf") } });
+  execFileSync(python, [path.join(__dirname, "giay", script), list], { stdio: "inherit", env: { ...process.env, HF_HOME: path.join(process.env.HOME, "ai-models", "hf") } });
   // through a .part file: an interrupted run must not leave a truncated mp3 that later runs take as cached
   for (const [saved, [, , wav]] of jobs) { const part = saved.replace(/\.mp3$/, ".part.mp3"); ff(["-i", wav, part]); fs.renameSync(part, saved); fs.rmSync(wav); }
   fs.rmSync(list);
@@ -91,7 +100,7 @@ function speak(who, text, file, label, j) {
   if (useSay) return speakSay(text, file);
   const saved = savedFile(who, text);
   const [voice, pitch] = VOICES[who || ""] || VOICES[""];
-  for (let attempt = 1; LANG !== "en" && !fs.existsSync(saved); attempt++) {
+  for (let attempt = 1; !local && !fs.existsSync(saved); attempt++) {
     if (attempt > 8) throw new Error(`no audio after 8 attempts: ${text}`);
     const part = saved + ".part";
     try {
@@ -110,7 +119,7 @@ function speak(who, text, file, label, j) {
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.mkdirSync(keep, { recursive: true });
-if (LANG === "en" && !useSay) readEnglish();
+if (local) readLocal();
 const durs = SHOTS.map((shot, i) => shot.lines.map(([who, text, pause], j) => {
   const file = path.join(out, `${i}-${j}.mp3`);
   if (!text) { ff(["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", String(pause / 1000), file]); return pause; }

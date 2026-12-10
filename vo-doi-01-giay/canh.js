@@ -190,12 +190,13 @@ const SCENES = [
     chat([[1.2, "KingDance", "mai gặp lại m"], [2.6, null, "KingDance đã rời phòng"]], ts, 40, 1480, 1000, 2);
   } },
   // next morning: Tuấn brags from a desk top to the class, his back to Minh, who sits two desks behind with his head down
-  { shots: ["sang"], draw(ts, i, u, line) {
+  { shots: ["sang"], draw(ts, i, u, line, v) {
     room(ts);
     face("pg-coi-ngoi", 840, 1230, 500, -1);
     notebook(DESK[0], DESK[1], DESK[2], { rot: -0.1, squash: 0.45 });
     face("pg-tuan-ngoi", 330, 1300 + (line === 1 ? bob(ts, 9, 6) : 0), 640, -1);
-    if (line === 1) tag("KINGDANCE", 150, 520, -0.04, pop(0, u - 2.4), 56);
+    // as Tuấn says "KingDance", the second word of his line
+    if (line === 1) tag("KINGDANCE", 150, 520, -0.04, pop(0, v - 0.4), 56);
   } },
   // the shared secret: push in on Minh while his game badge lights up over his head in the real classroom (a faint
   // glowing avatar behind him washed out on the pale grey room and read as clutter); then Tuấn walks over and picks up

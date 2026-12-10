@@ -48,6 +48,7 @@ it), because no prompt ever removed it.
 | `trung-giay-en/`, `vitamin-c-giay-en/`, `than-kinh-giay-en/` | Three more "your body is a fossil" Shorts in the same format (the broken egg-yolk genes, the broken vitamin C gene, the recurrent laryngeal nerve), 22 to 27 s, each claim read in a primary source; the DNA, the nerve, the aorta and the embryo are drawn by code; scripts and sources in `kenh/dang/co-the-2.md` | `<folder>.mp4` |
 | `mat-dien-giay-en/` | "The Blackout at Gull House", a fictional whodunit test (wide, 3.5 minutes, film-noir paper look): every clue shown, a pause shot asking for the answer, then the solution; the candles, wax, empty frame and rolled canvas were first drawn by code, but a viewer found the flat shapes fake and the scenes too still, so they are generated paper pieces and light, smoke, entrances and talking puppets move every scene; each speaker has its own Kokoro voice (`CAST`); upload text in `kenh/dang/trinh-tham.md` | `mat-dien-giay-en.mp4` |
 | `tau-dem-giay-en/`, `quan-tuyet-giay-en/` | Two more fictional whodunits in the same look and format (the night-train pearls; the snowbound inn), stocking a separate mystery channel the user plans; the bow's paper band, the record, the footprints in the snow and the puddle are drawn by code because each solution rests on them; upload texts in `kenh/dang/trinh-tham.md` | `<folder>.mp4` |
+| `vo-doi-01-giay/` | Pilot of "Vô Đối", a Vietnamese Shorts series about a 2008 dance-game player (fiction, an original game world): Lv 1, about 78 s: a cold open on the peak, then the class bully Tuấn turns out to be the in-game KingDance whom Minh beats, and it ends open: Tuấn picks up Minh's notebook with the nick on its cover (drawn by code, planted under the bag in the first classroom scene), the picture freezes on it and the narrator teases what came next (cuts of 39 and 53 s felt rushed, then bland); flat neon chibi game scenes and grey paper real life, read by Nam Minh while unmonetised (Tuấn has his own pitch in `doc.js`); design in `.superpowers/specs/2026-12-08-vo-doi-design.md` | `vo-doi-01-giay.mp4` |
 | `hai-dang-giay-en/` | "The Last Light at Gannet Rock", the first case of a recurring detective, Inspector Ada Vance (a death, never shown; a locked room), 3.5 minutes in the same look and format; the generated watch showed the wrong time and only two screws, so the 9:14 dial and the four screws are drawn by code, and the two generated screws were erased from `anh/pc-vit.png` (regenerating that layer brings them back); premises in `kenh/dang/trinh-tham-2.md` | `hai-dang-giay-en.mp4` |
 | `co-dau-giay-en/` | "The Bride Who Never Came Out", Inspector Vance's second case (a disappearance; no one was harmed), 3.5 minutes in the same look and format; the solution rests on which hand holds the bouquet and the pen, and the model does not draw hands on request, so `canh.js` flips the bride and Clara until both sit in the left hand (`BOUQUET_LEFT`, `PEN_LEFT`); the photograph and Lily's note are drawn by code; `pg-vance` is copied from `hai-dang-giay-en` | `co-dau-giay-en.mp4` |
 | `co-vua-giay-en/` | "Checkmate for the Wrong Man", Inspector Vance's third case (a poisoning the victim survives; the poison was meant for someone else), 3.5 minutes in the same look and format; the wall of photographs, the close-up board of the castling move and the small top-down board are drawn by code (the generated board came back as a shapeless octagon, and the twist rests on who holds white); no poison is named | `co-vua-giay-en.mp4` |
@@ -58,7 +59,8 @@ story's `anh/` and its prompt repeated in `anh.js`, so every folder still builds
 A paper-cut story folder holds three files and `anh/`; the engine is shared in `giay/`:
 
 - `loi.js`: `const SHOTS = [{ label, mood, hot, lines: [[speaker, text]] }]`. One short sentence
-  per shot in a short. A speaker other than `null` needs an entry in `VOICES` of `doc.js`. The last shot is
+  per shot in a short. `hold: <seconds>` in a shot adds that much silence after its last line (the page, the music and
+  the `.srt` all wait), for a scene that plays out without words, such as the dance in `vo-doi-01-giay`. A speaker other than `null` needs an entry in `VOICES` of `doc.js`. The last shot is
   labelled `kết` and shows the title card. `const SUBS = false` burns in no subtitles and leaves only the paper labels on things in the picture (the
   user asked for that on the science stories). `const LANG = "en"` makes it an English story (see Narration);
   an English cut is its own `-en` folder with copies of `anh/`, `anh.js` and `canh.js`, its labels and title card in English.
@@ -71,7 +73,8 @@ A paper-cut story folder holds three files and `anh/`; the engine is shared in `
 - `anh.js`: the layers, built with `plate` (full-frame backdrop, stored as jpg), `prop` and `puppet`
   (painted on flat magenta and stored as png, so the page can key them out). A wide story passes
   `[1536, 864]` to `plate`. A story that is not a folk tale sets `module.exports.style`, because the
-  default look asks for Vietnamese woodblock motifs.
+  default look asks for Vietnamese woodblock motifs. One image may carry its own `style` (`{ ...prop(...), style }`),
+  so a story can mix two looks, as `vo-doi-01-giay/anh.js` does.
 - `canh.js`: `PLATES`, `CUTS` and `SCENES`, then `start({ plates, cuts, scenes, card })`. A scene
   serves one or more shots in a row and draws them with `draw(ts, i, u, line, v)`: seconds since the
   scene began, which of its shots is playing, seconds into that shot, which sentence of the shot is
@@ -82,6 +85,10 @@ A paper-cut story folder holds three files and `anh/`; the engine is shared in `
   `ring`, `bubble`, `shards`, `confetti`, `sparkles`, `tears`, `pop`, `hop`, `sm`, and `space` and `globe`
   for views from orbit. Everything drawn
   must be a function of the time passed in: no CSS animation, no `Date`, no state between frames.
+  A scene with `flat: true` gets no paper grain and no vignette. For the dance-game world of Vô Đối there are `avatar`
+  (a body with one shared head pasted on its chin, from anchors measured per body), `badge`, `chat`, `glowText`, and
+  `hud(t, bpm, from)`, the arrow row and beat bar drawn on the music's beats, which needs the story's bpm in step with
+  its `PIECES` entry.
 
 Build a story from the repo root, in this order:
 
@@ -111,7 +118,7 @@ node giay/quay.js <story-folder>         # <story-folder>/<story-folder>.mp4 and
   being fetched, write estimated lengths there (about `1100 + 62 * letters` ms per line); `doc.js`
   overwrites the file when it finishes.
 - `giay/nhac.js` plays one unbroken pentatonic piece and only adds or drops layers with the mood. `const MUSIC = "<piece>"` in
-  `loi.js` picks one of its `PIECES` (`song`, the default, and `air`, `earth`, `fire`, `water`, `stone`, and `night`, grave, for the mystery: each its own instruments, tempo, key and melody), so Shorts posted day after day do not share one tune (the user asked on 2026-11-25).
+  `loi.js` picks one of its `PIECES` (`song`, the default, and `air`, `earth`, `fire`, `water`, `stone`, `night`, grave, for the mystery, and `dance`, 128 BPM, for Vô Đối: each its own instruments, tempo, key and melody), so Shorts posted day after day do not share one tune (the user asked on 2026-11-25).
   The root `nhac.js` restarts a random melody at every mood change, which sounds harsh in a cut of
   short shots, and the user disliked it.
 - `giay/quay.js` steps the page frame by frame (`window.renderAt(seconds)`), so no frame is dropped.
@@ -122,7 +129,7 @@ node giay/quay.js <story-folder>         # <story-folder>/<story-folder>.mp4 and
   pale border (draw it enlarged, see `back` in `300-trieu-nam-giay/canh.js`, or draw it by code, as
   `space` does); slim standing puppets are much taller than wide ones at the same width; an animal
   described as prehistoric comes back as a two-legged dinosaur unless the prompt says four legs and
-  "not a dinosaur"; a globe shows today's continents, so `globe` draws hand-sketched outlines instead; the word "rhinoceros" always brings a horn back; a puppet's background sometimes comes back pale pink and keys only halfway, leaving a see-through box: read a background pixel (min(R,B) - G must be over 100) or look at `kiem.jpg`.
+  "not a dinosaur"; a globe shows today's continents, so `globe` draws hand-sketched outlines instead; the word "rhinoceros" always brings a horn back; a puppet's background sometimes comes back pale pink and keys only halfway, leaving a see-through box: read a background pixel (min(R,B) - G must be over 100) or look at `kiem.jpg`; when another seed does not help, `node giay/nen.js <folder> <name> ...` repaints a flat pale background, closed pockets included, as pure magenta (rerun it after regenerating that layer).
 - Science stories state figures, from published estimates named in a comment at the top of each `loi.js`.
   On 2026-11-23 a web search checked every claim in the two science stories and the wording was softened where
   it overstated (the 4.5 km wave was brief, the heated sky is debated, oxygen as the cause of giant insects is a

@@ -1,7 +1,8 @@
 // Generates a paper-cut story's layers with FLUX.2 klein 4B (Apache 2.0, so the output may be monetised) through
 // mflux. The tool and the model live outside the repo in ~/ai-models/.
 // <story-folder>/anh.js exports a function that gets the helpers below and returns { name: image }.
-// A story that is not a Vietnamese folk tale sets its own look: module.exports.style = "...".
+// A story that is not a Vietnamese folk tale sets its own look: module.exports.style = "...". One image may set its own
+// `style` (an image object with a style key), so a story can mix two looks.
 // Usage: node giay/sinh.js <story-folder> all             every image that does not exist yet
 //        node giay/sinh.js <story-folder> pg-em pc-dao:31  named images again; name:seed picks another seed
 const { spawnSync } = require("child_process");
@@ -44,7 +45,7 @@ for (const [name, seed] of jobs) {
   for (const old of [png, file(name)]) fs.rmSync(old, { force: true });
   const started = Date.now();
   const run = spawnSync(path.join(BIN, "mflux-generate-flux2"), ["--model", "flux2-klein-4b", "--quantize", "4", "--steps", "4", "--seed", String(seed),
-    "--width", String(width), "--height", String(height), "--prompt", `${story.style || PAPER}. ${image.prompt}`, "--output", png], { env: ENV, stdio: ["ignore", "ignore", "pipe"] });
+    "--width", String(width), "--height", String(height), "--prompt", `${image.style || story.style || PAPER}. ${image.prompt}`, "--output", png], { env: ENV, stdio: ["ignore", "ignore", "pipe"] });
   if (run.status !== 0) { console.error(`${name}: failed\n${String(run.stderr).slice(-600)}`); process.exit(1); }
   if (file(name) !== png) { spawnSync("ffmpeg", ["-v", "error", "-y", "-i", png, "-q:v", "2", file(name)]); fs.rmSync(png); }
   console.log(`${name} seed ${seed} ${((Date.now() - started) / 1000).toFixed(0)}s`);

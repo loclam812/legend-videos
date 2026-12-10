@@ -193,6 +193,104 @@ const ground = (color, top) => { out.fillStyle = color; out.fillRect(0, top, OW,
 const night = (color = "#7f8fc4") => { out.save(); out.globalCompositeOperation = "multiply"; out.fillStyle = color; out.fillRect(0, 0, OW, OH); out.restore(); };
 const jolt = (k) => out.translate(k * Math.sin(k * 9.1) * 1.2, k * Math.cos(k * 7.3) * 1.2);
 
+// --- the dance-game world of Vô Đối: flat neon pieces drawn by code, no paper shadows ---
+const NEON = { cyan: "#38f2ff", pink: "#ff4fd8", gold: "#ffd84a", ink: "#120a2a", white: "#ffffff" };
+const UI_FONT = '"Avenir Next", "Helvetica Neue", Arial, sans-serif';
+// beats since the story began: nhac.js starts its beat grid at 0 s, so t * bpm / 60 lands on the music's beats
+const beats = (t, bpm) => (t * bpm) / 60;
+function glowText(text, x, y, size, color, { k = 1, align = "center", weight = 900 } = {}) {
+  if (k <= 0) return;
+  out.save();
+  out.translate(x, y); out.scale(k, k);
+  out.font = `${weight} ${size}px ${UI_FONT}`; out.textAlign = align; out.textBaseline = "middle";
+  out.lineJoin = "round"; out.lineWidth = size * 0.16; out.strokeStyle = NEON.ink; out.strokeText(text, 0, 0);
+  out.shadowColor = color; out.shadowBlur = size * 0.5; out.fillStyle = color; out.fillText(text, 0, 0);
+  out.restore();
+}
+// a modular avatar: `body` drawn with its bottom centre at (x, y) and `w` wide, and `head` pasted over the head the body
+// was generated with. anchor = [centre x, chin, width] of that head as fractions of the body's visible box, measured
+// once per body. The head sits on the chin, not on the hair top: a head generated alone comes out taller than the one on
+// a body, and hung from the hair it covered the collar. One head set serves every body, so the face never drifts.
+function avatar(body, head, x, y, w, anchor, { rot = 0, alpha = 1 } = {}) {
+  const h = tall(body, w), [cx, chin, hw] = anchor;
+  out.save();
+  out.translate(x, y); out.rotate(rot);
+  P(body, 0, 0, w, { alpha, shadow: 0 });
+  P(head, (cx - 0.5) * w, -h + chin * h, hw * w, { alpha, shadow: 0 });
+  out.restore();
+}
+// a level badge and nickname centred on (x, y), as the game shows over a player
+function badge(level, nick, x, y, k = 1) {
+  if (k <= 0) return;
+  out.save();
+  out.font = `800 34px ${UI_FONT}`;
+  const w = out.measureText(nick).width + 110;
+  out.translate(x, y); out.scale(k, k); out.translate(-w / 2, 0);
+  out.fillStyle = "rgba(18,10,42,.82)"; out.strokeStyle = NEON.cyan; out.lineWidth = 4;
+  out.beginPath(); out.roundRect(0, -32, w, 64, 32); out.fill(); out.stroke();
+  out.fillStyle = NEON.gold; out.beginPath(); out.arc(34, 0, 28, 0, 7); out.fill();
+  out.fillStyle = NEON.ink; out.font = `900 22px ${UI_FONT}`; out.textAlign = "center"; out.textBaseline = "middle";
+  out.fillText(`Lv${level}`, 34, 1);
+  out.fillStyle = NEON.white; out.font = `800 34px ${UI_FONT}`; out.textAlign = "left"; out.fillText(nick, 76, 1);
+  out.restore();
+}
+// the room chat: messages = [[seconds into the scene, nick, text]], nick null for a yellow system line. The newest `rows`
+// show; each pops in when its time comes.
+function chat(messages, ts, x = 40, y = 170, w = 720, rows = 4) {
+  const shown = messages.filter(([at]) => ts >= at).slice(-rows);
+  if (!shown.length) return;
+  const lineH = 66, h = rows * lineH + 36;
+  out.save();
+  out.fillStyle = "rgba(18,10,42,.72)"; out.strokeStyle = NEON.pink; out.lineWidth = 4;
+  out.beginPath(); out.roundRect(x, y, w, h, 22); out.fill(); out.stroke();
+  out.textBaseline = "middle";
+  shown.forEach(([at, nick, text], i) => {
+    const ly = y + 18 + lineH * (i + 0.5) + 14 * (1 - Math.min(1, (ts - at) / 0.18));
+    out.globalAlpha = Math.min(1, (ts - at) / 0.18);
+    out.font = `800 40px ${UI_FONT}`;
+    let lx = x + 24;
+    if (nick) { out.fillStyle = NEON.cyan; out.fillText(`${nick}:`, lx, ly); lx += out.measureText(`${nick}: `).width; out.fillStyle = NEON.white; }
+    else out.fillStyle = NEON.gold;
+    out.font = `${nick ? 600 : 800} 40px ${UI_FONT}`;
+    out.fillText(text, lx, ly);
+  });
+  out.restore();
+}
+// The play bar during a dance, drawn on the music's beats. Every bar of four beats shows a row of arrows (one more each
+// bar, up to `most`), lights them one by one over the first three beats, and the marker crosses the hit zone on the
+// fourth beat: that is when the player taps Space and the judgement pops. Returns the seconds since the last hit
+// (Infinity before the first) and how many hits so far, so the caller can pop "PERFECT" over the dancer.
+function hud(t, bpm, from, { y = 1500, first = 4, most = 9 } = {}) {
+  const b = beats(t, bpm) - beats(from, bpm);
+  if (b < 0) return { since: Infinity, hits: 0 };
+  const bar = Math.floor(b / 4), inBar = b - bar * 4, n = Math.min(most, first + bar);
+  const tile = 78, gap = 14, rowW = n * tile + (n - 1) * gap, x0 = (OW - rowW) / 2;
+  out.save();
+  out.fillStyle = "rgba(18,10,42,.78)"; out.strokeStyle = NEON.cyan; out.lineWidth = 4;
+  out.beginPath(); out.roundRect(40, y - 20, OW - 80, 220, 28); out.fill(); out.stroke();
+  const lit = Math.min(n, Math.floor((inBar / 3) * n + 0.0001));
+  for (let i = 0; i < n; i++) {
+    const cx = x0 + i * (tile + gap) + tile / 2, cy = y + 52, on = i < lit;
+    out.save();
+    out.translate(cx, cy);
+    out.fillStyle = on ? NEON.cyan : "rgba(255,255,255,.08)"; out.strokeStyle = on ? NEON.white : NEON.cyan; out.lineWidth = 4;
+    if (on) { out.shadowColor = NEON.cyan; out.shadowBlur = 24; }
+    out.beginPath(); out.roundRect(-tile / 2, -tile / 2, tile, tile, 16); out.fill(); out.stroke();
+    out.shadowBlur = 0;
+    out.rotate((Math.floor(rnd(bar * 13 + i, 41) * 4) * Math.PI) / 2);
+    out.fillStyle = on ? NEON.ink : NEON.white;
+    out.beginPath(); out.moveTo(0, -26); out.lineTo(24, 2); out.lineTo(9, 2); out.lineTo(9, 24); out.lineTo(-9, 24); out.lineTo(-9, 2); out.lineTo(-24, 2); out.closePath(); out.fill();
+    out.restore();
+  }
+  const tx = 120, tw = OW - 240, ty = y + 150, zone = 0.75;
+  out.fillStyle = "rgba(255,255,255,.14)"; out.beginPath(); out.roundRect(tx, ty - 9, tw, 18, 9); out.fill();
+  out.fillStyle = NEON.pink; out.shadowColor = NEON.pink; out.shadowBlur = 18; out.fillRect(tx + tw * zone - 14, ty - 22, 28, 44);
+  out.fillStyle = NEON.gold; out.shadowColor = NEON.gold; out.beginPath(); out.arc(tx + tw * (inBar / 4), ty, 17, 0, 7); out.fill();
+  out.restore();
+  const hits = Math.floor((b + 1) / 4), since = hits ? (b - (hits * 4 - 1)) * (60 / bpm) : Infinity;
+  return { since, hits };
+}
+
 const bare = (word) => word.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 // one caption at a time: break after punctuation where possible, never mid-word; a hot phrase stays in one caption
 function chunks(text, hot = [], max = 16) {
@@ -213,7 +311,7 @@ function capHtml(part, hot) {
   return part.split(/\s+/).map((word) => `<span${marked.has(bare(word)) ? ' class="hot"' : ""}>${word.replace(/[.,;:]+$/, "")}</span>`).join(" ");
 }
 
-// plates: full-frame backdrops (jpg). cuts: keyed layers (png). scenes: [{ shots: [labels], draw(ts, i, u, line, v) }], where
+// plates: full-frame backdrops (jpg). cuts: keyed layers (png). scenes: [{ shots: [labels], draw(ts, i, u, line, v), flat }], where
 // ts = seconds since the scene began, i = which of its shots is playing, u = seconds into that shot,
 // line = which sentence of the shot is being read, v = seconds into that sentence.
 // card: [small line, big line, number] shown over the shot labelled "kết".
@@ -233,7 +331,7 @@ function start({ plates, cuts, scenes, card }) {
       for (const p of parts) { caps.push([part0, capHtml(p, cut.hot)]); part0 += (line.dur * p.length) / letters; }
       from += line.dur;
     }
-    const shot = { label: cut.label, t0: at, dur: from, len: from + GAP, scene, i: scene.shots.indexOf(cut.label), caps, lineAt };
+    const shot = { label: cut.label, t0: at, dur: from, len: from + GAP + (cut.hold || 0), scene, i: scene.shots.indexOf(cut.label), caps, lineAt };
     if (shot.i === 0) scene.t0 = at;
     at += shot.len;
     return shot;
@@ -260,12 +358,15 @@ function start({ plates, cuts, scenes, card }) {
       const k = (t - edge.t0) / 0.22, x = k < 0 ? OW * -k : -OW * k;
       out.save(); out.shadowColor = "rgba(40,20,10,.6)"; out.shadowBlur = 40; out.fillStyle = "#f3e7c9"; out.fillRect(x - 40, 0, OW + 80, OH); out.restore();
     }
-    out.globalCompositeOperation = "multiply";
-    out.drawImage(grain, 0, 0, OW, OH);
-    out.globalCompositeOperation = "source-over";
-    const v = out.createRadialGradient(OW / 2, OH / 2, OH * 0.35, OW / 2, OH / 2, OH * 0.75);
-    v.addColorStop(0, "#1a0d0600"); v.addColorStop(1, "#1a0d0677");
-    out.fillStyle = v; out.fillRect(0, 0, OW, OH);
+    // a scene with `flat: true` (the glossy game world of Vô Đối) gets no paper grain and no vignette
+    if (!shot.scene.flat) {
+      out.globalCompositeOperation = "multiply";
+      out.drawImage(grain, 0, 0, OW, OH);
+      out.globalCompositeOperation = "source-over";
+      const v = out.createRadialGradient(OW / 2, OH / 2, OH * 0.35, OW / 2, OH / 2, OH * 0.75);
+      v.addColorStop(0, "#1a0d0600"); v.addColorStop(1, "#1a0d0677");
+      out.fillStyle = v; out.fillRect(0, 0, OW, OH);
+    }
 
     let cap = "";
     for (const [from, html] of shot.caps) if (u >= from && u < shot.dur) cap = html;

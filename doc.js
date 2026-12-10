@@ -37,6 +37,7 @@ const VOICES = {
   "Sứ giả": [NAM, ""],
   "Ngô Quyền": [NAM, "-6Hz"],
   "Chim": [NAM, "+25Hz"],
+  "Tuấn": [NAM, "+15Hz"],
 };
 
 const EN_VOICE = VOICE || "af_heart";

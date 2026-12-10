@@ -15,11 +15,12 @@ const [SHOTS, MUSIC] = new Function(fs.readFileSync(path.join(dir, "loi.js"), "u
 const durs = JSON.parse(fs.readFileSync(path.join(xuat, "durs.json"), "utf8"));
 const ff = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args]);
 
-// every line padded to its slot, the last line of a shot followed by the 0.5 s gap the page also waits
+// every line padded to its slot, the last line of a shot followed by the 0.5 s gap the page also waits and the shot's
+// silent `hold` seconds
 const list = [];
 durs.forEach((shot, i) => shot.forEach((ms, j) => {
   const wav = path.join(xuat, "tieng", `${i}-${j}.wav`);
-  ff(["-i", path.join(xuat, "tieng", `${i}-${j}.mp3`), "-af", "apad", "-t", String((ms + (j === shot.length - 1 ? 500 : 0)) / 1000), "-ar", "44100", "-ac", "1", wav]);
+  ff(["-i", path.join(xuat, "tieng", `${i}-${j}.mp3`), "-af", "apad", "-t", String((ms + (j === shot.length - 1 ? 500 + 1000 * (SHOTS[i].hold || 0) : 0)) / 1000), "-ar", "44100", "-ac", "1", wav]);
   list.push(`file '${wav}'`);
 }));
 fs.writeFileSync(path.join(xuat, "tieng", "list.txt"), list.join("\n"));
@@ -29,7 +30,7 @@ ff(["-f", "concat", "-safe", "0", "-i", path.join(xuat, "tieng", "list.txt"), "-
 // level 0..3: how much plays; root: the drone under the same five notes (F makes them sound major)
 const MOOD = { battle: [3, "D"], tense: [2, "D"], calm: [1, "D"], wonder: [1, "D"], sad: [0.6, "D"], bright: [2, "F"] };
 let at = 0;
-const parts = SHOTS.map((shot, i) => { const part = { from: at, mood: MOOD[shot.mood] || MOOD.calm }; at += durs[i].reduce((a, b) => a + b, 0) / 1000 + 0.5; return part; });
+const parts = SHOTS.map((shot, i) => { const part = { from: at, mood: MOOD[shot.mood] || MOOD.calm }; at += durs[i].reduce((a, b) => a + b, 0) / 1000 + 0.5 + (shot.hold || 0); return part; });
 const total = at + 1.5;
 const partAt = (t) => parts.reduce((found, p) => (p.from <= t ? p : found), parts[0]);
 
@@ -92,6 +93,12 @@ function bass(f, dur) {
   for (let i = 0; i < b.length; i++) { const t = i / SR; b[i] = Math.tanh(1.8 * Math.sin(2 * Math.PI * f * t)) * Math.min(1, t / 0.005) * Math.exp(-t * 3.5) * Math.min(1, (dur - t) / 0.02); }
   return b;
 }
+// a buzzy synth lead of odd partials, for the dance piece
+function synth(f, dur) {
+  const b = new Float32Array(Math.round(dur * SR));
+  for (let i = 0; i < b.length; i++) { const t = i / SR, w = 2 * Math.PI * f * t; b[i] = (Math.sin(w) + Math.sin(3 * w) / 3 + Math.sin(5 * w) / 5) * Math.min(1, t / 0.006) * (0.55 + 0.45 * Math.exp(-t * 8)) * Math.min(1, (dur - t) / 0.03); }
+  return b;
+}
 // two detuned voices that swell in and out, for a sustained chord
 function pad(f, dur) {
   const b = new Float32Array(Math.round(dur * SR));
@@ -126,6 +133,9 @@ const MELODIES = {
     "D5", "C5", "A4", "G4", "A4", "G4", "F4", "D4", "F4", "G4", "F4", "D4", "D4", null, "D4", null],
   dusk: ["D4", null, null, "C4", "A3", null, null, null, "D4", null, "F4", null, "D4", null, null, null,
     "A3", null, "C4", null, "D4", null, "A3", null, "D4", null, null, null, null, null, null, null],
+  // a bright hook for the dance piece, on the F major side of the same five notes
+  dance: ["F4", "A4", "C5", "A4", "D5", "C5", "A4", "G4", "F4", "A4", "C5", "D5", "C5", null, "A4", null,
+    "D5", "C5", "A4", "C5", "A4", "G4", "F4", "G4", "A4", null, "G4", "F4", "F4", null, null, null],
   deep: ["A4", null, null, "G4", "D4", null, null, null, "F4", null, "G4", null, "A4", null, null, null,
     "C5", null, "A4", null, "G4", null, "F4", null, "D4", null, null, null, null, null, null, null],
 };
@@ -182,6 +192,19 @@ const PIECES = {
     put(harp(arp[(2 * k) % 4], BEAT), t, 0.18); put(harp(arp[(2 * k + 1) % 4], BEAT), t + BEAT / 2, 0.14);
     if (note) put(harp(N(note), BEAT * 2), t, 0.42);
     if (level >= 2 && k % 4 === 0) put(drum(100), t, 0.35);
+  } },
+  // a 2008 dance-game track for Vô Đối: kick on every beat, off-beat hats, a bouncing bass that moves between F and D
+  // every two bars, chord stabs and a synth hook. Under a sad mood it drops to a held chord, for the real-life cut.
+  // Its beat grid is what the game HUD in giay/may.js follows, so keep bpm in step with the story's canh.js.
+  dance: { bpm: 128, shift: 0, melody: "dance", lift: 0, drone: 0, root: "F", db: -2, beat(k, t, level, R, note) {
+    const minor = Math.floor(k / 8) % 2 === 1, low = (minor ? 73.42 : 87.31) * KEY;
+    if (level < 1) { if (k % 4 === 0) [low * 2, low * 2 * (minor ? 1.1892 : 1.2599), low * 3].forEach((f) => put(pad(f, BEAT * 4.4), t, 0.16)); return; }
+    put(drum(120), t, 0.6);
+    put(hat(), t + BEAT / 2, 0.28);
+    if (k % 2 === 1) put(snare(), t, 0.32);
+    put(bass(low, BEAT * 0.4), t + BEAT / 2, 0.5);
+    if (level >= 2) (minor ? ["D4", "F4", "A4"] : ["F4", "A4", "C5"]).forEach((n) => put(pluck(N(n), BEAT * 0.4), t + BEAT / 2, 0.1));
+    if (level >= 2 && note) put(synth(N(note), BEAT * 0.9), t, 0.22);
   } },
 };
 const PIECE = PIECES[MUSIC];

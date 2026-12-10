@@ -17,7 +17,8 @@ const ff = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args]);
 
 const { SHOTS, WIDE, SUBS, SFX, VI } = new Function(fs.readFileSync(path.join(dir, "loi.js"), "utf8") + "\nreturn { SHOTS, WIDE: typeof WIDE !== \"undefined\" && WIDE, SUBS: typeof SUBS === \"undefined\" || SUBS, SFX: typeof SFX !== \"undefined\" && SFX, VI: typeof VI === \"undefined\" ? null : VI };")();
 const durs = JSON.parse(fs.readFileSync(path.join(dir, "xuat", "durs.json"), "utf8"));
-const cut = SHOTS.map((s, i) => ({ label: s.label, hot: s.hot || [], lines: s.lines.map(([who, text], j) => ({ who, text, dur: durs[i][j] / 1000 })) }));
+// `hold` in a shot of loi.js adds that many silent seconds after its last line, for a scene that plays without words
+const cut = SHOTS.map((s, i) => ({ label: s.label, hot: s.hot || [], hold: s.hold || 0, lines: s.lines.map(([who, text], j) => ({ who, text, dur: durs[i][j] / 1000 })) }));
 fs.writeFileSync(path.join(dir, "xuat", "cut.js"), `window.WIDE = ${!!WIDE};\nwindow.SUBS = ${!!SUBS};\nwindow.CUT = ${JSON.stringify(cut)};\n`);
 
 // the subtitle timeline, one cue per sentence, for an editor such as CapCut; the gap and pad match may.js and doc.js
@@ -25,7 +26,7 @@ const stamp = (s) => new Date(Math.round(s * 1000)).toISOString().slice(11, 23).
 // `const VI = { <shot label>: [sentence, ...] }` in loi.js also writes <story>.vi.srt, a Vietnamese track on the same timeline
 function srt(file, textOf) {
   let at = 0;
-  const cues = cut.flatMap((shot) => { const made = shot.lines.map((line, j) => { const from = at, text = textOf(shot, line, j); at += line.dur; return text ? `${stamp(from)} --> ${stamp(at - 0.3)}\n${text}` : null; }); at += 0.5; return made; }).filter(Boolean);
+  const cues = cut.flatMap((shot) => { const made = shot.lines.map((line, j) => { const from = at, text = textOf(shot, line, j); at += line.dur; return text ? `${stamp(from)} --> ${stamp(at - 0.3)}\n${text}` : null; }); at += 0.5 + shot.hold; return made; }).filter(Boolean);
   fs.writeFileSync(file, cues.map((cue, i) => `${i + 1}\n${cue}\n`).join("\n"));
 }
 srt(path.join(dir, `${story}.srt`), (shot, line) => line.text);

@@ -62,3 +62,15 @@ Every description ends with:
     Title:   Solo với kẻ thù, nó ngồi ngay bên cạnh | Tập 6 #shorts
     Caption: KingDance thách solo từ máy bên cạnh. Từ chối thì bị bảo sợ, đồng ý thì nó ngồi cách một gang tay. Thắng xong, tôi lỡ gõ "gg"... #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 7 "Mây Trắng" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-07-giay.mp4 (48 s)
+
+    Title:   Một cô gái lạ vừa cứu tôi | Tập 7 #shorts
+    Caption: Tuấn vừa quay sang hỏi, thì Mây_Trắng nhắn tin. Cô ấy là người duy nhất không hỏi tôi học trường nào. Rồi cô ấy hẹn gặp, ở đúng quán net Tuấn đang canh. #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 8 "Cuộc hẹn" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-08-giay.mp4 (45 s)
+
+    Title:   Ba đêm nhảy đôi với "bạn gái", hóa ra... | Tập 8 #shorts
+    Caption: Máy số 9, áo xám. Mây_Trắng ngoài đời là một thằng con trai, và nó gọi to "Vô Đối" ngay giữa quán net, trước mặt Tuấn. #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 9 "Ai là Vô Đối?" sắp ra. Theo dõi playlist Vô Đối.

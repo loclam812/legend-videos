@@ -30,7 +30,7 @@ ff(["-f", "concat", "-safe", "0", "-i", path.join(xuat, "tieng", "list.txt"), "-
 // level 0..3: how much plays; root: the drone under the same five notes (F makes them sound major)
 const MOOD = { battle: [3, "D"], tense: [2, "D"], calm: [1, "D"], wonder: [1, "D"], sad: [0.6, "D"], bright: [2, "F"] };
 let at = 0;
-const parts = SHOTS.map((shot, i) => { const part = { from: at, mood: MOOD[shot.mood] || MOOD.calm }; at += durs[i].reduce((a, b) => a + b, 0) / 1000 + 0.5 + (shot.hold || 0); return part; });
+const parts = SHOTS.map((shot, i) => { const part = { from: at, mood: MOOD[shot.mood] || MOOD.calm, name: MOOD[shot.mood] ? shot.mood : "calm" }; at += durs[i].reduce((a, b) => a + b, 0) / 1000 + 0.5 + (shot.hold || 0); return part; });
 const total = at + 1.5;
 const partAt = (t) => parts.reduce((found, p) => (p.from <= t ? p : found), parts[0]);
 
@@ -138,6 +138,11 @@ const MELODIES = {
     "D5", "C5", "A4", "C5", "A4", "G4", "F4", "G4", "A4", null, "G4", "F4", "F4", null, null, null],
   deep: ["A4", null, null, "G4", "D4", null, null, null, "F4", null, "G4", null, "A4", null, null, null,
     "C5", null, "A4", null, "G4", null, "F4", null, "D4", null, null, null, null, null, null, null],
+  // two more hooks for the Vô Đối variations: a syncopated call and answer, and a falling riff
+  dance2: ["C5", null, "A4", "C5", null, "D5", "C5", null, "A4", "G4", "F4", null, "G4", "A4", null, null,
+    "F5", null, "D5", "C5", null, "A4", "C5", null, "D5", "C5", "A4", "G4", "F4", null, null, null],
+  dance3: ["D5", "C5", "A4", null, "D5", "C5", "A4", "G4", "A4", null, "F4", null, "G4", "A4", "C5", null,
+    "D5", "F5", "D5", "C5", "A4", null, "G4", "A4", "F4", "G4", "A4", null, "F4", null, null, null],
 };
 // Each piece has its own instruments, not only its own tune: the first version changed only tempo, key and melody
 // over the same đàn bầu, drone and drums, and under the voice the user heard no difference (2026-11-25).
@@ -206,7 +211,46 @@ const PIECES = {
     if (level >= 2) (minor ? ["D4", "F4", "A4"] : ["F4", "A4", "C5"]).forEach((n) => put(pluck(N(n), BEAT * 0.4), t + BEAT / 2, 0.1));
     if (level >= 2 && note) put(synth(N(note), BEAT * 0.9), t, 0.22);
   } },
+  // Variations of dance at the same 128 bpm (the HUD follows it), so a series does not play one tune every episode (the
+  // user found eight episodes of one tune repetitive, 2026-12-12): each its own hook, key, lead and bass, and in the
+  // real-life moods (tense, calm, sad) a lo-fi groove instead of the four-on-the-floor; battle and bright keep the dance.
+  // 3 dB under dance: their marimba and claps peaked at twice its level over the voice.
+  dance2: { bpm: 128, shift: 2, melody: "dance2", lift: 0, drone: 0, root: "F", db: -5, beat(k, t, level, R, note, mood) {
+    const minor = Math.floor(k / 8) % 2 === 1, low = (minor ? 73.42 : 87.31) * KEY;
+    if (lofi(k, t, mood, low, minor, note)) return;
+    put(drum(115), t, 0.6);
+    put(hat(), t + BEAT / 2, 0.24); put(hat(), t + BEAT * 0.75, 0.12);
+    if (k % 2 === 1) put(snare(), t, 0.3);
+    // an octave-jumping bass on the eighths
+    put(bass(low, BEAT * 0.3), t, 0.35); put(bass(low * 2, BEAT * 0.3), t + BEAT / 2, 0.4);
+    if (note) { put(marimba(N(note), BEAT), t, 0.32); put(pluck(N(note) * 2, BEAT * 0.5), t, 0.12); }
+  } },
+  dance3: { bpm: 128, shift: -3, melody: "dance3", lift: 0, drone: 0, root: "F", db: -5, beat(k, t, level, R, note, mood) {
+    const minor = Math.floor(k / 8) % 2 === 1, low = (minor ? 73.42 : 87.31) * KEY;
+    if (lofi(k, t, mood, low, minor, note)) return;
+    put(drum(125), t, 0.6);
+    put(hat(), t + BEAT / 2, 0.3);
+    if (k % 2 === 1) { put(snare(), t, 0.28); put(snare(), t + 0.02, 0.16); }
+    // a held bass note each bar under off-beat synth chords
+    if (k % 4 === 0) put(bass(low, BEAT * 1.8), t, 0.45);
+    (minor ? ["D4", "F4", "A4"] : ["F4", "A4", "C5"]).forEach((n) => put(synth(N(n), BEAT * 0.3), t + BEAT / 2, 0.06));
+    if (note) { put(synth(N(note), BEAT * 0.9), t, 0.16); put(flute(N(note) * 2, BEAT * 0.9), t, 0.12); }
+  } },
 };
+// the real-life groove of the dance variations: a soft kick on one and the and of three, a rim on two and four, a pad
+// chord each bar and the hook played sparsely on the harp an octave down; tense adds ticking eighths, sad keeps only the
+// pad. Returns false in the game moods, which play the full dance.
+function lofi(k, t, mood, low, minor, note) {
+  if (mood !== "tense" && mood !== "calm" && mood !== "sad") return false;
+  if (k % 4 === 0) [low * 2, low * 2 * (minor ? 1.1892 : 1.2599), low * 3].forEach((f) => put(pad(f, BEAT * 4.4), t, 0.15));
+  if (mood === "sad") return true;
+  if (k % 4 === 0) put(drum(70), t, 0.45);
+  if (k % 4 === 2) put(drum(70), t + BEAT / 2, 0.35);
+  if (k % 2 === 1) put(hat(), t, 0.16);
+  if (mood === "tense") put(hat(), t + BEAT / 2, 0.08);
+  if (note && k % 2 === 0) put(harp(N(note) / 2, BEAT * 2), t, 0.3);
+  return true;
+}
 const PIECE = PIECES[MUSIC];
 if (!PIECE) { console.error(`MUSIC "${MUSIC}" is not one of ${Object.keys(PIECES).join(", ")}`); process.exit(1); }
 const BEAT = 60 / PIECE.bpm;
@@ -219,7 +263,7 @@ const rootAt = (t) => ROOT[PIECE.root || partAt(t).mood[1]];
 
 for (let k = 0; k * BEAT < total - 1.5; k++) {
   const t = k * BEAT;
-  PIECE.beat(k, t, levelAt(t), rootAt(t), MELODY[k % MELODY.length]);
+  PIECE.beat(k, t, levelAt(t), rootAt(t), MELODY[k % MELODY.length], partAt(t).name);
 }
 
 // the drone crossfades between roots and swells with the level

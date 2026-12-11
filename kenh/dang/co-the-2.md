@@ -133,7 +133,8 @@ comments. No video was re-uploaded.
 ## Upload texts for the next three Shorts (2026-12-10)
 
 Schedule (UTC+7): gan-tay 13/12 19:00, mi-mat 14/12 19:00, mosasaurus 15/12 19:00, on YouTube and as Facebook Reels,
-altered-content answer "No". Mosasaurus and gan-tay are over 10 MB, so their YouTube uploads are `xuat/<name>-tai-len.mp4`
+altered-content answer "No". YouTube scheduled on 2026-12-10: shorts/-8lNwzaVTn4 (gan-tay), lGHAT8lyT6k (mi-mat),
+87T3wukLz6c (mosasaurus); the three Facebook Reels were scheduled the same day (the user picked each file). Mosasaurus and gan-tay are over 10 MB, so their YouTube uploads are `xuat/<name>-tai-len.mp4`
 (the 2.6 Mbit/s re-encode above); mi-mat (8.8 MB) is uploaded as built. Titles open with the searchable subject, and each
 Facebook caption ends with a question before the hashtags. Every description ends with the AI line above.
 

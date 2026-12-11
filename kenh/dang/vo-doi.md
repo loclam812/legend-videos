@@ -1,9 +1,24 @@
 # Upload: Vô Đối episodes 1 to 5
 
-A Vietnamese Shorts series for a channel not created yet (working name "Quán Net 2008"; check the handle in each app first).
+A Vietnamese Shorts series for the channel (YouTube "Truyện Giấy" @truyengiay, created 2026-12-11; Facebook Page "Truyện Giấy" facebook.com/truyengiayvn, a Creator page made from the personal profile on 2026-12-11 (the handle truyengiay was taken); TikTok not yet).
 The user watched episodes 1 to 4 on 2026-12-11 and said "ok rồi". Post each as a YouTube Short (title ends in #shorts), a
 TikTok and a Facebook Reel (the caption line), all into one playlist "Vô Đối" in order, so YouTube's "Related video" of each
 episode can point at the next one. Pin the comment under each video. Titles and captions are on-screen Vietnamese content.
+
+Schedule (UTC+7, the user's choice on 2026-12-11: two episodes on the first day, then one a day, every day): episode 1
+Sat 12/12 19:00, episode 2 Sat 12/12 21:00, episode 3 Sun 13/12 19:00, episode 4 Mon 14/12 19:00, episode 5 Tue 15/12
+19:00. At one a day the reserve runs out after 15/12: episode 6 must be up by 16/12 19:00.
+
+Scheduled on YouTube on 2026-12-11 by Claude (playlist "Vô Đối", oldest first; not made for kids; AI-use answer "Không", since the
+question covers only realistic people, events or scenes and AI music): episode 1 shorts/35FizKxWxTY, 2 shorts/sZs77dgjBS0,
+3 shorts/Te27mUx-VNc, 4 shorts/mUY96o8DQjg, 5 shorts/Lm6kp8sdz58, 6 shorts/OwOKzuAkpZ4 (16/12 19:00, uploaded as the HEVC copy under 10 MB, also on Facebook). Pin each comment once its video is public. Channel art in
+`kenh/truyen-giay/` (avatar-youtube.png, bia-youtube.jpg; the banner's name was set in headless Chromium because ffmpeg here
+has no drawtext).
+
+Facebook reels scheduled on 2026-12-11 by Claude in Meta Business Suite on the same times (Asia/Jakarta = GMT+7), caption =
+"Tập N | <title>. <caption>". Episode 1 was the original mp4 (the user picked it); 2-5 were HEVC re-encodes under 10 MB
+(the browser upload tool caps a file at 10 MB), checked side by side against the original. The composer's file input is
+made on click, so a page script redirected HTMLInputElement.click for file inputs into the DOM before the upload.
 
 Rights (spec): the word "Audition" appears only in hashtags and descriptions, never in the picture; the game world, HUD and
 music are our own.
@@ -41,3 +56,9 @@ Every description ends with:
     Title:   Kẻ thù ngồi ngay máy bên cạnh | Tập 5 #shorts
     Caption: Thứ Bảy, Tuấn ngồi canh cả ngày ở quán net để tìm thằng cày thuê. Máy trống duy nhất ở ngay cạnh nó. Nếu là bạn, bạn có bấm ĐỒNG Ý không? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 6 "Solo" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-06-giay.mp4 (45 s)
+
+    Title:   Solo với kẻ thù, nó ngồi ngay bên cạnh | Tập 6 #shorts
+    Caption: KingDance thách solo từ máy bên cạnh. Từ chối thì bị bảo sợ, đồng ý thì nó ngồi cách một gang tay. Thắng xong, tôi lỡ gõ "gg"... #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 7 "Mây Trắng" sắp ra. Theo dõi playlist Vô Đối.

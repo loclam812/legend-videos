@@ -1,4 +1,4 @@
-# Upload: Vô Đối episodes 1 to 4
+# Upload: Vô Đối episodes 1 to 5
 
 A Vietnamese Shorts series for a channel not created yet (working name "Quán Net 2008"; check the handle in each app first).
 The user watched episodes 1 to 4 on 2026-12-11 and said "ok rồi". Post each as a YouTube Short (title ends in #shorts), a
@@ -35,3 +35,9 @@ Every description ends with:
     Title:   Cày thuê cho chính kẻ thù của mình | Tập 4 #shorts
     Caption: Đăng nhập nick KingDance: hộp thư toàn tin chửi, bạn bè 0. Rồi HotGirl nhắn tin. Thứ Bảy này Tuấn ra quán net canh. #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 5 "Thứ Bảy" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-05-giay.mp4 (47 s)
+
+    Title:   Kẻ thù ngồi ngay máy bên cạnh | Tập 5 #shorts
+    Caption: Thứ Bảy, Tuấn ngồi canh cả ngày ở quán net để tìm thằng cày thuê. Máy trống duy nhất ở ngay cạnh nó. Nếu là bạn, bạn có bấm ĐỒNG Ý không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 6 "Solo" sắp ra. Theo dõi playlist Vô Đối.

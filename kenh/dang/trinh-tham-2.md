@@ -74,7 +74,7 @@ by code; voices are synthetic (Kokoro).
 
 **Tags:** mystery, whodunit, locked room mystery, detective puzzle, can you solve it, logic puzzle, lighthouse mystery
 
-**Pinned comment:** The watch says 9:14. Do you believe it? Reply with your answer before you watch the solution.
+**Pinned comment:** The watch says 9.14 (a dot, because YouTube turns "9:14" into a timestamp link past the end of the video). Do you believe it? Reply with your answer before you watch the solution.
 
 ## Built: The Bride Who Never Came Out (2026-12-08)
 
@@ -117,3 +117,25 @@ by code; voices are synthetic (Kokoro).
 **Tags:** mystery, whodunit, chess mystery, detective puzzle, can you solve it, logic puzzle, poison mystery
 
 **Pinned comment:** Look at the wall of photographs. Reply with your answer before you watch the solution.
+
+## Built: Gannet Rock teaser Short (2026-12-13)
+
+`hai-dang-ngan-giay-en/hai-dang-ngan-giay-en.mp4`, tall 1080x1920, 49 s, with `.srt` and `.vi.srt`. Built because the long cases
+got almost no impressions on the new channel (Gannet Rock: 2 impressions, 3 views in 30 hours): it tests the mystery topic in
+the Shorts feed. Every clue of the case, no solution; it sends the viewer to the full case. The user approved it on 2026-12-13.
+Published public on The Vance Cases on 2026-12-13 as https://youtube.com/shorts/e69aQMsr9Mg (not made for kids, AI-use answer
+"No"). The related-video link to the full case (SbK0qLtkUwg) needs the channel's one-time phone verification, so it was skipped;
+the description links the full case instead. If it also stalls (under about 50 views in 3 days, by 2026-12-16), stop the Vance
+channel.
+
+**Title:** Who Killed the Lighthouse Keeper? Can You Solve It? #shorts
+
+**Description:**
+
+A keeper dead behind a door bolted from the inside, a watch smashed at 9.14 and four suspects. Every clue is in this Short.
+Who killed the keeper? Comment your answer, then watch the full case: https://youtu.be/SbK0qLtkUwg
+
+This story and its characters are fictional. Paper layers generated with a local AI image model (FLUX.2 klein) and animated
+by code; voices are synthetic (Kokoro).
+
+#mystery #whodunit #puzzle

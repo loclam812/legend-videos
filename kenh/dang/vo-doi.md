@@ -82,3 +82,11 @@ The first episode in the format the analytics of 2026-12-13 pointed to (spoken c
     Title:   "Mày là Vô Đối hả?" Nó nhận thay tôi | Tập 9 #shorts
     Caption: Tuấn túm thằng kính ở máy số 9. Tôi vừa bảo nó "suỵt", và nó gật đầu: "Ừ. Tớ là Vô Đối." Chủ Nhật, solo trước cả quán, thua thì xóa nick. Nếu là bạn, bạn có đứng ra không? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 10 "Chủ Nhật" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-10-giay.mp4 (36 s)
+
+Same format as episode 9 (spoken conflict at 0 s, the twist by 11 s). Scheduled 2026-12-14 for 20/12 19:00: YouTube shorts/JpT-Owg_bJo (HEVC copy under 10 MB, playlist Vô Đối, not for kids, AI-use "Không") and a Facebook reel at the same time.
+
+    Title:   Không có mật khẩu, nó vẫn ra solo thay tôi | Tập 10 #shorts
+    Caption: Chủ Nhật, cả quán chờ Vô Đối. Thằng kính không có mật khẩu nick tôi, nên nó vào bằng Mây_Trắng level 9: "Nick phụ! Sợ à?" Hết hiệp một, nó quay lại: "Cậu... ngồi vào đi." Nếu là bạn, bạn có ngồi vào không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 11 "Đổi ghế" sắp ra. Theo dõi playlist Vô Đối.

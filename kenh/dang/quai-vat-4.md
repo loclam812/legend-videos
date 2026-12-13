@@ -4,7 +4,9 @@ Built on 2026-12-13/14 to keep the Into Deep Time schedule going after 18/12, in
 `quai-vat-3.md`. Figures checked on 2026-12-13 by web search (abstracts, museum pages, reference pages and press coverage; the
 papers were not read in full). Post each as a YouTube Short (title ends in #shorts) and a Facebook Reel (the caption line).
 
-Planned schedule (UTC+7): megatherium 19/12 19:00, archelon 20/12 19:00, dimetrodon 21/12 19:00. Not scheduled yet.
+Schedule (UTC+7): megatherium 19/12 19:00, archelon 20/12 19:00, dimetrodon 21/12 19:00. All three were scheduled on 2026-12-14
+on YouTube (shorts/IWIv0SsYaqY, Cp9LRyzFTSo, RmfcZWCQdBE; AI-use answer "No", not made for kids) and as Facebook Reels on Into
+Deep Time (caption line only), both from the re-encoded `xuat/<folder>-tai-len.mp4`.
 
 Every description ends with:
 

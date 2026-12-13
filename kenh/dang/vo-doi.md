@@ -74,3 +74,11 @@ Every description ends with:
     Title:   Ba đêm nhảy đôi với "bạn gái", hóa ra... | Tập 8 #shorts
     Caption: Máy số 9, áo xám. Mây_Trắng ngoài đời là một thằng con trai, và nó gọi to "Vô Đối" ngay giữa quán net, trước mặt Tuấn. #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 9 "Ai là Vô Đối?" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-09-giay.mp4 (35 s)
+
+The first episode in the format the analytics of 2026-12-13 pointed to (spoken conflict at 0 s, twist at 9 s, 35 s). Scheduled 2026-12-13 for 19/12 19:00: YouTube shorts/_gv1s7JMhNs (HEVC copy under 10 MB, playlist Vô Đối, not for kids, AI-use "Không") and a Facebook reel at the same time.
+
+    Title:   "Mày là Vô Đối hả?" Nó nhận thay tôi | Tập 9 #shorts
+    Caption: Tuấn túm thằng kính ở máy số 9. Tôi vừa bảo nó "suỵt", và nó gật đầu: "Ừ. Tớ là Vô Đối." Chủ Nhật, solo trước cả quán, thua thì xóa nick. Nếu là bạn, bạn có đứng ra không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 10 "Chủ Nhật" sắp ra. Theo dõi playlist Vô Đối.

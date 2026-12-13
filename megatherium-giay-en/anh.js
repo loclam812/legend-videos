@@ -1,0 +1,9 @@
+// The paper layers of the Megatherium short. pl-dong-co is copied from smilodon-giay-en, pg-voi from can-khung-long-giay-en.
+module.exports = ({ plate, prop, puppet }) => ({
+  "pl-dong-co": plate("An ice age grassland under a pale sky, layered torn paper: golden dry grass, low rolling hills, a few bare trees and distant snowy mountains."),
+  "pg-voi": puppet("an African elephant standing, big ears, long trunk hanging down, grey paper skin, seen exactly from the side", [1024, 768]),
+  "pg-mega": puppet("a Megatherium, an extinct giant ground sloth walking on all four legs, a heavy pear-shaped body much wider and taller at the hips, very thick hind legs, a thick heavy tail touching the ground, a small head with the round face of a modern sloth with a pale face, dark brown stripes around the eyes like a mask and a small black nose, shaggy brown fur, walking on the outer sides of its front feet with very long curved claws curled inward, seen exactly from the side, not a bear, not a capybara, not a dinosaur", [1536, 1024]),
+  "pg-mega-dung": puppet("a Megatherium, an extinct giant ground sloth standing upright on its two very thick hind legs, leaning back on its thick heavy tail like a tripod, a massive pear-shaped body wide at the hips, shaggy brown fur, a small head with the round face of a modern sloth with a pale face, dark brown stripes around the eyes like a mask and a small black nose, looking up, its long front arms raised high above its head with very long curved claws, seen exactly from the side, not a bear, not a dinosaur", [768, 1024]),
+  "pc-canh": prop("a long leafy tree branch with many green leaves, lying horizontally", [1536, 640]),
+});
+module.exports.style = "Layered paper cut-out illustration, handmade craft paper collage with visible paper grain, bold dark outlines, flat rich colours, soft drop shadows between the paper layers";

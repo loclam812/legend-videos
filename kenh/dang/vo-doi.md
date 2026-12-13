@@ -11,7 +11,7 @@ Sat 12/12 19:00, episode 2 Sat 12/12 21:00, episode 3 Sun 13/12 19:00, episode 4
 
 Scheduled on YouTube on 2026-12-11 by Claude (playlist "Vô Đối", oldest first; not made for kids; AI-use answer "Không", since the
 question covers only realistic people, events or scenes and AI music): episode 1 shorts/35FizKxWxTY, 2 shorts/sZs77dgjBS0,
-3 shorts/Te27mUx-VNc, 4 shorts/mUY96o8DQjg, 5 shorts/Lm6kp8sdz58, 6 shorts/OwOKzuAkpZ4 (16/12 19:00, uploaded as the HEVC copy under 10 MB, also on Facebook). Pin each comment once its video is public. Channel art in
+3 shorts/Te27mUx-VNc, 4 shorts/mUY96o8DQjg, 5 shorts/Lm6kp8sdz58, 6 shorts/OwOKzuAkpZ4 (16/12 19:00), 7 shorts/EcLmKm1BP7Y (17/12 19:00), 8 shorts/zIJE9fTml0s (18/12 19:00); 6 to 8 uploaded as the HEVC copies under 10 MB, also scheduled on Facebook. Pin each comment once its video is public. Channel art in
 `kenh/truyen-giay/` (avatar-youtube.png, bia-youtube.jpg; the banner's name was set in headless Chromium because ffmpeg here
 has no drawtext).
 

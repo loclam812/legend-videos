@@ -90,3 +90,11 @@ Same format as episode 9 (spoken conflict at 0 s, the twist by 11 s). Scheduled 
     Title:   Không có mật khẩu, nó vẫn ra solo thay tôi | Tập 10 #shorts
     Caption: Chủ Nhật, cả quán chờ Vô Đối. Thằng kính không có mật khẩu nick tôi, nên nó vào bằng Mây_Trắng level 9: "Nick phụ! Sợ à?" Hết hiệp một, nó quay lại: "Cậu... ngồi vào đi." Nếu là bạn, bạn có ngồi vào không? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 11 "Đổi ghế" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-11-giay.mp4 (41 s)
+
+Same format as episodes 9 and 10 (spoken conflict at 0 s, the twist at 9 s). Due 21/12 19:00; not scheduled yet.
+
+    Title:   Tôi ngồi vào máy, nhưng không đăng nhập Vô Đối | Tập 11 #shorts
+    Caption: Cả quán nhìn thằng Còi ngồi vào máy số 9. Tôi vẫn chơi bằng nick Mây_Trắng level 9, và hiệp hai thắng KingDance. Tuấn chỉ vào ghế cạnh nó: "Hiệp cuối, sang đây mà ngồi." Nếu là bạn, bạn có sang không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 12 "Hiệp cuối" sắp ra. Theo dõi playlist Vô Đối.

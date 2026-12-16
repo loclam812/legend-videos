@@ -93,8 +93,16 @@ Same format as episode 9 (spoken conflict at 0 s, the twist by 11 s). Scheduled 
 
 ## vo-doi-11-giay.mp4 (41 s)
 
-Same format as episodes 9 and 10 (spoken conflict at 0 s, the twist at 9 s). Due 21/12 19:00; not scheduled yet.
+Same format as episodes 9 and 10 (spoken conflict at 0 s, the twist at 9 s). Scheduled 2026-12-16 for 21/12 19:00: YouTube shorts/jnrntiQc3xM (HEVC copy under 10 MB, playlist Vô Đối, not for kids, AI-use "Không") and a Facebook reel at the same time.
 
     Title:   Tôi ngồi vào máy, nhưng không đăng nhập Vô Đối | Tập 11 #shorts
     Caption: Cả quán nhìn thằng Còi ngồi vào máy số 9. Tôi vẫn chơi bằng nick Mây_Trắng level 9, và hiệp hai thắng KingDance. Tuấn chỉ vào ghế cạnh nó: "Hiệp cuối, sang đây mà ngồi." Nếu là bạn, bạn có sang không? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 12 "Hiệp cuối" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-12-giay.mp4 (40 s)
+
+Same format as episodes 9 to 11 (spoken conflict at 0 s, the dilemma by 5 s). Due 22/12 19:00; not scheduled yet.
+
+    Title:   Nhảy thật thì lộ, nhảy gà thì bạn mất nick | Tập 12 #shorts
+    Caption: Hiệp cuối, Tuấn ngồi ngay cạnh nhìn tay tôi. Nhảy như Vô Đối thì nó nhận ra, nhảy như level 9 thì thằng kính mất nick. Rồi tôi quên mất ai đang ngồi cạnh, và gõ "gg". Nếu là bạn, bạn chọn nhảy thật hay nhảy gà? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 13 "gg" sắp ra. Theo dõi playlist Vô Đối.

@@ -122,3 +122,11 @@ Same format (spoken conflict at 0 s, the twist by 13 s). Scheduled 2026-12-17 fo
     Title:   Kẻ bắt nạt tôi bắt tôi dạy nó nhảy | Tập 14 #shorts
     Caption: Ngõ sau quán net, Tuấn nói: "Mày là Vô Đối." Tôi chờ một cú đấm, nhưng nó chỉ bảo: "Dạy tao nhảy, không thì cả trường biết." Lần đầu tiên, tôi ra điều kiện với nó. Nếu là bạn, bạn có dạy không? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 15 "Thầy trò" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-15-giay.mp4 (37 s)
+
+Same format (spoken conflict at 0 s, the role reversal by 8 s). Due 25/12 19:00; not scheduled yet.
+
+    Title:   Kẻ bắt nạt tôi giờ là học trò của tôi | Tập 15 #shorts
+    Caption: Mười giờ tối, máy số 9. Tuấn bấm đúng phím mà sai nhịp, và lần đầu tiên nó nghe tôi nói. Cùng lúc đó, video trận solo lan khắp server. Rồi HotGirl, người từng cười tôi, nhắn xin lỗi Vô Đối, và nói mai sẽ ra đúng quán của tôi. Nếu là bạn, bạn có nhận không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 16 "HotGirl" sắp ra. Theo dõi playlist Vô Đối.

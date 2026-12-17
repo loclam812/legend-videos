@@ -133,7 +133,7 @@ Same format (spoken conflict at 0 s, the role reversal by 8 s). Scheduled 2026-1
 
 ## vo-doi-16-giay.mp4 (39 s)
 
-Same format (spoken conflict at 0 s, her nick revealed by 7 s). Due 26/12 19:00; not scheduled yet. HotGirl reads with the VieNeu voice Trúc Ly.
+Same format (spoken conflict at 0 s, her nick revealed by 7 s). Scheduled 2026-12-17 for 26/12 19:00: YouTube shorts/hn44iMDXZ0I, Facebook reel. HotGirl reads with the VieNeu voice Trúc Ly.
 
     Title:   HotGirl ngồi cạnh tôi, nhắn tin cho Vô Đối | Tập 16 #shorts
     Caption: Cô ấy hỏi máy bên cạnh có ai ngồi chưa, rồi đăng nhập: HotGirl_9x. Cô ấy nhắn cho Vô Đối, và máy tôi kêu "ting" ngay sau lưng cô ấy. Tôi nói máy lỗi. Cô ấy nghiêng sang xem, tôi tắt cửa sổ chat chỉ một giây trước khi bị lộ. Rồi cô ấy cười tôi, lần thứ hai. Người cô ấy muốn cổ vũ đang ngồi ngay bên cạnh. Nếu là bạn, bạn có nói ra không? #audition #gamenhay #quannet #tuoitho #vodoi

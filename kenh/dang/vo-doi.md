@@ -178,3 +178,11 @@ Same format (spoken conflict at 0 s). Due 31/12 19:00; not scheduled yet.
     Title:   Tôi vô địch, nhưng tên người nhận giải là kẻ bắt nạt tôi | Tập 21 #shorts
     Caption: Hiệp năm, tôi dẫn trước, chỉ còn một mũi tên. Giường số mười hai. Năm triệu. Không được nhường. Ngón tay tôi dừng lại một giây, rồi tôi bấm. Vô Đối vô địch. Ô tên thật hiện lên, tôi đẩy bàn phím sang cho nó. "Tao không nhường. Tao thắng. Tiền của tao, tao cho ai thì cho." Nếu là bạn, bạn có làm vậy không? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 22 "Sau giải" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-22-giay.mp4 (35 s)
+
+Same format (spoken conflict at 0 s). Due 01/01 19:00; not scheduled yet. The classmate reads with the VieNeu voice Phạm Tuyên.
+
+    Title:   Cả lớp tưởng kẻ bắt nạt tôi là Vô Đối | Tập 22 #shorts
+    Caption: Sáng hôm sau, tên Tuấn nằm trên giải của Vô Đối, và cả lớp chỉ hỏi một câu: Vô Đối là ai? Tuấn nói: "Vô Đối là bạn tao. Nó không muốn ai biết." Rồi có đứa gạt tôi ra: "Tránh ra, Còi." Lần đầu tiên tôi trả lời: "Tên tôi là Minh." Tuấn chỉ nói: "Để nó yên." Bạn có đoán ra ai là Vô Đối không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 23 "Top 1" sắp ra. Theo dõi playlist Vô Đối.

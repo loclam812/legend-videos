@@ -171,18 +171,34 @@ Same format (spoken conflict at 0 s). Due 30/12 19:00; not scheduled yet.
     Caption: Mười giờ tối, quán chỉ còn hai đứa tôi, chung kết năm hiệp. Hiệp một tôi thắng, hiệp hai nó gỡ. Hiệp ba tôi dẫn hai một, thêm một hiệp nữa là vô địch. Hiệp bốn, nó nhắm mắt lại và nghe nhạc, như tôi đã dạy. Hai đều. Hiệp quyết định. Bạn đoán ai thắng? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 21 "Mũi tên cuối" sắp ra. Theo dõi playlist Vô Đối.
 
-## vo-doi-21-giay.mp4 (43 s)
+## vo-doi-21-giay.mp4 (32 s)
 
 Same format (spoken conflict at 0 s). Due 31/12 19:00; not scheduled yet.
 
-    Title:   Tôi vô địch, nhưng tên người nhận giải là kẻ bắt nạt tôi | Tập 21 #shorts
-    Caption: Hiệp năm, tôi dẫn trước, chỉ còn một mũi tên. Giường số mười hai. Năm triệu. Không được nhường. Ngón tay tôi dừng lại một giây, rồi tôi bấm. Vô Đối vô địch. Ô tên thật hiện lên, tôi đẩy bàn phím sang cho nó. "Tao không nhường. Tao thắng. Tiền của tao, tao cho ai thì cho." Nếu là bạn, bạn có làm vậy không? #audition #gamenhay #quannet #tuoitho #vodoi
-    Pinned:  Tập 22 "Sau giải" sắp ra. Theo dõi playlist Vô Đối.
+    Title:   Một mũi tên nữa là tôi vô địch. Và tôi nhấc tay lên | Tập 21 #shorts
+    Caption: Hiệp năm, tôi dẫn trước, chỉ còn một mũi tên. Cả server nín thở. Giường số mười hai. Năm triệu. "Không được nhường." Chỉ cần bấm, tôi vô địch. Ngón tay tôi dừng lại, rồi nhấc lên khỏi phím. Tôi đã quyết định. Nếu là bạn, bạn có nhường không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 22 "Quyết định" sắp ra. Theo dõi playlist Vô Đối.
 
-## vo-doi-22-giay.mp4 (35 s)
+## vo-doi-22-giay.mp4 (33 s)
 
-Same format (spoken conflict at 0 s). Due 01/01 19:00; not scheduled yet. The classmate reads with the VieNeu voice Phạm Tuyên.
+Same format (spoken line at 0 s). Due 01/01 19:00; not scheduled yet.
 
-    Title:   Cả lớp tưởng kẻ bắt nạt tôi là Vô Đối | Tập 22 #shorts
-    Caption: Sáng hôm sau, tên Tuấn nằm trên giải của Vô Đối, và cả lớp chỉ hỏi một câu: Vô Đối là ai? Tuấn nói: "Vô Đối là bạn tao. Nó không muốn ai biết." Rồi có đứa gạt tôi ra: "Tránh ra, Còi." Lần đầu tiên tôi trả lời: "Tên tôi là Minh." Tuấn chỉ nói: "Để nó yên." Bạn có đoán ra ai là Vô Đối không? #audition #gamenhay #quannet #tuoitho #vodoi
-    Pinned:  Tập 23 "Top 1" sắp ra. Theo dõi playlist Vô Đối.
+    Title:   Ai cũng nghĩ tôi sẽ nhường. Tôi bấm | Tập 22 #shorts
+    Caption: "Không được nhường." Và tôi bấm. Ba hai, Vô Đối vô địch. Tuấn ngồi im, năm triệu vừa tuột khỏi tay nó, rồi nó đứng dậy đi thẳng vào viện. Ô tên thật hiện lên. Tôi gõ tên nó, và số điện thoại nó cho tôi hôm đầu tiên học nhảy. Nó vẫn chưa biết gì. Bạn đoán chuyện gì xảy ra tiếp? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 23 "Cuộc gọi" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-23-giay.mp4 (42 s)
+
+Same format (spoken conflict at 0 s). Due 02/01 19:00; not scheduled yet. The organiser reads with the VieNeu voice Mai Anh.
+
+    Title:   Tôi vô địch, nhưng tiền thưởng lại gọi tới máy kẻ bắt nạt tôi | Tập 23 #shorts
+    Caption: "Alô, em Nguyễn Văn Tuấn, chủ nick Vô Đối phải không? Em vô địch, nhận giải năm triệu." "Dạ... vâng ạ." Nó hiểu ra ai đã ghi tên nó, và đứng lặng rất lâu bên giường mẹ. Hôm sau, ở ngõ sau quán, nó hỏi sao tôi cho nó tiền. Tôi vào giải chỉ để cả server biết Vô Đối là tôi. Giờ tôi thấy, tôi là ai không quan trọng. Cứ là chính mình, làm điều tốt. Bạn nghĩ sao? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 24 "Sau giải" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-24-giay.mp4 (35 s)
+
+Same format (spoken conflict at 0 s). Due 03/01 19:00; not scheduled yet. The classmate reads with the VieNeu voice Phạm Tuyên.
+
+    Title:   Thua chung kết mà tên nó lại ở giải của Vô Đối | Tập 24 #shorts
+    Caption: Sáng hôm sau, cả lớp đọc được tên Tuấn trên giải của Vô Đối. "Thua chung kết mà tên mày lại ở giải của Vô Đối?" "Ừ. Thì sao?" Tuấn nói: "Vô Đối là bạn tao. Nó không muốn ai biết." Rồi có đứa gạt tôi ra: "Tránh ra, Còi." Lần đầu tiên tôi trả lời: "Tên tôi là Minh." Tuấn chỉ nói: "Để nó yên." Bạn có đoán ra ai là Vô Đối không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 25 "Top 1" sắp ra. Theo dõi playlist Vô Đối.

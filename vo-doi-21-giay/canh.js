@@ -1,21 +1,18 @@
 // The scenes of Vô Đối, episode 21 (Lv 65), "Mũi tên cuối". The engine is giay/may.js; the layers are listed in anh.js.
 // Real life is grey paper; the game is flat. The two PCs of episode 19, round five on the stage, a sepia flash of the
-// pass, the bills and Tuấn, Minh's keyboard close with his hand (drawn by code: the model does not draw hands) stopping
-// and then pressing on the last arrow, the win, the prize form on Minh's monitor, and the lobby notice the next morning.
-// The first tag is on screen from frame 0: it does not pop in.
+// pass, the bills and Tuấn, then Minh's keyboard close with his hand (drawn by code: the model does not draw hands): the
+// finger stops over the space bar, lifts off it, and the picture freezes. The first tag is on screen from frame 0.
 const BPM = 128; // keep in step with PIECES.dance.bpm in giay/nhac.js: the HUD follows the music's beat grid
 const NICK = "x_VôĐối_x";
 const HOT = "HotGirl_9x";
-const PLATES = ["pl-quan-net", "pl-san-khau", "pl-sanh"];
+const PLATES = ["pl-quan-net", "pl-san-khau"];
 const CUTS = ["pg-dau-vui", "pg-dau-ngau", "pg-than-dung", "pg-than-a", "pg-than-b", "pg-than-c", "pg-king",
-  "pg-tuan-canh", "pg-coi-may-nghi", "pc-crt"];
+  "pg-tuan-canh", "pg-coi-may-nghi"];
 // which way the generated pieces face, found by looking at them: 1 means the piece faces left as generated
 const LEFT = { "tuan-canh": 1, "coi-may-nghi": 1 };
 // where each body's neck is, for pasting the shared head (measured in episode 1)
 const HEAD = { "pg-than-dung": [0.501, 0.435, 1.034], "pg-than-a": [0.472, 0.444, 0.935], "pg-than-b": [0.498, 0.446, 0.675], "pg-than-c": [0.47, 0.449, 0.983] };
 const POSES = ["pg-than-a", "pg-than-b", "pg-than-c", "pg-than-b"];
-// the black screen inside pc-crt's visible box: [left, top, width, height] as fractions, measured on the image (episode 1)
-const SCREEN = [0.108, 0.138, 0.79, 0.642];
 
 const wide = (name, height) => (height * L[name].w) / L[name].h;
 const me = (body, mood, x, y, height, opts) => avatar(body, `pg-dau-${mood}`, x, y, wide(body, height), HEAD[body], opts);
@@ -99,21 +96,6 @@ function keyboard(tip, shiver, p) {
   out.fillStyle = "#e3d9cc"; out.beginPath(); out.roundRect(x - 38, tip - 120, 76, 90, 28); out.fill(); out.stroke();
   out.restore();
 }
-// the net cafe monitor, close, with fn drawing the screen's contents into the clipped box (sx, sy, sw, sh)
-function monitor(ts, fn) {
-  const k = 1 + 0.02 * ts;
-  out.save(); out.translate(540, 900); out.scale(k, k); out.translate(-540, -900);
-  cafe(ts);
-  const w = 900, h = tall("pc-crt", w), x0 = 540 - w / 2, top = 1350 - h;
-  P("pc-crt", 540, 1350, w);
-  const [sx, sy, sw, sh] = [x0 + SCREEN[0] * w, top + SCREEN[1] * h, SCREEN[2] * w, SCREEN[3] * h];
-  out.save(); out.beginPath(); out.rect(sx, sy, sw, sh); out.clip();
-  const g = out.createLinearGradient(sx, sy, sx, sy + sh); g.addColorStop(0, "#3a137a"); g.addColorStop(1, "#0d3a6b");
-  out.fillStyle = g; out.fillRect(sx, sy, sw, sh);
-  fn(sx, sy, sw, sh);
-  out.restore();
-  out.restore();
-}
 // what comes back to him: the pass of episode 17 and the bills of episode 18, drawn as before, on dark paper
 function pass(x, y) {
   out.save(); out.translate(x, y); out.rotate(0.08); out.scale(1.6, 1.6);
@@ -143,15 +125,6 @@ function sepia(fn) {
   const g = out.createRadialGradient(540, 960, 400, 540, 960, 1150); g.addColorStop(0, "rgba(20,14,8,0)"); g.addColorStop(1, "rgba(20,14,8,.6)");
   out.save(); out.fillStyle = g; out.fillRect(0, 0, 1080, 1920); out.restore();
 }
-// the prize form on Minh's screen: the real name typed `typed` letters far, then confirmed
-function form(sx, sy, sw, sh, ts, typed, sent) {
-  glowText("NHẬN GIẢI · VÔ ĐỊCH", sx + sw / 2, sy + 70, 46, NEON.gold);
-  glowText(`Nick: ${NICK}`, sx + 40, sy + 160, 40, NEON.white, { align: "left" });
-  glowText(`Tên thật: ${NAME.slice(0, typed)}${!sent && Math.floor(ts * 2) % 2 ? "|" : ""}`, sx + 40, sy + 240, 40, NEON.white, { align: "left" });
-  out.fillStyle = sent ? "rgba(255,210,80,.6)" : "rgba(255,210,80,.25)"; out.fillRect(sx + sw / 2 - 150, sy + sh - 110, 300, 70);
-  glowText("Xác nhận", sx + sw / 2, sy + sh - 62, 38, NEON.gold);
-}
-const NAME = "Nguyễn Văn Tuấn";
 const ZONE = 0.75;
 
 const SCENES = [
@@ -175,67 +148,38 @@ const SCENES = [
     hud(now, BPM, from);
     chat([[1.0, HOT, "1 mũi nữa thôi anh ơi!!!"]], ts, 40, 1080, 1000, 1);
   } },
-  // what he knows comes back in sepia: the pass, the bills, Tuấn
-  { shots: ["nho"], draw(ts, i, u) {
-    const third = firstLine("nho") / 3, k = Math.min(2, Math.floor(u / third));
+  // the whole server holding its breath: the room chat floods, the watchers count up
+  { shots: ["chat"], flat: true, draw(ts) {
+    const now = window.NOW, b = beats(now, BPM) - beats(barAfter(now - ts), BPM);
+    stage(ts, b);
+    dim(0.35);
+    glowText(`Đang xem: ${Math.floor(1180 + 140 * ts).toLocaleString("vi-VN")}`, 540, 300, 46, NEON.gold);
+    chat([[0.1, "Sói_Ca", "VÔ ĐỐI 1 MŨI NỮA!!!"], [0.5, "Mèo_Mun", "King cố lên!!!"], [0.9, HOT, "anh ơi!!!"], [1.3, "Rồng_Đỏ", "đừng hụt nhé"], [1.7, "Bé_Bông", "tim tôi =(("]], ts, 40, 420, 1000, 5);
+  } },
+  // what he knows comes back in sepia: the pass and the bills, then Tuấn's own words
+  { shots: ["nho"], draw(ts, i, u, line, v) {
+    const first = firstLine("nho"), k = line === 0 ? (v < first / 2 ? 0 : 1) : 2;
     sepia(() => {
       out.save(); out.fillStyle = "#2b2d31"; out.fillRect(0, 0, 1080, 1920); out.restore();
       if (k === 0) pass(540, 900);
       else if (k === 1) { bill(470, 820, -0.12); bill(610, 900, 0.1); bill(540, 990, -0.03); }
       else push(0, 1.5, 0, 330, 1300, () => row(ts));
     });
-    tag(["GIƯỜNG 12", "5 TRIỆU", "KHÔNG ĐƯỢC NHƯỜNG"][k], 90, 1180, -0.04, pop(k * third + 0.1, u), 60);
+    tag(["GIƯỜNG 12", "5 TRIỆU", "KHÔNG ĐƯỢC NHƯỜNG"][k], 90, 1180, -0.04, pop([0.1, first / 2 + 0.1, first + 0.1][k], u), 60);
   } },
-  // the keyboard, close: the finger stops over the space bar for a second, trembling
-  { shots: ["dung"], draw(ts) {
-    keyboard(SPACE_TOP - 14, 3 * Math.sin(ts * 40), 0.55 + 0.17 * Math.min(1, ts / 2));
-  } },
-  // then it presses as the marker reaches the zone: PERFECT
-  { shots: ["bam"], draw(ts) {
-    const at = 0.45, down = sm(0, 1, Math.min(1, Math.max(0, (ts - at) / 0.12)));
-    keyboard(SPACE_TOP - 14 + 34 * down, 0, Math.min(ZONE, 0.72 + 0.03 * Math.min(1, ts / at)));
-    if (ts > at) glowText("PERFECT", 540, 1760, 120, NEON.gold, { k: pop(at, ts) });
-  } },
-  // Vô Đối wins 3-2
-  { shots: ["thang"], flat: true, draw(ts) {
-    plate("pl-san-khau", ts, 7);
-    confetti(ts);
-    me(POSES[Math.floor(ts * 2.1) % 4], "vui", 300, 1300 - 18 * Math.abs(Math.sin(ts * 6.7)), 580);
-    out.save(); out.globalAlpha = 0.6; P("pg-king", 790, 1300, wide("pg-king", 560), { shadow: 0 }); out.restore();
-    badge(65, NICK, 300, 640, 1.0);
-    badge(20, "KingDance", 790, 640, 0.9);
-    glowText("3 - 2", 540, 300, 120, NEON.cyan, { k: pop(0.2, ts) });
-    glowText("VÔ ĐỊCH", 300, 470, 80, NEON.gold, { k: pop(0.6, ts) });
-    chat([[1.0, "Sói_Ca", "VÔ ĐỊCH!!!"], [2.0, HOT, "em biết mà ^^"]], ts, 40, 1460, 1000, 2);
-  } },
-  // the real-name box on Minh's screen; Tuấn refuses pity; Minh answers
-  { shots: ["ten"], draw(ts, i, u, line) {
-    if (line === 0) monitor(ts, (sx, sy, sw, sh) => form(sx, sy, sw, sh, ts, 0, false));
-    else if (line === 1) {
-      push(0, 1.3 + 0.04 * ts, 0, 330, 1300, () => row(ts));
-      tag("KHÔNG CẦN THƯƠNG", 90, 720, -0.05, pop(0.2 + window.CUT.find((c) => c.label === "ten").lines[0].dur, u), 60);
-    } else {
-      push(0, 1.3 + 0.04 * ts, 0, 800, 1350, () => row(ts));
-      tag("TAO THẮNG.", 380, 640, 0.04, pop(0.2 + window.CUT.find((c) => c.label === "ten").lines.slice(0, 2).reduce((sum, l) => sum + l.dur, 0), u), 66);
+  // the keyboard, close, in one scene so no sheet of paper slides between: the finger stops over the space bar,
+  // trembling, the marker closing on the zone; then it lifts off the key and the picture freezes just short of the zone
+  { shots: ["dung", "kết"], draw(ts, i, u) {
+    if (i === 0) {
+      keyboard(SPACE_TOP - 14, 3 * Math.sin(ts * 40), 0.5 + 0.14 * Math.min(1, ts / (durOf("dung") + 0.6)));
+      return;
     }
-  } },
-  // Tuấn types his own name and confirms; the next morning the lobby notice shows it
-  { shots: ["kết"], draw(ts, i, u, line, v) {
-    const said = durOf("kết"), first = firstLine("kết");
-    if (u < first + 1.2) {
-      const typed = Math.max(0, Math.min(NAME.length, Math.floor((u - 0.2) / 0.07)));
-      monitor(ts, (sx, sy, sw, sh) => form(sx, sy, sw, sh, ts, typed, u > first + 0.6));
-    } else {
-      plate("pl-sanh", ts, 4);
-      out.save(); out.fillStyle = "rgba(10,8,30,.84)"; out.strokeStyle = NEON.gold; out.lineWidth = 5;
-      out.beginPath(); out.roundRect(80, 620, 920, 560, 26); out.fill(); out.stroke(); out.restore();
-      glowText("NHÀ VÔ ĐỊCH SERVER", 540, 720, 60, NEON.gold);
-      badge(65, NICK, 540, 830, 1.2);
-      glowText("Người nhận giải:", 540, 960, 44, NEON.white);
-      glowText(NAME, 540, 1070, 76, NEON.gold, { k: pop(first + 1.8, u) });
-    }
+    const said = durOf("kết"), t = Math.min(u, said);
+    const up = sm(0, 1, Math.min(1, t / 1.1));
+    keyboard(SPACE_TOP - 14 - 220 * up, u < said ? 2 * Math.sin(u * 40) : 0, 0.64 + 0.08 * Math.min(1, t / said));
+    if (u > said) { out.save(); out.globalAlpha = Math.min(0.35, (u - said) * 0.6); out.fillStyle = "#e8e8ea"; out.fillRect(0, 0, 1080, 1920); out.restore(); }
     if (u > said + 0.3) dim(0.25);
-    tag("TẬP 22 · SAU GIẢI", 180, 1590, -0.03, pop(said + 0.8, u), 60);
+    tag("TẬP 22 · QUYẾT ĐỊNH", 160, 1590, -0.03, pop(said + 0.8, u), 58);
   } },
 ];
 

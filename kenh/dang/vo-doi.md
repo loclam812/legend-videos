@@ -154,3 +154,27 @@ Same format (spoken conflict at 0 s). Due 28/12 19:00; not scheduled yet.
     Title:   Tôi mang cặp đến nhà kẻ bắt nạt, và thấy xấp viện phí | Tập 18 #shorts
     Caption: Tôi mang cái cặp Tuấn bỏ quên đến nhà nó. "Ai cho mày đến đây?" Trên bàn là một xấp phiếu viện phí, tờ nào cũng đóng dấu còn nợ. Điện thoại reo: "Dạ... con vào viện ngay." Giờ tôi mới hiểu năm triệu để làm gì. Tôi chưa tha thứ cho nó, nhưng tối đó tôi dạy nó thêm một tiếng. Nếu là bạn, bạn có giúp không? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 19 "Bán kết" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-19-giay.mp4 (33 s)
+
+Same format (spoken conflict at 0 s). Due 29/12 19:00; not scheduled yet.
+
+    Title:   Tôi dạy kẻ bắt nạt nhảy, và nó vào chung kết | Tập 19 #shorts
+    Caption: Bán kết, hai trận cùng lúc trên hai máy cạnh nhau. Tuấn thua hiệp một, tôi chỉ nói: đừng nhìn tay, nghe nhạc. Trận của tôi xong sau hai hiệp, HotGirl cổ vũ Vô Đối trong phòng chat. Hiệp ba, lần đầu tiên nó nhảy theo nhạc. Rồi nó quay sang: "Chung kết, mày không được nhường." Nó không biết, tôi đã nghĩ đến chuyện đó. Nếu là bạn, bạn có nhường không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 20 "Chung kết" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-20-giay.mp4 (36 s)
+
+Same format (spoken conflict at 0 s). Due 30/12 19:00; not scheduled yet.
+
+    Title:   Chung kết 5 hiệp với kẻ từng bắt nạt tôi | Tập 20 #shorts
+    Caption: Mười giờ tối, quán chỉ còn hai đứa tôi, chung kết năm hiệp. Hiệp một tôi thắng, hiệp hai nó gỡ. Hiệp ba tôi dẫn hai một, thêm một hiệp nữa là vô địch. Hiệp bốn, nó nhắm mắt lại và nghe nhạc, như tôi đã dạy. Hai đều. Hiệp quyết định. Bạn đoán ai thắng? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 21 "Mũi tên cuối" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-21-giay.mp4 (43 s)
+
+Same format (spoken conflict at 0 s). Due 31/12 19:00; not scheduled yet.
+
+    Title:   Tôi vô địch, nhưng tên người nhận giải là kẻ bắt nạt tôi | Tập 21 #shorts
+    Caption: Hiệp năm, tôi dẫn trước, chỉ còn một mũi tên. Giường số mười hai. Năm triệu. Không được nhường. Ngón tay tôi dừng lại một giây, rồi tôi bấm. Vô Đối vô địch. Ô tên thật hiện lên, tôi đẩy bàn phím sang cho nó. "Tao không nhường. Tao thắng. Tiền của tao, tao cho ai thì cho." Nếu là bạn, bạn có làm vậy không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 22 "Sau giải" sắp ra. Theo dõi playlist Vô Đối.

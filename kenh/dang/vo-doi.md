@@ -138,3 +138,19 @@ Same format (spoken conflict at 0 s, her nick revealed by 7 s). Scheduled 2026-1
     Title:   HotGirl ngồi cạnh tôi, nhắn tin cho Vô Đối | Tập 16 #shorts
     Caption: Cô ấy hỏi máy bên cạnh có ai ngồi chưa, rồi đăng nhập: HotGirl_9x. Cô ấy nhắn cho Vô Đối, và máy tôi kêu "ting" ngay sau lưng cô ấy. Tôi nói máy lỗi. Cô ấy nghiêng sang xem, tôi tắt cửa sổ chat chỉ một giây trước khi bị lộ. Rồi cô ấy cười tôi, lần thứ hai. Người cô ấy muốn cổ vũ đang ngồi ngay bên cạnh. Nếu là bạn, bạn có nói ra không? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 17 "Giải đấu" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-17-giay.mp4 (36 s)
+
+Same format (spoken conflict at 0 s). Due 27/12 19:00; not scheduled yet.
+
+    Title:   Kẻ bắt nạt tôi cần 5 triệu, và không nói vì sao | Tập 17 #shorts
+    Caption: Tuấn nói nó phải vô địch giải đấu server, dù mới tập được một tuần. Giải nhất năm triệu, và chỉ người thắng phải xưng tên thật. Tôi hỏi tiền để làm gì, nó bảo không phải việc của tôi. Đêm đó, tôi trả lời HotGirl bằng một cái tên trong danh sách. Rồi nó chạy về, bỏ quên cái cặp, trong cặp có một tấm thẻ của bệnh viện. Bạn đoán năm triệu đó để làm gì? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 18 "Nhà Tuấn" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-18-giay.mp4 (35 s)
+
+Same format (spoken conflict at 0 s). Due 28/12 19:00; not scheduled yet.
+
+    Title:   Tôi mang cặp đến nhà kẻ bắt nạt, và thấy xấp viện phí | Tập 18 #shorts
+    Caption: Tôi mang cái cặp Tuấn bỏ quên đến nhà nó. "Ai cho mày đến đây?" Trên bàn là một xấp phiếu viện phí, tờ nào cũng đóng dấu còn nợ. Điện thoại reo: "Dạ... con vào viện ngay." Giờ tôi mới hiểu năm triệu để làm gì. Tôi chưa tha thứ cho nó, nhưng tối đó tôi dạy nó thêm một tiếng. Nếu là bạn, bạn có giúp không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 19 "Bán kết" sắp ra. Theo dõi playlist Vô Đối.

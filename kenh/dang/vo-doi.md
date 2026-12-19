@@ -201,4 +201,12 @@ Same format (spoken conflict at 0 s). Due 03/01 19:00; not scheduled yet. The cl
 
     Title:   Thua chung kết mà tên nó lại ở giải của Vô Đối | Tập 24 #shorts
     Caption: Sáng hôm sau, cả lớp đọc được tên Tuấn trên giải của Vô Đối. "Thua chung kết mà tên mày lại ở giải của Vô Đối?" "Ừ. Thì sao?" Tuấn nói: "Vô Đối là bạn tao. Nó không muốn ai biết." Rồi có đứa gạt tôi ra: "Tránh ra, Còi." Lần đầu tiên tôi trả lời: "Tên tôi là Minh." Tuấn chỉ nói: "Để nó yên." Bạn có đoán ra ai là Vô Đối không? #audition #gamenhay #quannet #tuoitho #vodoi
-    Pinned:  Tập 25 "Top 1" sắp ra. Theo dõi playlist Vô Đối.
+    Pinned:  Tập 25 "Cái tên" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-25-giay.mp4 (33 s)
+
+Same format (spoken conflict at 0 s); the last frame matches the first so the Short loops. Due 04/01 19:00; not scheduled yet.
+
+    Title:   Cô ấy hỏi: "Tên thật của anh là Nguyễn Văn Tuấn ạ?" | Tập 25 #shorts
+    Caption: Thông báo của giải ghi tên người nhận năm triệu: Nguyễn Văn Tuấn. Cả server tin đó là tên thật của Vô Đối. Tối đó HotGirl nhắn: "Mai tan học, em đợi anh ở cổng trường ^^". Nói không phải, cô ấy sẽ hỏi tôi là ai. Im lặng, thì mai Tuấn gặp cô ấy. Tôi gõ "đừng đến", nhưng cô ấy đã thoát. Nếu là bạn, bạn trả lời sao? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 26 "Cổng trường" sắp ra. Theo dõi playlist Vô Đối.

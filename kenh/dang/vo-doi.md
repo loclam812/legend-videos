@@ -141,7 +141,7 @@ Same format (spoken conflict at 0 s, her nick revealed by 7 s). Scheduled 2026-1
 
 ## vo-doi-17-giay.mp4 (36 s)
 
-Same format (spoken conflict at 0 s). Due 27/12 19:00; not scheduled yet.
+Same format (spoken conflict at 0 s). Scheduled 2026-12-19 for 27/12 19:00: YouTube shorts/ewcK9YMsSsM, Facebook reel.
 
     Title:   Kẻ bắt nạt tôi cần 5 triệu, và không nói vì sao | Tập 17 #shorts
     Caption: Tuấn nói nó phải vô địch giải đấu server, dù mới tập được một tuần. Giải nhất năm triệu, và chỉ người thắng phải xưng tên thật. Tôi hỏi tiền để làm gì, nó bảo không phải việc của tôi. Đêm đó, tôi trả lời HotGirl bằng một cái tên trong danh sách. Rồi nó chạy về, bỏ quên cái cặp, trong cặp có một tấm thẻ của bệnh viện. Bạn đoán năm triệu đó để làm gì? #audition #gamenhay #quannet #tuoitho #vodoi
@@ -149,7 +149,7 @@ Same format (spoken conflict at 0 s). Due 27/12 19:00; not scheduled yet.
 
 ## vo-doi-18-giay.mp4 (35 s)
 
-Same format (spoken conflict at 0 s). Due 28/12 19:00; not scheduled yet.
+Same format (spoken conflict at 0 s). Scheduled 2026-12-19 for 28/12 19:00: YouTube shorts/nZdN27Vq2Mk, Facebook reel.
 
     Title:   Tôi mang cặp đến nhà kẻ bắt nạt, và thấy xấp viện phí | Tập 18 #shorts
     Caption: Tôi mang cái cặp Tuấn bỏ quên đến nhà nó. "Ai cho mày đến đây?" Trên bàn là một xấp phiếu viện phí, tờ nào cũng đóng dấu còn nợ. Điện thoại reo: "Dạ... con vào viện ngay." Giờ tôi mới hiểu năm triệu để làm gì. Tôi chưa tha thứ cho nó, nhưng tối đó tôi dạy nó thêm một tiếng. Nếu là bạn, bạn có giúp không? #audition #gamenhay #quannet #tuoitho #vodoi
@@ -157,7 +157,7 @@ Same format (spoken conflict at 0 s). Due 28/12 19:00; not scheduled yet.
 
 ## vo-doi-19-giay.mp4 (33 s)
 
-Same format (spoken conflict at 0 s). Due 29/12 19:00; not scheduled yet.
+Same format (spoken conflict at 0 s). Scheduled 2026-12-19 for 29/12 19:00: YouTube shorts/0UhyWCsGQg0, Facebook reel.
 
     Title:   Tôi dạy kẻ bắt nạt nhảy, và nó vào chung kết | Tập 19 #shorts
     Caption: Bán kết, hai trận cùng lúc trên hai máy cạnh nhau. Tuấn thua hiệp một, tôi chỉ nói: đừng nhìn tay, nghe nhạc. Trận của tôi xong sau hai hiệp, HotGirl cổ vũ Vô Đối trong phòng chat. Hiệp ba, lần đầu tiên nó nhảy theo nhạc. Rồi nó quay sang: "Chung kết, mày không được nhường." Nó không biết, tôi đã nghĩ đến chuyện đó. Nếu là bạn, bạn có nhường không? #audition #gamenhay #quannet #tuoitho #vodoi
@@ -165,7 +165,7 @@ Same format (spoken conflict at 0 s). Due 29/12 19:00; not scheduled yet.
 
 ## vo-doi-20-giay.mp4 (36 s)
 
-Same format (spoken conflict at 0 s). Due 30/12 19:00; not scheduled yet.
+Same format (spoken conflict at 0 s). Scheduled 2026-12-19 for 30/12 19:00: YouTube shorts/2rohP2BB7k0, Facebook reel.
 
     Title:   Chung kết 5 hiệp với kẻ từng bắt nạt tôi | Tập 20 #shorts
     Caption: Mười giờ tối, quán chỉ còn hai đứa tôi, chung kết năm hiệp. Hiệp một tôi thắng, hiệp hai nó gỡ. Hiệp ba tôi dẫn hai một, thêm một hiệp nữa là vô địch. Hiệp bốn, nó nhắm mắt lại và nghe nhạc, như tôi đã dạy. Hai đều. Hiệp quyết định. Bạn đoán ai thắng? #audition #gamenhay #quannet #tuoitho #vodoi
@@ -173,7 +173,7 @@ Same format (spoken conflict at 0 s). Due 30/12 19:00; not scheduled yet.
 
 ## vo-doi-21-giay.mp4 (32 s)
 
-Same format (spoken conflict at 0 s). Due 31/12 19:00; not scheduled yet.
+Same format (spoken conflict at 0 s). Scheduled 2026-12-19 for 31/12 19:00: YouTube shorts/jVrrF2M1xZo, Facebook reel.
 
     Title:   Một mũi tên nữa là tôi vô địch. Và tôi nhấc tay lên | Tập 21 #shorts
     Caption: Hiệp năm, tôi dẫn trước, chỉ còn một mũi tên. Cả server nín thở. Giường số mười hai. Năm triệu. "Không được nhường." Chỉ cần bấm, tôi vô địch. Ngón tay tôi dừng lại, rồi nhấc lên khỏi phím. Tôi đã quyết định. Nếu là bạn, bạn có nhường không? #audition #gamenhay #quannet #tuoitho #vodoi
@@ -181,7 +181,7 @@ Same format (spoken conflict at 0 s). Due 31/12 19:00; not scheduled yet.
 
 ## vo-doi-22-giay.mp4 (33 s)
 
-Same format (spoken line at 0 s). Due 01/01 19:00; not scheduled yet.
+Same format (spoken line at 0 s). Scheduled 2026-12-19 for 01/01 19:00: YouTube shorts/nrDow3byS3E, Facebook reel.
 
     Title:   Ai cũng nghĩ tôi sẽ nhường. Tôi bấm | Tập 22 #shorts
     Caption: "Không được nhường." Và tôi bấm. Ba hai, Vô Đối vô địch. Tuấn ngồi im, năm triệu vừa tuột khỏi tay nó, rồi nó đứng dậy đi thẳng vào viện. Ô tên thật hiện lên. Tôi gõ tên nó, và số điện thoại nó cho tôi hôm đầu tiên học nhảy. Nó vẫn chưa biết gì. Bạn đoán chuyện gì xảy ra tiếp? #audition #gamenhay #quannet #tuoitho #vodoi
@@ -189,7 +189,7 @@ Same format (spoken line at 0 s). Due 01/01 19:00; not scheduled yet.
 
 ## vo-doi-23-giay.mp4 (42 s)
 
-Same format (spoken conflict at 0 s). Due 02/01 19:00; not scheduled yet. The organiser reads with the VieNeu voice Mai Anh.
+Same format (spoken conflict at 0 s). Scheduled 2026-12-19 for 02/01 19:00: YouTube shorts/Iv6--USX3zI, Facebook reel. The organiser reads with the VieNeu voice Mai Anh.
 
     Title:   Tôi vô địch, nhưng tiền thưởng lại gọi tới máy kẻ bắt nạt tôi | Tập 23 #shorts
     Caption: "Alô, em Nguyễn Văn Tuấn, chủ nick Vô Đối phải không? Em vô địch, nhận giải năm triệu." "Dạ... vâng ạ." Nó hiểu ra ai đã ghi tên nó, và đứng lặng rất lâu bên giường mẹ. Hôm sau, ở ngõ sau quán, nó hỏi sao tôi cho nó tiền. Tôi vào giải chỉ để cả server biết Vô Đối là tôi. Giờ tôi thấy, tôi là ai không quan trọng. Cứ là chính mình, làm điều tốt. Bạn nghĩ sao? #audition #gamenhay #quannet #tuoitho #vodoi
@@ -197,7 +197,7 @@ Same format (spoken conflict at 0 s). Due 02/01 19:00; not scheduled yet. The or
 
 ## vo-doi-24-giay.mp4 (35 s)
 
-Same format (spoken conflict at 0 s). Due 03/01 19:00; not scheduled yet. The classmate reads with the VieNeu voice Phạm Tuyên.
+Same format (spoken conflict at 0 s). Scheduled 2026-12-19 for 03/01 19:00: YouTube shorts/evldHE3bbKs, Facebook reel. The classmate reads with the VieNeu voice Phạm Tuyên.
 
     Title:   Thua chung kết mà tên nó lại ở giải của Vô Đối | Tập 24 #shorts
     Caption: Sáng hôm sau, cả lớp đọc được tên Tuấn trên giải của Vô Đối. "Thua chung kết mà tên mày lại ở giải của Vô Đối?" "Ừ. Thì sao?" Tuấn nói: "Vô Đối là bạn tao. Nó không muốn ai biết." Rồi có đứa gạt tôi ra: "Tránh ra, Còi." Lần đầu tiên tôi trả lời: "Tên tôi là Minh." Tuấn chỉ nói: "Để nó yên." Bạn có đoán ra ai là Vô Đối không? #audition #gamenhay #quannet #tuoitho #vodoi
@@ -205,7 +205,7 @@ Same format (spoken conflict at 0 s). Due 03/01 19:00; not scheduled yet. The cl
 
 ## vo-doi-25-giay.mp4 (33 s)
 
-Same format (spoken conflict at 0 s); the last frame matches the first so the Short loops. Due 04/01 19:00; not scheduled yet.
+Same format (spoken conflict at 0 s); the last frame matches the first so the Short loops. Scheduled 2026-12-19 for 04/01 19:00: YouTube shorts/1Vit7-9bS4U, Facebook reel.
 
     Title:   Cô ấy hỏi: "Tên thật của anh là Nguyễn Văn Tuấn ạ?" | Tập 25 #shorts
     Caption: Thông báo của giải ghi tên người nhận năm triệu: Nguyễn Văn Tuấn. Cả server tin đó là tên thật của Vô Đối. Tối đó HotGirl nhắn: "Mai tan học, em đợi anh ở cổng trường ^^". Nói không phải, cô ấy sẽ hỏi tôi là ai. Im lặng, thì mai Tuấn gặp cô ấy. Tôi gõ "đừng đến", nhưng cô ấy đã thoát. Nếu là bạn, bạn trả lời sao? #audition #gamenhay #quannet #tuoitho #vodoi

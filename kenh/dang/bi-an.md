@@ -3,7 +3,10 @@
 Built on 2026-12-14 to test the mystery topic on Into Deep Time with searchable real subjects, after the fictional Inspector Vance
 cases got almost no impressions on their own new channel. Same frame-zero hook format as the named-animal Shorts. Facts checked on
 2026-12-14 by web search (Royal Museums Greenwich, National Park Service Fort Raleigh, National Geographic 2018, History.com; some
-NPS pages could not be read); the details left out and why are in the header of each `loi.js`. Not scheduled yet.
+NPS pages could not be read); the details left out and why are in the header of each `loi.js`.
+
+Schedule (UTC+7): mary-celeste 22/12 19:00, roanoke 23/12 19:00. Both were scheduled on 2026-12-14 on YouTube (shorts/tL9El5N_T1A,
+AEP6BYQPGrc; AI-use answer "No", not made for kids) and as Facebook Reels on Into Deep Time (caption line only).
 
 Every description ends with:
 

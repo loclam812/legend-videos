@@ -4,9 +4,12 @@ Draft. Check every source below against the paper before publishing.
 
 ## Title
 
-Recommended:
+Live since 2026-12-19 (youtu.be/FIaJSzlUC5w):
 
-    When Insects Ruled the Sky: Earth 300 Million Years Ago
+    Earth 300 Million Years Ago: Giant Insects, Meganeura and Arthropleura
+
+It went up as "When Insects Ruled the Sky: Earth 300 Million Years Ago" and got 59 impressions and 4 views in its first
+weeks; it was renamed to put the searched names (Meganeura, Arthropleura) in the title.
 
 Alternatives:
 

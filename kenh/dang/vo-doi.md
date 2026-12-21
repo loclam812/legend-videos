@@ -210,3 +210,11 @@ Same format (spoken conflict at 0 s); the last frame matches the first so the Sh
     Title:   Cô ấy hỏi: "Tên thật của anh là Nguyễn Văn Tuấn ạ?" | Tập 25 #shorts
     Caption: Thông báo của giải ghi tên người nhận năm triệu: Nguyễn Văn Tuấn. Cả server tin đó là tên thật của Vô Đối. Tối đó HotGirl nhắn: "Mai tan học, em đợi anh ở cổng trường ^^". Nói không phải, cô ấy sẽ hỏi tôi là ai. Im lặng, thì mai Tuấn gặp cô ấy. Tôi gõ "đừng đến", nhưng cô ấy đã thoát. Nếu là bạn, bạn trả lời sao? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 26 "Cổng trường" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-26-giay.mp4 (41 s)
+
+Same format (spoken conflict at 0 s), plus the first premise test (2026-12-21): a strip at the top from frame 0 ("Ở lớp, tôi là thằng Còi. / Trong game, tôi là Vô Đối, top server.") and a second line that says who is who, because episode 9 lost about half its viewers between 3 and 6 s. Compare its retention at 3 to 6 s with episode 9's. Holds what was planned as episode 27 (Tuấn's answer): the user found the first 32 s cut too thin for a day's wait, so that cut (YouTube R40HsQVdjXs) was deleted on 2026-12-21. Scheduled 2026-12-21 for 05/01 19:00: YouTube shorts/OqxNuOgD9FM, Facebook reel.
+
+    Title:   "Anh là Vô Đối phải không?" Cô ấy hỏi nhầm người | Tập 26 #shorts
+    Caption: Cả server tưởng Tuấn là Vô Đối. Vô Đối thật là tôi, thằng Còi đứng ngay cạnh nó. HotGirl đợi ở cổng trường và hỏi Tuấn trước cả lớp. Nhận, thì cả trường nể nó. Tuấn suýt gật đầu, rồi nói: "Không phải anh. Vô Đối là bạn anh." Cô ấy hỏi bạn anh là ai, rồi nhìn sang tôi, như đã gặp ở đâu rồi. Cô ấy nhận ra chưa? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 27 "Ngồi cạnh" sắp ra. Theo dõi playlist Vô Đối.

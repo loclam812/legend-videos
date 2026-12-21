@@ -3,7 +3,10 @@
 Built on 2026-12-20/21 for Into Deep Time after the first named-animal long video (5OBN6B5yrHI) was shown 760 times in its
 first day but held viewers for only 22 s. A size comparison is a format people search for all year, and the paper layers
 already draw every animal to scale beside a person and a school bus. Twenty-one animals, smallest to biggest; the figures and
-their sources are in the header of `kich-thuoc-giay-en/loi.js`. Not posted yet.
+their sources are in the header of `kich-thuoc-giay-en/loi.js`. Uploaded on 2026-12-21 and scheduled public for
+2026-12-23 19:00 GMT+7: https://youtu.be/ApqcTkX4_no. The `.srt` was published as the English captions afterwards from the
+video's Languages page (Upload manually, then the editor's menu, Upload file, Publish). Custom thumbnail "HOW BIG WERE THEY?":
+Argentinosaurus beside the bus and a person at one scale (25 px per meter), file `xuat/thumb.jpg`.
 
 ## Title
 

@@ -299,23 +299,8 @@ const SCENES = [
     ring(760, 720, 260, sm(0.6, 1.4, v));
     tag("ALONE UNTIL 8:50", 80, 110, -0.02, pop(0.5, v), 56);
   } },
-  { shots: ["r3"], draw(ts, i, u, line, v) {
-    if (line === 0) {
-      cam(ts, () => { back("pl-khung-cua", ts, 10); screwPlate(960, 470, 1.4); }, { from: 1.1, rate: 0.02, cy: 470 });
-      tag("ONLY TOM SAW IT BOLTED", 80, 110, -0.02, pop(0.6, v), 52);
-      tag("NO TORN WOOD", 1200, 260, 0.03, pop(4, v), 54);
-      return;
-    }
-    // earlier that day: the plate comes off screw by screw, so the door only looks bolted
-    const off = sm(0.4, 3.2, v);
-    cam(ts, () => {
-      back("pl-khung-cua", ts, 10); dark(0.2);
-      screwPlate(960, 470, 1.4, { plate: 1, holes: 1 - off });
-      out.save(); out.globalAlpha = sm(3.2, 3.8, v); screwPlate(960, 470, 1.4); out.restore();
-    }, { from: 1.1, rate: 0.01, cy: 470 });
-    tag("UNSCREWED BEFOREHAND", 80, 110, -0.02, pop(0.4, v), 54);
-    if (v > 3.6) stamp("NEVER BOLTED", 1400, 700, pop(3.8, v), RED, 60);
-  } },
+  // the 3D cutaway of thap.js: who stood where, the clean holes, and the plate dropped inside
+  { shots: ["r3"], draw(ts, i, u, line, v) { tower(ts, line, v); } },
   { shots: ["r4"], draw(ts, i, u, line, v) {
     if (line === 0) {
       cam(ts, () => { netShed(ts); piece("pg-vance", 1450, 1100, 300, ts, { talk: 1 }); piece("pg-tom", 600, 1100, 300, ts, { right: 1 }); }, { from: 1.02, rate: 0.03, cx: 600, cy: 700 });
@@ -339,4 +324,5 @@ const SCENES = [
   } },
 ];
 
-start({ plates: PLATES, cuts: CUTS, scenes: SCENES, card: ["Did you solve it?", "THE LAST LIGHT AT GANNET ROCK", ""] });
+let tower;
+import("./thap.js").then((m) => { tower = m.tower; start({ plates: PLATES, cuts: CUTS, scenes: SCENES, card: ["Did you solve it?", "THE LAST LIGHT AT GANNET ROCK", ""] }); }).catch((e) => { window.failed = e.message; });

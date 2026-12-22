@@ -178,6 +178,9 @@ node giay/quay.js <story-folder>         # <story-folder>/<story-folder>.mp4 and
 The earlier SVG cuts of Bạch Đằng (wide and vertical) and a 3D-film-style still cut (`bach-dang-ai/`) were
 removed on 2026-11-20; they are in git history up to `f77217d`.
 
+A scene that needs real depth (a building in section, a mechanism, a camera pulling back) can be drawn in Three.js inside a
+paper-cut story: follow the `canh-3d` skill (`.claude/skills/canh-3d/SKILL.md`).
+
 ## The staged commands
 
 Four slash commands wrap that order with a review pause between stages. `content.json`

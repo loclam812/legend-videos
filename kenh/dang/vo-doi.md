@@ -218,3 +218,27 @@ Same format (spoken conflict at 0 s), plus the first premise test (2026-12-21): 
     Title:   "Anh là Vô Đối phải không?" Cô ấy hỏi nhầm người | Tập 26 #shorts
     Caption: Cả server tưởng Tuấn là Vô Đối. Vô Đối thật là tôi, thằng Còi đứng ngay cạnh nó. HotGirl đợi ở cổng trường và hỏi Tuấn trước cả lớp. Nhận, thì cả trường nể nó. Tuấn suýt gật đầu, rồi nói: "Không phải anh. Vô Đối là bạn anh." Cô ấy hỏi bạn anh là ai, rồi nhìn sang tôi, như đã gặp ở đâu rồi. Cô ấy nhận ra chưa? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 27 "Ngồi cạnh" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-27-giay.mp4 (49 s)
+
+Same format, with the premise strip and the who-is-who second line of episode 26. Scheduled 2026-12-23 for 06/01 19:00: YouTube shorts/JiYxCxtKvbA, Facebook reel.
+
+    Title:   Cô ấy nhắn "gg" cho Vô Đối, rồi ngồi im nghe máy tôi | Tập 27 #shorts
+    Caption: HotGirl ngồi xuống ngay cạnh tôi: "Hôm trước chị nhắn cho Vô Đối, sao máy em lại kêu?" Cô ấy thử nhắn một chữ "gg". Máy tôi im lặng, vì tôi tắt loa từ trước rồi. Cô ấy đứng dậy, tưởng mình nhầm. Tôi chỉ cần ngồi im là xong. Nếu là bạn, bạn có trả lời không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 28 "Mùa hè cuối" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-28-giay.mp4 (50 s)
+
+Same format, with the premise strip of episode 26. Scheduled 2026-12-23 for 07/01 19:00: YouTube shorts/-qRmNATSCFc, Facebook reel.
+
+    Title:   Quán net sắp đóng cửa, Vô Đối gọi cả server tới | Tập 28 #shorts
+    Caption: "Nhà đứa nào cũng có mạng rồi. Còn ai ra đây nữa." Hai mươi máy, tối đó chỉ bốn máy sáng. Hồi tôi bị lấy hết tiền net, chính chú Ba cho tôi ngồi. Nên tôi nhắn lên kênh server: tối thứ Bảy này, Vô Đối ngồi ở quán chú Ba. Một trăm đứa đòi tới, mà không ai được biết tôi là ai. Quán net tuổi thơ của bạn giờ còn không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 29 "Một trăm người" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-29-giay.mp4 (51 s)
+
+Same format, with the premise strip of episode 26. Scheduled 2026-12-23 for 08/01 19:00: YouTube shorts/PGxbA6be_uE, Facebook reel.
+
+    Title:   100 người tìm Vô Đối, không ai nhìn thằng nhóc thu tiền | Tập 29 #shorts
+    Caption: "Vô Đối đâu? Ngồi máy nào, ra đây!" Một trăm người chen vào quán, hai mươi máy kín chỗ. Chú Ba nhờ tôi ra quầy thu tiền, mà ở quầy có một cái máy. Thối tiền xong một người, tôi thắng xong một trận. Trước giờ tôi buồn vì chẳng ai để ý mình. Tối đó, tôi lại thấy may. Bạn có từng là người không ai để ý không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 30 "Top 1" sắp ra. Theo dõi playlist Vô Đối.

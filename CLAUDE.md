@@ -192,6 +192,10 @@ removed on 2026-11-20; they are in git history up to `f77217d`.
 A scene that needs real depth (a building in section, a mechanism, a camera pulling back) can be drawn in Three.js inside a
 paper-cut story: follow the `canh-3d` skill (`.claude/skills/canh-3d/SKILL.md`).
 
+Uploading or scheduling a finished video on YouTube Studio and as a Facebook reel follows the `dang-video` skill
+(`.claude/skills/dang-video/`): its scripts run the steps in a hidden tab and read the schedule back from the saved video,
+because on 2026-12-23 a form that showed 12:00 was saved as 00:00.
+
 ## The staged commands
 
 Four slash commands wrap that order with a review pause between stages. `content.json`

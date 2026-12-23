@@ -3,12 +3,12 @@
 //        node giay/quay.js <story-folder> sheet    xuat/kiem.jpg: three frames of every shot
 //        node giay/quay.js <story-folder> srt      only <story-folder>/<story-folder>.srt, which every run writes
 const { chromium } = require(process.env.PLAYWRIGHT_PATH);
-const { spawn, execFileSync } = require("child_process");
+const { execFileSync } = require("child_process");
 const path = require("path");
 const fs = require("fs");
+const http = require("http");
 
 const FPS = 25;
-const PORT = 8770;
 const repo = path.join(__dirname, "..");
 const story = path.basename(path.resolve(process.argv[2]));
 const dir = path.join(repo, story);
@@ -53,16 +53,32 @@ function withSfx(sound, pops, swishes) {
   return out;
 }
 
+// The page is served from this process on a port the system hands out. A python child on one fixed port let a second
+// run borrow the first run's server and die with it, and it outlived a run that was killed.
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg" };
+const serve = () => new Promise((done, fail) => {
+  const server = http.createServer((req, res) => {
+    const file = path.join(repo, decodeURIComponent(new URL(req.url, "http://localhost").pathname));
+    // nothing outside the repo and no dotfile (.env holds paths, .git the history)
+    if (path.relative(repo, file).split(path.sep).some((part) => part.startsWith("."))) { res.writeHead(403).end(); return; }
+    fs.readFile(file, (err, data) => {
+      if (err) { res.writeHead(404).end(); return; }
+      res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" }).end(data);
+    });
+  }).once("error", fail);
+  server.listen(0, "127.0.0.1", () => done(server));
+});
+
 (async () => {
-  const server = spawn("python3", ["-m", "http.server", String(PORT), "--bind", "127.0.0.1"], { cwd: repo, stdio: "ignore" });
+  const server = await serve();
+  const { port } = server.address();
   let browser;
   try {
-    await new Promise((done) => setTimeout(done, 800));
     // CHROME (from .env) points at another installed build when this Playwright's own one is missing
     browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
     const page = await browser.newPage({ viewport: WIDE ? { width: 960, height: 540 } : { width: 540, height: 960 }, deviceScaleFactor: 2 });
     page.on("pageerror", (e) => console.log("pageerror", e.message));
-    await page.goto(`http://127.0.0.1:${PORT}/giay/trang.html?truyen=${story}`);
+    await page.goto(`http://127.0.0.1:${port}/giay/trang.html?truyen=${story}`);
     await page.waitForFunction("window.ready === true || window.failed", null, { timeout: 60000 });
     const failed = await page.evaluate("window.failed");
     if (failed) throw new Error(failed);
@@ -98,6 +114,7 @@ function withSfx(sound, pops, swishes) {
     fs.rmSync(frames, { recursive: true, force: true });
   } finally {
     if (browser) await browser.close();
-    server.kill();
+    server.close();
+    server.closeAllConnections();
   }
 })();

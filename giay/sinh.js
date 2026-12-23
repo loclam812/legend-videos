@@ -2,7 +2,9 @@
 // mflux. The tool and the model live outside the repo in ~/ai-models/.
 // <story-folder>/anh.js exports a function that gets the helpers below and returns { name: image }.
 // A story that is not a Vietnamese folk tale sets its own look: module.exports.style = "...". One image may set its own
-// `style` (an image object with a style key), so a story can mix two looks.
+// `style` (an image object with a style key), so a story can mix two looks. An image with `from: "<another image>"` is
+// made from that image as a reference (FLUX.2 klein's edit mode), which keeps a person's face and clothes from pose to
+// pose: list the reference before the images made from it. An edit took 400 s and 18 GB at its peak on 2026-12-23.
 // Usage: node giay/sinh.js <story-folder> all             every image that does not exist yet
 //        node giay/sinh.js <story-folder> pg-em pc-dao:31  named images again; name:seed picks another seed
 const { spawnSync } = require("child_process");
@@ -42,10 +44,12 @@ for (const [name, seed] of jobs) {
   const [width, height] = image.size || [864, 1536];
   // mflux never overwrites: it would write name_1.png beside the old image
   const png = path.join(OUT, `${name}.png`);
+  if (image.from && !(IMAGES[image.from] && fs.existsSync(file(image.from)))) { console.error(`${name}: its reference ${image.from} does not exist yet`); process.exit(1); }
   for (const old of [png, file(name)]) fs.rmSync(old, { force: true });
   const started = Date.now();
-  const run = spawnSync(path.join(BIN, "mflux-generate-flux2"), ["--model", "flux2-klein-4b", "--quantize", "4", "--steps", "4", "--seed", String(seed),
-    "--width", String(width), "--height", String(height), "--prompt", `${image.style || story.style || PAPER}. ${image.prompt}`, "--output", png], { env: ENV, stdio: ["ignore", "ignore", "pipe"] });
+  const run = spawnSync(path.join(BIN, image.from ? "mflux-generate-flux2-edit" : "mflux-generate-flux2"), ["--model", "flux2-klein-4b", "--quantize", "4", "--steps", "4", "--seed", String(seed),
+    "--width", String(width), "--height", String(height), ...(image.from ? ["--image-paths", file(image.from)] : []),
+    "--prompt", `${image.style || story.style || PAPER}. ${image.prompt}`, "--output", png], { env: ENV, stdio: ["ignore", "ignore", "pipe"] });
   if (run.status !== 0) { console.error(`${name}: failed\n${String(run.stderr).slice(-600)}`); process.exit(1); }
   if (file(name) !== png) { spawnSync("ffmpeg", ["-v", "error", "-y", "-i", png, "-q:v", "2", file(name)]); fs.rmSync(png); }
   console.log(`${name} seed ${seed} ${((Date.now() - started) / 1000).toFixed(0)}s`);

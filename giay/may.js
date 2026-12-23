@@ -192,6 +192,15 @@ function globe(x, y, r, { lands, ice = [] }, lon0, lat0 = 0) {
 const ground = (color, top) => { out.fillStyle = color; out.fillRect(0, top, OW, OH - top); };
 const night = (color = "#7f8fc4") => { out.save(); out.globalCompositeOperation = "multiply"; out.fillStyle = color; out.fillRect(0, 0, OW, OH); out.restore(); };
 const jolt = (k) => out.translate(k * Math.sin(k * 9.1) * 1.2, k * Math.cos(k * 7.3) * 1.2);
+// a camera: draws fn with the scene point (x, y) in the middle of the frame, `zoom` times larger. At a zoom of 1 or
+// more it stops at the frame's edges, so a close-up near a border shows no empty margin. Moving x, y and zoom with
+// time pans and pushes; a jump in them is a cut to another shot size inside one scene. (Many older stories carry a
+// local cam(t, fn, ...) that only creeps closer; this one is named apart from it.)
+function view(x, y, zoom, fn) {
+  const hw = OW / 2 / zoom, hh = OH / 2 / zoom, held = zoom >= 1;
+  const cx = held ? Math.min(OW - hw, Math.max(hw, x)) : x, cy = held ? Math.min(OH - hh, Math.max(hh, y)) : y;
+  out.save(); out.translate(OW / 2, OH / 2); out.scale(zoom, zoom); out.translate(-cx, -cy); fn(); out.restore();
+}
 
 // --- the dance-game world of Vô Đối: flat neon pieces drawn by code, no paper shadows ---
 const NEON = { cyan: "#38f2ff", pink: "#ff4fd8", gold: "#ffd84a", ink: "#120a2a", white: "#ffffff" };

@@ -57,3 +57,14 @@ Scheduled 2026-12-22 for 28/12 12:00: YouTube shorts/EXoS9GvDqXc, Facebook reel.
     Series:  Chuyện quán net chú Ba
     Title:   Bà không biết chơi game, đêm nào cũng ngồi máy số 5 | Chuyện quán net #shorts
     Caption: Con trai bà đi bộ đội, hai năm không có điện thoại. Bà tìm thấy mật khẩu Võ Lâm trong cuốn vở của nó, ra quán chỉ để ngồi nhìn nhân vật của con đứng giữa thành. Rồi bạn trong bang hỏi: "Tùng ơi, sao im thế?" #quannet #chuyenquannet #volam #hoainiem #9x
+
+## quan-net-04-giay.mp4 (54 s)
+
+Built 2026-12-23 as the picture test (more poses, camera cuts, faces in close-up, no labels). Scheduled 2026-12-23 for
+29/12 12:00: YouTube shorts/KjIKOMZRB-U, Facebook reel (caption = title, then the caption below). Compare its share of viewers who stayed with quan-net-01 to 03 at 48 hours each: 5 points or more above
+their mean is a win, less than 5 either way is a draw (keep the camera and the label rule, stop generating pose sets),
+5 or more below means reading its retention curve before deciding.
+
+    Series:  Chuyện quán net chú Ba
+    Title:   Đêm nào chú Ba cũng tắt máy của đúng một thằng | Chuyện quán net #shorts
+    Caption: Thằng Sang lớp mười, mê Đột Kích, đi kể khắp quán: chú Ba là ông chủ khó nhất thị trấn. Cho đến cái đêm chú Ba đi ăn cưới, không ai tắt máy nó. Hồi đó có ai canh giờ về cho bạn không? #quannet #chuyenquannet #dotkich #hoainiem #9x

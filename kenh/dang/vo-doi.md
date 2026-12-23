@@ -237,8 +237,24 @@ Same format, with the premise strip of episode 26. Scheduled 2026-12-23 for 07/0
 
 ## vo-doi-29-giay.mp4 (51 s)
 
-Same format, with the premise strip of episode 26. Scheduled 2026-12-23 for 08/01 19:00: YouTube shorts/PGxbA6be_uE, Facebook reel.
+Same format, with the premise strip of episode 26. Scheduled 2026-12-23 for 08/01 19:00: YouTube shorts/g19gG7m6SBQ, Facebook reel. This is the recut (Tuấn smiling, "Khỏi nhường nha!"); the first cut (shorts/PGxbA6be_uE and its reel) was deleted unpublished the same day.
 
     Title:   100 người tìm Vô Đối, không ai nhìn thằng nhóc thu tiền | Tập 29 #shorts
     Caption: "Vô Đối đâu? Ngồi máy nào, ra đây!" Một trăm người chen vào quán, hai mươi máy kín chỗ. Chú Ba nhờ tôi ra quầy thu tiền, mà ở quầy có một cái máy. Thối tiền xong một người, tôi thắng xong một trận. Trước giờ tôi buồn vì chẳng ai để ý mình. Tối đó, tôi lại thấy may. Bạn có từng là người không ai để ý không? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 30 "Top 1" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-30-giay.mp4 (50 s)
+
+Same format, with the premise strip of episode 26. Scheduled 2026-12-23 for 09/01 19:00: YouTube shorts/NzJbuwAwGEU, Facebook reel.
+
+    Title:   Lên top 1 server, tôi chỉ nhớ một câu nó nói | Tập 30 #shorts
+    Caption: "Thắng tao là mày lên top 1 đó. Nhào vô!" Thằng từng bắt nạt tôi đấu với tôi trận cuối ở quán chú Ba. Tôi thắng, hơn đúng một mũi tên. Cả server gọi tên Vô Đối. Còn nó cười: "gg, Minh." Lần đầu tiên nó gọi tên tôi. Rồi chú Ba kéo cửa, nó hẹn cả đám: "Mai mốt nhớ nhau thì vô game, gõ gg nha!" Tôi không biết đó là lần cuối bốn đứa đứng cạnh nhau. Lần cuối bạn ngồi quán net với đám bạn cũ là khi nào? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Tập 31 "Server trống" sắp ra. Theo dõi playlist Vô Đối.
+
+## vo-doi-31-giay.mp4 (54 s)
+
+The end of the series. Scheduled 2026-12-23 for 10/01 19:00: YouTube shorts/LoRW3hbZ8LI, Facebook reel.
+
+    Title:   Đêm cuối của server, tôi gõ "gg" cho 3 cái tên đã tắt 16 năm | Tập cuối #shorts
+    Caption: "Mai mốt nhớ nhau thì vô game, gõ gg nha!" Rồi mười sáu năm, chưa lần nào đủ bốn đứa. Nửa đêm nay, game tụi tôi chơi hồi đó cũng đóng cửa. Tôi lục lại cuốn vở cũ, mật khẩu vẫn nằm ở trang cuối. Tôi đăng nhập. Cả server chỉ còn mình tôi, danh sách bạn bè có ba cái tên, cả ba đều xám. Còn một phút, tôi gõ "gg", như đã hẹn. Cảm ơn bạn đã theo Vô Đối tới tập cuối. Nếu game tuổi thơ của bạn mở lại một đêm, bạn muốn gặp lại ai? #audition #gamenhay #quannet #tuoitho #vodoi
+    Pinned:  Xem lại từ Tập 1 trong playlist Vô Đối.

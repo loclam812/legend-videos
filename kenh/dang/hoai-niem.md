@@ -71,7 +71,7 @@ their mean is a win, less than 5 either way is a draw (keep the camera and the l
 
 ## mot-ngay-quan-net-giay.mp4 (8:16, wide long video, YouTube only)
 
-The first long video of Truyện Giấy, for Sunday 27/12 10:00 (approved 2026-12-24). Thumbnail: `mot-ngay-quan-net-giay/xuat/thumb.jpg`:
+Scheduled 2026-12-24 for 27/12 10:00: YouTube 0ozlj6zfU3I. The first long video of Truyện Giấy. Thumbnail: `mot-ngay-quan-net-giay/xuat/thumb.jpg`:
 the boy close, his father behind him, "NÓ CHỜ AI?". No #shorts in the title.
 
     Series:  Chuyện quán net chú Ba

@@ -68,3 +68,12 @@ their mean is a win, less than 5 either way is a draw (keep the camera and the l
     Series:  Chuyện quán net chú Ba
     Title:   Đêm nào chú Ba cũng tắt máy của đúng một thằng | Chuyện quán net #shorts
     Caption: Thằng Sang lớp mười, mê Đột Kích, đi kể khắp quán: chú Ba là ông chủ khó nhất thị trấn. Cho đến cái đêm chú Ba đi ăn cưới, không ai tắt máy nó. Hồi đó có ai canh giờ về cho bạn không? #quannet #chuyenquannet #dotkich #hoainiem #9x
+
+## mot-ngay-quan-net-giay.mp4 (8:16, wide long video, YouTube only)
+
+The first long video of Truyện Giấy, for Sunday 27/12 10:00 (approved 2026-12-24). Thumbnail: `mot-ngay-quan-net-giay/xuat/thumb.jpg`:
+the boy close, his father behind him, "NÓ CHỜ AI?". No #shorts in the title.
+
+    Series:  Chuyện quán net chú Ba
+    Title:   Thằng bé ngồi quán net cả ngày mà không chạm vào bàn phím | Một ngày ở quán net năm 2008
+    Caption: Tháng 7 năm 2008. Có một thằng bé ngồi ở quán chú Ba từ sáng tới chiều, ôm một hộp cơm mà nhịn đói. "Cơm này không phải của cháu." Hồi đó bạn hay ngồi quán net nào? #quannet #chuyenquannet #hoainiem #9x

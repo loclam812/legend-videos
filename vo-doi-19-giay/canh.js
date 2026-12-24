@@ -6,13 +6,14 @@ const BPM = 128; // keep in step with PIECES.dance2.bpm in giay/nhac.js: the HUD
 const NICK = "x_VôĐối_x";
 const HOT = "HotGirl_9x";
 const PLATES = ["pl-quan-net", "pl-san-khau"];
-const CUTS = ["pg-dau-vui", "pg-dau-ngau", "pg-than-dung", "pg-than-a", "pg-than-b", "pg-than-c", "pg-king",
+const CUTS = ["pg-dau-vui", "pg-dau-ngau", "pg-than-dung", "pg-than-a", "pg-than-b", "pg-than-c", "pg-king", "pg-king-a", "pg-king-b", "pg-king-c", "pg-tuan-choi",
   "pg-tuan-canh", "pg-coi-may-nghi"];
 // which way the generated pieces face, found by looking at them: 1 means the piece faces left as generated
-const LEFT = { "tuan-canh": 1, "coi-may-nghi": 1 };
+const LEFT = { "tuan-choi": 0, "tuan-canh": 1, "coi-may-nghi": 1 };
 // where each body's neck is, for pasting the shared head (measured in episode 1)
 const HEAD = { "pg-than-dung": [0.501, 0.435, 1.034], "pg-than-a": [0.472, 0.444, 0.935], "pg-than-b": [0.498, 0.446, 0.675], "pg-than-c": [0.47, 0.449, 0.983] };
-const POSES = ["pg-than-a", "pg-than-b", "pg-than-c", "pg-than-b"];
+const POSES = ["pg-than-a", "pg-than-b", "pg-than-a", "pg-than-b"];
+const KING = ["pg-king-b", "pg-king-a", "pg-king-b", "pg-king-c"];
 
 const wide = (name, height) => (height * L[name].w) / L[name].h;
 const me = (body, mood, x, y, height, opts) => avatar(body, `pg-dau-${mood}`, x, y, wide(body, height), HEAD[body], opts);
@@ -22,6 +23,8 @@ function push(t, k0, rate, cx, cy, fn) {
 }
 // a real-life piece facing `dir` (1 right, -1 left)
 const face = (name, x, y, height, dir, opts = {}) => P(name, x, y, wide(name, height), { ...opts, flip: (LEFT[name.slice(3)] === 1) === (dir > 0) ? 1 : 0 });
+// KingDance at beat `b`: a new pose on every beat, standing with his arms crossed only before the music starts
+const king = (b, x, y, height, opts = {}) => { const n = b < 0 ? "pg-king" : KING[Math.floor(b) % 4]; P(n, x, y - (b < 0 ? 0 : 0.04 * height * Math.abs(Math.sin(Math.PI * b))), wide(n, height), { shadow: 0, ...opts }); };
 const durOf = (label) => window.CUT.find((c) => c.label === label).lines.reduce((sum, l) => sum + l.dur, 0);
 const firstLine = (label) => window.CUT.find((c) => c.label === label).lines[0].dur;
 const dim = (a) => { out.save(); out.fillStyle = `rgba(20,22,28,${a})`; out.fillRect(0, 0, 1080, 1920); out.restore(); };
@@ -35,6 +38,12 @@ const row = (ts) => {
   cafe(ts);
   face("pg-tuan-canh", 320, 1660, 640, 1);
   face("pg-coi-may-nghi", 800, 1640, 580, -1);
+};
+// both boys playing, their PCs back to back, so both faces show
+const play = (ts) => {
+  cafe(ts);
+  face("pg-tuan-choi", 270, 1650, 640, 1);
+  face("pg-coi-may-nghi", 830, 1640, 580, -1);
 };
 function spot(x, color, t, alpha = 0.18) {
   out.save(); out.globalAlpha = alpha; out.fillStyle = color; out.globalCompositeOperation = "lighter";
@@ -54,22 +63,29 @@ function match(y, ts, who, them, score, mine) {
   out.beginPath(); out.roundRect(40, y, 1000, 500, 28); out.fill(); out.stroke(); out.restore();
   const bob = 14 * Math.abs(Math.sin(ts * 6.7));
   if (mine) me(POSES[Math.floor(ts * 2.1) % 4], "ngau", 230, y + 470 - bob, 400);
-  else P("pg-king", 230, y + 470 - bob, wide("pg-king", 400), { shadow: 0 });
+  else king(ts * 2.1, 230, y + 470, 400);
   glowText(who, 650, y + 120, 48, mine ? NEON.cyan : NEON.gold);
   glowText(`vs ${them}`, 650, y + 200, 40, NEON.white);
   glowText(score, 650, y + 360, 120, mine ? NEON.cyan : "#ff6a6a");
 }
 
 const SCENES = [
-  // frame 0: Tuấn, a round down, turned round to Minh; then Minh, at the next PC
+  // frame 0: KingDance a round down; then Tuấn himself at his PC; then Minh, at the next one
   { shots: ["mo"], draw(ts, i, u, line) {
-    if (line === 0) {
-      push(0, 1.3 + 0.04 * ts, 0, 300, 1350, () => row(ts));
-      tag("THUA HIỆP MỘT!", 90, 600, -0.05, 1, 66);
-    } else {
-      push(0, 1.3 + 0.04 * ts, 0, 800, 1350, () => row(ts));
-      const said = window.CUT.find((c) => c.label === "mo").lines.slice(0, 2).reduce((sum, l) => sum + l.dur, 0);
-      tag("NGHE NHẠC.", 380, 620, 0.04, pop(said + 0.2, u), 66);
+    const lines = window.CUT.find((c) => c.label === "mo").lines;
+    if (line === 0 && u < lines[0].dur * 0.55) {
+      push(0, 1 + 0.03 * ts, 0, 540, 900, () => {
+        plate("pl-san-khau", ts, 7);
+        spot(300, "#ff6a6a", ts, 0.22); spot(780, "#ff6a6a", ts, 0.22);
+        king(beats(window.NOW, BPM), 540, 1330, 800);
+      });
+      glowText("BÁN KẾT", 540, 180, 64, NEON.gold);
+      glowText("0 - 1", 540, 330, 170, "#ff6a6a");
+      badge(20, "KingDance", 540, 470, 1.1);
+    } else if (line === 0) view(300, 1300, 1.5 + 0.05 * ts, () => play(ts));
+    else {
+      view(800, 1300, 1.3 + 0.04 * ts, () => play(ts));
+      tag("NGHE NHẠC.", 380, 620, 0.04, pop(lines[0].dur + lines[1].dur + 0.2, u), 66);
     }
   } },
   // the two semi-finals at once, split; HotGirl cheering in the room chat
@@ -96,7 +112,7 @@ const SCENES = [
     const won = ts > durOf("nghe") + 2.4;
     plate("pl-san-khau", ts, 7);
     spot(300, NEON.cyan, ts, 0.22); spot(780, NEON.gold, ts, 0.22);
-    P("pg-king", 540, 1300 - (b < 0 ? 0 : 26 * Math.abs(Math.sin(Math.PI * b))), wide("pg-king", 620), { shadow: 0, rot: b < 0 ? 0 : 0.06 * Math.sin(ts * 3.3) });
+    king(b, 540, 1300, 620);
     badge(20, "KingDance", 540, 640, 1.1);
     if (won) {
       confetti(ts);

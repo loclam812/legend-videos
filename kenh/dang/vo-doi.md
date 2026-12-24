@@ -157,23 +157,23 @@ Same format (spoken conflict at 0 s). Scheduled 2026-12-19 for 28/12 19:00: YouT
 
 ## vo-doi-19-giay.mp4 (33 s)
 
-Same format (spoken conflict at 0 s). Scheduled 2026-12-19 for 29/12 19:00: YouTube shorts/0UhyWCsGQg0, Facebook reel.
+Same format (spoken conflict at 0 s). Recut 2026-12-24 and scheduled 2026-12-25 for 29/12 19:00: YouTube shorts/RcVnonWNzhE, Facebook reel. The first cut (shorts/0UhyWCsGQg0 and its reel) was deleted from both sites on 2026-12-25.
 
     Title:   Tôi dạy kẻ bắt nạt nhảy, và nó vào chung kết | Tập 19 #shorts
     Caption: Bán kết, hai trận cùng lúc trên hai máy cạnh nhau. Tuấn thua hiệp một, tôi chỉ nói: đừng nhìn tay, nghe nhạc. Trận của tôi xong sau hai hiệp, HotGirl cổ vũ Vô Đối trong phòng chat. Hiệp ba, lần đầu tiên nó nhảy theo nhạc. Rồi nó quay sang: "Chung kết, mày không được nhường." Nó không biết, tôi đã nghĩ đến chuyện đó. Nếu là bạn, bạn có nhường không? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 20 "Chung kết" sắp ra. Theo dõi playlist Vô Đối.
 
-## vo-doi-20-giay.mp4 (36 s)
+## vo-doi-20-giay.mp4 (38 s)
 
-Same format (spoken conflict at 0 s). Scheduled 2026-12-19 for 30/12 19:00: YouTube shorts/2rohP2BB7k0, Facebook reel.
+Same format (spoken conflict at 0 s). Recut 2026-12-24 and scheduled 2026-12-25 for 30/12 19:00: YouTube shorts/1HLlXoYXD2I, Facebook reel. The first cut (shorts/2rohP2BB7k0 and its reel) was deleted from both sites on 2026-12-25.
 
     Title:   Chung kết 5 hiệp với kẻ từng bắt nạt tôi | Tập 20 #shorts
     Caption: Mười giờ tối, quán chỉ còn hai đứa tôi, chung kết năm hiệp. Hiệp một tôi thắng, hiệp hai nó gỡ. Hiệp ba tôi dẫn hai một, thêm một hiệp nữa là vô địch. Hiệp bốn, nó nhắm mắt lại và nghe nhạc, như tôi đã dạy. Hai đều. Hiệp quyết định. Bạn đoán ai thắng? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 21 "Mũi tên cuối" sắp ra. Theo dõi playlist Vô Đối.
 
-## vo-doi-21-giay.mp4 (32 s)
+## vo-doi-21-giay.mp4 (34 s)
 
-Same format (spoken conflict at 0 s). Scheduled 2026-12-19 for 31/12 19:00: YouTube shorts/jVrrF2M1xZo, Facebook reel.
+Same format (spoken conflict at 0 s). Recut 2026-12-24 and scheduled 2026-12-25 for 31/12 19:00: YouTube shorts/Zk1vFxCJKzY, Facebook reel. The first cut (shorts/jVrrF2M1xZo and its reel) was deleted from both sites on 2026-12-25.
 
     Title:   Một mũi tên nữa là tôi vô địch. Và tôi nhấc tay lên | Tập 21 #shorts
     Caption: Hiệp năm, tôi dẫn trước, chỉ còn một mũi tên. Cả server nín thở. Giường số mười hai. Năm triệu. "Không được nhường." Chỉ cần bấm, tôi vô địch. Ngón tay tôi dừng lại, rồi nhấc lên khỏi phím. Tôi đã quyết định. Nếu là bạn, bạn có nhường không? #audition #gamenhay #quannet #tuoitho #vodoi
@@ -181,7 +181,7 @@ Same format (spoken conflict at 0 s). Scheduled 2026-12-19 for 31/12 19:00: YouT
 
 ## vo-doi-22-giay.mp4 (33 s)
 
-Same format (spoken line at 0 s). Scheduled 2026-12-19 for 01/01 19:00: YouTube shorts/nrDow3byS3E, Facebook reel.
+Same format (spoken line at 0 s). Recut 2026-12-24 and scheduled 2026-12-25 for 01/01 19:00: YouTube shorts/8gsUz2keabQ, Facebook reel. The first cut (shorts/nrDow3byS3E and its reel) was deleted from both sites on 2026-12-25.
 
     Title:   Ai cũng nghĩ tôi sẽ nhường. Tôi bấm | Tập 22 #shorts
     Caption: "Không được nhường." Và tôi bấm. Ba hai, Vô Đối vô địch. Tuấn ngồi im, năm triệu vừa tuột khỏi tay nó, rồi nó đứng dậy đi thẳng vào viện. Ô tên thật hiện lên. Tôi gõ tên nó, và số điện thoại nó cho tôi hôm đầu tiên học nhảy. Nó vẫn chưa biết gì. Bạn đoán chuyện gì xảy ra tiếp? #audition #gamenhay #quannet #tuoitho #vodoi

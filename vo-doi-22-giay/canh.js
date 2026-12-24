@@ -12,7 +12,7 @@ const CUTS = ["pg-dau-vui", "pg-dau-ngau", "pg-than-dung", "pg-than-a", "pg-than
 const LEFT = { "tuan-canh": 1, "tuan-cho": 1, "coi-may-nghi": 1 };
 // where each body's neck is, for pasting the shared head (measured in episode 1)
 const HEAD = { "pg-than-dung": [0.501, 0.435, 1.034], "pg-than-a": [0.472, 0.444, 0.935], "pg-than-b": [0.498, 0.446, 0.675], "pg-than-c": [0.47, 0.449, 0.983] };
-const POSES = ["pg-than-a", "pg-than-b", "pg-than-c", "pg-than-b"];
+const POSES = ["pg-than-a", "pg-than-b", "pg-than-a", "pg-than-b"];
 // the black screen inside pc-crt's visible box: [left, top, width, height] as fractions, measured on the image (episode 1)
 const SCREEN = [0.108, 0.138, 0.79, 0.642];
 
@@ -75,27 +75,46 @@ function lastArrow(p, y = 760) {
   out.fillStyle = NEON.gold; out.shadowColor = NEON.gold; out.beginPath(); out.arc(tx + tw * p, ty, 20, 0, 7); out.fill();
   out.restore();
 }
-// Minh's keyboard, close, with his hand over it, one finger above the space bar: its tip at `tip`, trembling by `shiver`;
-// the hand comes in from the top in a white shirt sleeve, in front of the last arrow on the screen behind (marker at `p`)
-const SPACE_TOP = 1380;
-function keyboard(tip, shiver, p) {
+// Minh's keyboard, close, seen as he sees it: his right hand rests on the keys from the bottom of the frame, the thumb on
+// the space bar (lift 0) or raised off it (lift 1), trembling by `shiver`; the last arrow is on the screen beyond the
+// keyboard (marker at `p`). Redrawn on 2026-12-24: the user saw that the hand came in from the screen's side, then that
+// the space bar is pressed with the thumb, not the index finger.
+const SPACE_TOP = 1160;
+function keyboard(lift, shiver, p, pressed = false) {
   out.save();
   out.fillStyle = "#1b1d22"; out.fillRect(0, 0, 1080, 1920);
-  lastArrow(p);
+  lastArrow(p, 520);
   out.fillStyle = "#d9d2bf"; out.strokeStyle = "#2a2c31"; out.lineWidth = 6;
-  out.beginPath(); out.roundRect(30, 980, 1020, 640, 30); out.fill(); out.stroke();
+  out.beginPath(); out.roundRect(30, 760, 1020, 580, 30); out.fill(); out.stroke();
   for (let r = 0; r < 3; r++) for (let c = 0; c < 9; c++) {
-    out.fillStyle = "#ece6d4"; out.beginPath(); out.roundRect(70 + c * 108 + (r % 2) * 30, 1020 + r * 118, 92, 96, 12); out.fill(); out.stroke();
+    out.fillStyle = "#ece6d4"; out.beginPath(); out.roundRect(48 + c * 108 + (r % 2) * 26, 800 + r * 118, 92, 96, 12); out.fill(); out.stroke();
   }
-  out.fillStyle = "#ece6d4"; out.beginPath(); out.roundRect(230, SPACE_TOP, 620, 110, 16); out.fill(); out.stroke();
-  out.fillStyle = "#6b6f78"; out.font = `800 34px ${UI_FONT}`; out.textAlign = "center"; out.fillText("SPACE", 540, SPACE_TOP + 68);
-  const x = 560 + shiver;
-  out.fillStyle = "#eceae4"; out.beginPath(); out.roundRect(x - 210, tip - 1300, 360, 560, 40); out.fill(); out.stroke();
-  out.fillStyle = "#c9bcae";
-  out.beginPath(); out.roundRect(x - 190, tip - 780, 330, 300, 90); out.fill(); out.stroke();
-  [-150, -95, 90].forEach((dx) => { out.beginPath(); out.roundRect(x + dx - 30, tip - 560, 60, 170, 30); out.fill(); out.stroke(); });
-  out.beginPath(); out.roundRect(x - 58, tip - 560, 116, 560, 56); out.fill(); out.stroke();
-  out.fillStyle = "#e3d9cc"; out.beginPath(); out.roundRect(x - 38, tip - 120, 76, 90, 28); out.fill(); out.stroke();
+  const sink = pressed ? 8 : 0;
+  out.fillStyle = pressed ? "#cfc7b2" : "#ece6d4"; out.beginPath(); out.roundRect(230, SPACE_TOP + sink, 620, 110, 16); out.fill(); out.stroke();
+  out.fillStyle = "#6b6f78"; out.font = `800 34px ${UI_FONT}`; out.textAlign = "center"; out.fillText("SPACE", 350, SPACE_TOP + sink + 68);
+  // a finger lying along its own axis: tip at the top, open at the base, where it runs into the back of the hand
+  const finger = (x, y, deg, length, w, nail = true) => {
+    out.save(); out.translate(x, y); out.rotate((deg * Math.PI) / 180);
+    out.beginPath(); out.moveTo(-w / 2 - 4, 0); out.lineTo(-w / 2, -length + w / 2); out.arc(0, -length + w / 2, w / 2, Math.PI, 0); out.lineTo(w / 2 + 4, 0); out.fill(); out.stroke();
+    if (nail) {
+      out.save(); out.fillStyle = "#f3e2d6"; out.lineWidth = 4; out.beginPath(); out.roundRect(-w * 0.29, -length + 13, w * 0.58, w * 0.72, w * 0.26); out.fill(); out.stroke(); out.restore();
+      out.save(); out.lineWidth = 4; out.beginPath(); out.moveTo(-w * 0.25, -length * 0.52); out.quadraticCurveTo(0, -length * 0.52 + 10, w * 0.25, -length * 0.52); out.stroke(); out.restore();
+    }
+    out.restore();
+  };
+  const thumb = [-40 - 17 * lift, 350 + 22 * lift, 104 + 6 * lift];
+  out.translate(shiver, 0);
+  // shadows first; the thumb's falls away from it as it leaves the key
+  out.save(); out.globalAlpha = 0.25; out.fillStyle = "#000"; out.strokeStyle = "rgba(0,0,0,0)";
+  finger(738 + 26 * lift, 1512 + 44 * lift, ...thumb, false);
+  [[672, 1420, -7, 400], [756, 1395, -1, 440], [840, 1405, 5, 415], [916, 1440, 12, 350]].forEach(([x, y, deg, length]) => finger(x + 14, y + 14, deg, length, 84, false));
+  out.restore();
+  out.fillStyle = "#e4cbb9";
+  out.beginPath(); out.moveTo(650, 2000); out.bezierCurveTo(668, 1800, 612, 1640, 628, 1420); out.bezierCurveTo(660, 1360, 900, 1350, 962, 1430); out.bezierCurveTo(1000, 1620, 948, 1800, 966, 2000); out.closePath(); out.fill(); out.stroke();
+  [[672, 1420, -7, 400], [756, 1395, -1, 440], [840, 1405, 5, 415], [916, 1440, 12, 350]].forEach(([x, y, deg, length]) => finger(x, y, deg, length, 84));
+  finger(738, 1512, ...thumb);
+  // the skin over the fingers' and the thumb's bases, so no line shows where they meet the hand
+  out.beginPath(); out.moveTo(650, 1560); out.bezierCurveTo(668, 1440, 920, 1430, 945, 1500); out.lineTo(945, 1700); out.lineTo(660, 1700); out.closePath(); out.fill();
   out.restore();
 }
 // the net cafe monitor, close, with fn drawing the screen's contents into the clipped box (sx, sy, sw, sh)
@@ -123,7 +142,7 @@ function form(sx, sy, sw, sh, ts, t0, sent) {
   glowText(`Tên thật: ${name}${phone ? "" : caret}`, sx + 40, sy + 220, 38, NEON.white, { align: "left" });
   glowText(`Điện thoại: ${phone}${phone ? caret : ""}`, sx + 40, sy + 290, 38, NEON.white, { align: "left" });
   out.fillStyle = sent ? "rgba(255,210,80,.65)" : "rgba(255,210,80,.25)"; out.fillRect(sx + sw / 2 - 150, sy + sh - 100, 300, 66);
-  glowText(sent ? "Đã gửi ✓" : "Xác nhận", sx + sw / 2, sy + sh - 54, 36, NEON.gold);
+  glowText(sent ? "Đã gửi ✓" : "Xác nhận", sx + sw / 2, sy + sh - 54, 36, sent ? NEON.white : NEON.gold);
 }
 const ZONE = 0.75;
 
@@ -132,9 +151,9 @@ const SCENES = [
   { shots: ["mo"], draw(ts, i, u) {
     const first = firstLine("mo"), at = first + 0.35;
     const down = sm(0, 1, Math.min(1, Math.max(0, (u - at) / 0.15)));
-    keyboard(SPACE_TOP - 234 + 254 * down, 0, Math.min(ZONE, 0.72 + 0.03 * Math.min(1, Math.max(0, u - first) / 0.35)));
-    if (u < first) tag("KHÔNG ĐƯỢC NHƯỜNG", 90, 300, -0.04, 1, 58);
-    if (u > at) glowText("PERFECT", 540, 1760, 120, NEON.gold, { k: pop(at, u) });
+    keyboard(1 - down, 0, Math.min(ZONE, 0.72 + 0.03 * Math.min(1, Math.max(0, u - first) / 0.35)), down === 1);
+    if (u < first) tag("KHÔNG ĐƯỢC NHƯỜNG", 90, 210, -0.04, 1, 58);
+    if (u > at) glowText("PERFECT", 540, 230, 120, NEON.gold, { k: pop(at, u) });
   } },
   // Vô Đối wins 3-2
   { shots: ["thang"], flat: true, draw(ts) {
@@ -155,10 +174,10 @@ const SCENES = [
   } },
   // Tuấn gets up, turned away, and goes; then only Minh at his PC
   { shots: ["di"], draw(ts) {
-    const leave = sm(0, 1, Math.min(1, Math.max(0, (ts - 1.4) / 1.6)));
+    const leave = sm(0, 1, Math.min(1, Math.max(0, (ts - 1.3) / 1.0)));
     push(0, 1.08 + 0.02 * ts, 0, 540, 1350, () => {
       cafe(ts);
-      face("pg-tuan-cho", 330 - 380 * leave, 1700, 800, -1, { alpha: 1 - leave });
+      if (leave < 1) face("pg-tuan-cho", 330 - 700 * leave, 1700 - 26 * Math.abs(Math.sin(leave * Math.PI * 4)), 800, -1, { rot: -0.06 * Math.min(1, leave * 5) });
       face("pg-coi-may-nghi", 800, 1640, 580, -1);
     });
   } },

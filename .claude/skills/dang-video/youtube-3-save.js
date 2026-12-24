@@ -20,7 +20,8 @@ async (page) => {
     await page.goto(`https://studio.youtube.com/channel/${channelId}/videos/${list}`, { waitUntil: 'commit', timeout: 20000 });
     await page.locator('ytcp-video-row').first().waitFor({ state: 'attached', timeout: 25000 }).catch(() => {});
     await pause(3000);
-    id = await page.evaluate((title) => { const row = [...document.querySelectorAll('ytcp-video-row')].find((r) => ((r.querySelector('#video-title') || {}).textContent || '').trim() === title); return row ? (((row.querySelector('a#video-title') || row.querySelector('a#thumbnail-anchor') || { getAttribute: () => '' }).getAttribute('href') || '').match(/video\/([^/]+)/) || [])[1] : null; }, job.title);
+    // a recut keeps the title of the video it replaces, so the job names the old id in `replaces`
+    id = await page.evaluate(([title, old]) => [...document.querySelectorAll('ytcp-video-row')].filter((r) => ((r.querySelector('#video-title') || {}).textContent || '').trim() === title).map((row) => (((row.querySelector('a#video-title') || row.querySelector('a#thumbnail-anchor') || { getAttribute: () => '' }).getAttribute('href') || '').match(/video\/([^/]+)/) || [])[1]).find((x) => x && x !== old) || null, [job.title, job.replaces]);
     if (id) { found = list; break; }
   }
   if (!id) throw new Error(`"${job.title}" is in neither content list`);

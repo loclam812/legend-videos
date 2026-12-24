@@ -20,6 +20,7 @@ module.exports = ({ plate, prop }) => {
   const greyCut = (image) => ({ ...image, style: GREY_CUT });
   const head = (mood) => game(prop(`The head only of a chibi game avatar, no neck, no body, front view: ${FACE}, ${mood}`, [768, 768]));
   const body = (pose) => game(prop(`One full-body chibi game avatar ${pose}, whole figure from head to feet, front view: ${FACE}, ${OUTFIT}`, [768, 1024]));
+  const kingPose = (pose) => game(prop(`The same chibi game avatar as in the reference image, with the same face, red cap, sunglasses, gold chain, black hoodie, baggy jeans and red sneakers, now in an energetic dance pose: ${pose}, arms not crossed, whole figure from head to feet, front view`, [768, 1024]));
   return {
     "pg-dau-vui": head("big happy grin"),
     "pg-dau-ngau": head("cool confident smirk, one eyebrow raised"),
@@ -33,5 +34,11 @@ module.exports = ({ plate, prop }) => {
     // pg-coi-may-nghi came back on dull pink and was repainted with `node giay/nen.js`; regenerating it needs that run again
     "pg-coi-may-nghi": greyCut(prop(`One paper puppet: a skinny 14-year-old Vietnamese boy sitting on ${PC}, a calm serious thoughtful face, eyes lowered to the keyboard, both hands resting on the keyboard, white school shirt, navy trousers, seen exactly from the side, the whole desk, monitor and stool visible. Simple flat shapes`, [1024, 1024])),
     "pg-king": game(prop("One full-body chibi game avatar standing with arms crossed, whole figure from head to feet, front view: a teenage boy with blond hair under a backwards red cap, sunglasses, a gold chain, an oversized black hoodie with gold trim, baggy jeans, red sneakers, arrogant grin", [768, 1024])),
+    // KingDance's dance poses, made from pg-king: he used to dance with his arms crossed, which the user found stiff (2026-12-24)
+    "pg-king-a": { ...kingPose("one arm raised high pointing to the sky, the other hand on his hip, one knee lifted"), from: "pg-king" },
+    "pg-king-b": { ...kingPose("both arms stretched out wide to the sides, legs wide apart, knees bent"), from: "pg-king" },
+    "pg-king-c": { ...kingPose("leaning to one side, one fist punching forward, the other arm bent behind him, one leg kicked out to the side"), from: "pg-king" },
+    // made from a prompt alone: from pg-tuan-canh as a reference it came back with two monitors, one across his face
+    "pg-tuan-choi": greyCut(prop(`One paper puppet: ${TUAN_YOUNG}, sitting on ${PC}, typing with both hands, eyes fixed on his screen, tense, mouth closed, seen exactly from the side, one single monitor, the whole desk, monitor and stool visible. Simple flat shapes`, [1024, 1024])),
   };
 };

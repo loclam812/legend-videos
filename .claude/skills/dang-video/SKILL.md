@@ -58,6 +58,7 @@ async (page) => {
     description: 'caption\n\ndisclaimer line',
     playlist: 'Chuyện quán net chú Ba',  // exact name; leave out for none
     date: '2026-12-29', time: '12:00',   // 24 h; YouTube offers quarter hours only
+    replaces: 'oldVideoId',              // only for a recut that keeps the old video's title; leave out otherwise
     fbPage: 'Truyện Giấy',
     fbCaption: 'title. caption #tags',
   }));

@@ -115,9 +115,9 @@ Same format as episodes 9 to 12 (spoken conflict at 0 s, the twist by 8 s). Sche
     Caption: Thua hiệp cuối, cả quán chờ KingDance xóa nick. Tuấn chỉ nhìn tôi: "gg, thằng Còi." Cả quán tưởng nó chịu thua, chỉ mình tôi hiểu. Rồi điện thoại reo, nó bỏ về. Ra cửa sau, nó đứng đó chờ tôi. Nếu là bạn, bạn có bước ra không? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 14 "Ngõ sau" sắp ra. Theo dõi playlist Vô Đối.
 
-## vo-doi-14-giay.mp4 (35 s)
+## vo-doi-14-giay.mp4 (38 s)
 
-Same format (spoken conflict at 0 s, the twist by 13 s). Scheduled 2026-12-17 for 24/12 19:00: YouTube shorts/nJIBk3FqMvY, Facebook reel.
+Same format (spoken conflict at 0 s, the twist by 13 s). Scheduled 2026-12-17 for 24/12 19:00: YouTube shorts/nJIBk3FqMvY, Facebook reel. YouTube never put that cut in the Shorts feed (6 views in 26 hours, no warning, cause unknown), so it was recut and scheduled 2026-12-25 for 26/12 09:00 as shorts/h5z_yF2N000, and the first upload was set to private. Facebook keeps the first cut.
 
     Title:   Kẻ bắt nạt tôi bắt tôi dạy nó nhảy | Tập 14 #shorts
     Caption: Ngõ sau quán net, Tuấn nói: "Mày là Vô Đối." Tôi chờ một cú đấm, nhưng nó chỉ bảo: "Dạy tao nhảy, không thì cả trường biết." Lần đầu tiên, tôi ra điều kiện với nó. Nếu là bạn, bạn có dạy không? #audition #gamenhay #quannet #tuoitho #vodoi

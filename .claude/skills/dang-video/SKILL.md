@@ -94,7 +94,7 @@ for another kind of video ask first. An empty `checks`, or one naming a problem,
 
 When the content checks are still running, `youtube-3-save.js` presses "Đã hiểu" on Studio's notice, without which nothing
 is scheduled, and returns `checksPending: true`: read the copyright result on the video's page a few minutes later. Before
-it knew that notice it ended in a `beforeunload` modal (2026-12-25); the fix has not run on a real upload yet.
+it knew that notice it ended in a `beforeunload` modal; the fix worked on a real upload on 2026-12-25.
 
 When `youtube-3-save.js` returns `ok: false`, add its `id` to the job and run `youtube-reschedule.js`: it sets the date
 and time on the saved video and reads them back (`ok`, `before`, `after`). The same script moves a scheduled video.

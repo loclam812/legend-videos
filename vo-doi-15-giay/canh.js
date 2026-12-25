@@ -1,12 +1,12 @@
 // The scenes of Vô Đối, episode 15 (Lv 55), "Thầy trò". The engine is giay/may.js; the layers are listed in anh.js.
 // Real life is grey paper; the game is flat. Tuấn at PC 9 on the left facing right, Minh standing on the right of the desk
 // facing him and the screen. Then KingDance practising alone, the solo's replay going round the server, and HotGirl's
-// whispers on Minh's monitor. The first tag is on screen from frame 0: it does not pop in.
+// whispers on Minh's monitor. The first tags are on screen from frame 0: they do not pop in.
 const BPM = 128; // keep in step with PIECES.dance.bpm in giay/nhac.js: the HUD follows the music's beat grid
 const PLATES = ["pl-quan-net", "pl-san-khau"];
-const CUTS = ["pg-tuan-may", "pg-coi-dung", "pg-coi-may", "pg-king", "pg-may-trang", "pc-crt"];
+const CUTS = ["pg-tuan-choi", "pg-tuan-nghe", "pg-tuan-mat-cang", "pg-coi-dung", "pg-coi-may", "pg-king", "pg-king-a", "pg-king-b", "pg-king-c", "pg-may-trang", "pc-crt"];
 // which way the generated pieces face, found by looking at them: 1 means the piece faces left as generated
-const LEFT = { "tuan-may": 0, "coi-dung": 1, "coi-may": 1 };
+const LEFT = { "tuan-choi": 0, "tuan-nghe": 1, "tuan-mat-cang": 1, "coi-dung": 1, "coi-may": 1 };
 const MAY = "Mây_Trắng";
 const HOT = "HotGirl_9x";
 // the black screen inside pc-crt's visible box: [left, top, width, height] as fractions, measured on the image (episode 1)
@@ -19,6 +19,9 @@ function push(t, k0, rate, cx, cy, fn) {
 }
 // a real-life piece facing `dir` (1 right, -1 left)
 const face = (name, x, y, height, dir, opts = {}) => P(name, x, y, wide(name, height), { ...opts, flip: (LEFT[name.slice(3)] === 1) === (dir > 0) ? 1 : 0 });
+const KING = ["pg-king-b", "pg-king-a", "pg-king-b", "pg-king-c"];
+// KingDance at beat `b`, a new pose on every beat
+const king = (b, x, y, height) => { const n = KING[Math.floor(b) % 4]; P(n, x, y - 0.04 * height * Math.abs(Math.sin(Math.PI * b)), wide(n, height), { shadow: 0 }); };
 const durOf = (label) => window.CUT.find((c) => c.label === label).lines.reduce((sum, l) => sum + l.dur, 0);
 const firstLine = (label) => window.CUT.find((c) => c.label === label).lines[0].dur;
 const dim = (a) => { out.save(); out.fillStyle = `rgba(20,22,28,${a})`; out.fillRect(0, 0, 1080, 1920); out.restore(); };
@@ -30,9 +33,11 @@ const cafe = (ts) => {
 // the lesson: Tuấn at PC 9, Minh standing at the end of the desk looking down at his screen
 const lesson = (ts) => {
   cafe(ts);
-  face("pg-tuan-may", 330, 1650, 560, 1);
-  face("pg-coi-dung", 720, 1660, 720, -1);
+  face("pg-tuan-choi", 330, 1650, 640, 1);
+  face("pg-coi-dung", 790, 1660, 720, -1);
 };
+// Tuấn's face alone, turned to the screen on the right
+const close = (name, t) => push(t, 1.02, 0.03, 540, 1200, () => { cafe(t); dim(0.35); face(name, 470, 1960, 1400, 1); });
 function spot(x, color, t, alpha = 0.18) {
   out.save(); out.globalAlpha = alpha; out.fillStyle = color; out.globalCompositeOperation = "lighter";
   const sway = 120 * Math.sin(t * 1.3 + x);
@@ -64,41 +69,41 @@ function whisper(sx, sy, sw, sh, ts, lines) {
   lines.forEach(([at, text], n) => {
     if (ts < at) return;
     out.save(); out.globalAlpha = Math.min(1, (ts - at) / 0.2);
-    out.fillStyle = "#3a2433"; out.font = `600 44px ${UI_FONT}`; out.fillText(text, sx + sw * 0.12, sy + sh * (0.43 + 0.14 * n));
+    out.fillStyle = "#3a2433"; out.font = `600 44px ${UI_FONT}`; out.fillText(text, sx + sw * 0.12, sy + sh * (0.42 + 0.125 * n));
     out.restore();
   });
 }
 
 const SCENES = [
-  // frame 0: Tuấn at the keyboard, sure he is right; then Minh, standing over him
+  // frame 0: who the two boys are; then Tuấn's face, sure he is right; then Minh, standing over him
   { shots: ["mo"], draw(ts, i, u, line) {
+    const [who, tuan] = window.CUT.find((c) => c.label === "mo").lines.map((l) => l.dur);
     if (line === 0) {
-      push(0, 1.3 + 0.04 * ts, 0, 330, 1350, () => lesson(ts));
-      tag("TAO BẤM ĐÚNG HẾT!", 90, 600, -0.05, 1, 64);
+      push(ts, 1.05, 0.035, 420, 1350, () => lesson(ts));
+      tag("KẺ BẮT NẠT TÔI", 90, 700, -0.05, 1, 58);
+      tag("TÔI", 800, 560, 0.04, 1, 58);
+    } else if (line === 1) {
+      close("pg-tuan-mat-cang", u - who);
     } else {
-      push(0, 1.35 + 0.04 * ts, 0, 720, 1300, () => lesson(ts));
-      tag("SAI NHỊP.", 90, 620, -0.04, pop(firstLine("mo") + 0.2, u), 72);
+      push(u - who - tuan, 1.75, 0.04, 830, 1120, () => lesson(ts));
     }
   } },
-  // the two of them at PC 9, ten at night
-  { shots: ["dem"], draw(ts) {
-    push(0, 1.06 + 0.02 * ts, 0, 520, 1350, () => lesson(ts));
-    tag("10 GIỜ TỐI · MÁY 9", 90, 600, -0.04, pop(0.3, ts), 58);
-  } },
-  // KingDance practising alone: misses while Tuấn watches his hands, hits once he listens
+  // KingDance practising: misses while Tuấn watches his hands; Tuấn closes his eyes and listens; then he hits
   { shots: ["nhip"], flat: true, draw(ts, i, u, line) {
+    const said = firstLine("nhip"), listening = u > said + 1.5;
+    if (line >= 1 && !listening) { close("pg-tuan-nghe", u - said); return; }
     const now = window.NOW, from = barAfter(now - ts), b = beats(now, BPM) - beats(from, BPM);
     plate("pl-san-khau", ts, 7);
     spot(300, NEON.cyan, ts, 0.22); spot(780, NEON.pink, ts, 0.22);
-    const listening = line >= 1;
-    P("pg-king", 540, 1300 - (b < 0 ? 0 : (listening ? 26 : 10) * Math.abs(Math.sin(Math.PI * b))), wide("pg-king", 620), { shadow: 0, rot: b < 0 ? 0 : (listening ? 0.06 : 0.02) * Math.sin(ts * 3.3) });
+    // off the beat by a third until he listens
+    king(b + 8 + (listening ? 0 : 0.33), 540, 1300, 620);
     badge(20, "KingDance", 540, 640, 1.1);
     glowText("LUYỆN TẬP", 540, 330, 66, NEON.white, { k: pop(0.1, ts) });
     const { since, hits } = hud(now, BPM, from);
-    if (b >= 0 && since < 0.9) {
+    if (!listening) glowText("MISS", 540, 520, 80, "#ff6a6a", { k: pop(0.3, ts) });
+    else if (b >= 0 && since < 0.9) {
       const k = pop(0, since, 0.3) * (since > 0.6 ? 1 - (since - 0.6) / 0.3 : 1);
-      if (listening) glowText(hits % 2 ? "PERFECT" : "GREAT", 540, 520, 80, hits % 2 ? NEON.gold : NEON.cyan, { k });
-      else glowText("MISS", 540, 520, 80, "#ff6a6a", { k });
+      glowText(hits % 2 ? "PERFECT" : "GREAT", 540, 520, 80, hits % 2 ? NEON.gold : NEON.cyan, { k });
     }
   } },
   // the replay of the Sunday solo going round: Mây_Trắng Lv 9 dancing like Vô Đối, the views climbing
@@ -106,7 +111,7 @@ const SCENES = [
     plate("pl-san-khau", ts, 7);
     spot(300, NEON.pink, ts, 0.25);
     P("pg-may-trang", 330, 1300 - 26 * Math.abs(Math.sin(ts * 7.5)), wide("pg-may-trang", 580), { shadow: 0, rot: 0.06 * Math.sin(ts * 4.1) });
-    out.save(); out.globalAlpha = 0.6; P("pg-king", 790, 1300, wide("pg-king", 540), { shadow: 0 }); out.restore();
+    out.save(); out.globalAlpha = 0.6; king(ts * 2.1, 790, 1300, 540); out.restore();
     badge(9, MAY, 330, 690, 1.0);
     badge(20, "KingDance", 790, 690, 0.9);
     if (Math.floor(ts * 2) % 2 === 0) { out.save(); out.fillStyle = "#ff3b3b"; out.beginPath(); out.arc(90, 140, 18, 0, 7); out.fill(); out.restore(); }

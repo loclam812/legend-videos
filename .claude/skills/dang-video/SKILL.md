@@ -92,6 +92,10 @@ by an earlier run. `youtube-3-save.js` refuses to press unless step 2 filled and
 and the form holds the asked date and time. It answers "altered or synthetic content" with No, which the user allowed for paper-cut videos;
 for another kind of video ask first. An empty `checks`, or one naming a problem, goes to the user before step 3.
 
+When the content checks are still running, `youtube-3-save.js` presses "Đã hiểu" on Studio's notice, without which nothing
+is scheduled, and returns `checksPending: true`: read the copyright result on the video's page a few minutes later. Before
+it knew that notice it ended in a `beforeunload` modal (2026-12-25); the fix has not run on a real upload yet.
+
 When `youtube-3-save.js` returns `ok: false`, add its `id` to the job and run `youtube-reschedule.js`: it sets the date
 and time on the saved video and reads them back (`ok`, `before`, `after`). The same script moves a scheduled video.
 

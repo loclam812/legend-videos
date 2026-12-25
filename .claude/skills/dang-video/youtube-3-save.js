@@ -14,6 +14,9 @@ async (page) => {
   if (!sameDay(form.date) || form.time !== job.time || !/^(Lên lịch|Schedule)$/.test(form.button) || form.disabled) throw new Error(`the dialog holds "${form.date}" "${form.time}" under a button "${form.button}"${form.disabled ? ' that is disabled' : ''}, the job says ${job.date} ${job.time}: nothing was saved`);
   await page.evaluate(() => { sessionStorage.removeItem('dang-filled'); document.querySelector('ytcp-uploads-dialog #done-button').click(); });
   await pause(6000);
+  // while Studio is still checking the content it asks for "Đã hiểu", and nothing is scheduled until that is pressed
+  const noticed = await page.evaluate(() => { const b = [...document.querySelectorAll('ytcp-prechecks-warning-dialog ytcp-button')].find((x) => /^(Đã hiểu|Got it)$/.test(x.textContent.trim())); if (b) b.click(); return !!b; });
+  if (noticed) await pause(8000);
 
   let id = null, found = '';
   for (const list of ['short', 'upload']) {
@@ -41,5 +44,5 @@ async (page) => {
   }));
   await page.evaluate(() => document.querySelector('ytcp-video-visibility-edit-popup #cancel-button').click());
   const dateOk = sameDay(saved.date);
-  return JSON.stringify({ id, link: found === 'short' ? `https://youtube.com/shorts/${id}` : `https://youtu.be/${id}`, ...saved, asked: `${job.date} ${job.time}`, ok: dateOk && saved.time === job.time });
+  return JSON.stringify({ id, link: found === 'short' ? `https://youtube.com/shorts/${id}` : `https://youtu.be/${id}`, ...saved, asked: `${job.date} ${job.time}`, checksPending: noticed, ok: dateOk && saved.time === job.time });
 }

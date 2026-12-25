@@ -4,9 +4,10 @@
 // over the lobby; then Tuấn on the phone, and his bag left at PC 9 with a hospital pass drawn by code behind its flap.
 // The first tag is on screen from frame 0: it does not pop in.
 const PLATES = ["pl-quan-net", "pl-sanh"];
-const CUTS = ["pg-tuan-may", "pg-coi-dung", "pg-tuan-dien", "pc-cap"];
+const CUTS = ["pg-tuan-choi", "pg-tuan-mat-cang", "pg-tuan-mat-lanh", "pg-coi-dung", "pg-coi-mat-cang", "pg-coi-may-nghi", "pg-tuan-dien", "pc-cap",
+  "pg-king-a", "pg-king-b", "pg-king-c", "pg-than-a", "pg-than-b"];
 // which way the generated pieces face, found by looking at them: 1 means the piece faces left as generated
-const LEFT = { "tuan-may": 0, "coi-dung": 1, "tuan-dien": 0 };
+const LEFT = { "tuan-choi": 0, "tuan-mat-cang": 1, "tuan-mat-lanh": 1, "coi-dung": 1, "coi-mat-cang": 1, "coi-may-nghi": 1, "tuan-dien": 0 };
 const NICK = "x_VôĐối_x";
 
 const wide = (name, height) => (height * L[name].w) / L[name].h;
@@ -28,8 +29,15 @@ const cafe = (ts) => {
 // the lesson, laid out as in episode 15
 const lesson = (ts) => {
   cafe(ts);
-  face("pg-tuan-may", 330, 1650, 560, 1);
-  face("pg-coi-dung", 720, 1660, 720, -1);
+  face("pg-tuan-choi", 330, 1650, 640, 1);
+  face("pg-coi-dung", 790, 1660, 720, -1);
+};
+// Tuấn's face alone, turned to Minh on the right
+const close = (name, t) => push(t, 1.02, 0.03, 540, 1200, () => { cafe(t); dim(0.35); face(name, 470, 1960, 1400, 1); });
+// an avatar at `x` under the bracket, a new pose on every beat
+const dancer = (poses, ts, x) => {
+  const b = ts * 2.13, name = poses[Math.floor(b) % poses.length];
+  P(name, x, 1290 - 16 * Math.abs(Math.sin(Math.PI * b)), wide(name, 400), { shadow: 0 });
 };
 // a dark panel over the lobby, for the notice, the list and the bracket
 const panel = (x, y, w, h, stroke = NEON.gold) => {
@@ -58,39 +66,42 @@ function pass(x, y) {
 }
 
 const SCENES = [
-  // frame 0: Tuấn at the keyboard, set on the cup; then Minh, standing over him
+  // frame 0: the two faces and who they are; then Tuấn's face, set on first prize; then Minh, standing over him
   { shots: ["mo"], draw(ts, i, u, line) {
+    const [who, tuan] = window.CUT.find((c) => c.label === "mo").lines.map((l) => l.dur);
     if (line === 0) {
-      push(0, 1.3 + 0.04 * ts, 0, 330, 1350, () => lesson(ts));
-      tag("TAO PHẢI VÔ ĐỊCH.", 90, 600, -0.05, 1, 66);
-    } else {
-      push(0, 1.35 + 0.04 * ts, 0, 720, 1300, () => lesson(ts));
-      tag("MỚI MỘT TUẦN", 90, 620, -0.04, pop(firstLine("mo") + 0.2, u), 64);
-    }
+      push(ts, 1.02, 0.02, 540, 1200, () => {
+        cafe(ts); dim(0.35);
+        face("pg-coi-mat-cang", 910, 1960, 1150, -1);
+        face("pg-tuan-mat-lanh", 130, 1960, 1300, 1);
+      });
+      tag("KẺ BẮT NẠT TÔI", 60, 480, -0.05, 1, 58);
+      tag("TÔI", 800, 640, 0.04, 1, 58);
+    } else if (line === 1) close("pg-tuan-mat-cang", u - who);
+    else push(u - who - tuan, 1.75, 0.04, 830, 1120, () => lesson(ts));
   } },
   // the cup notice over the lobby
   { shots: ["giai"], flat: true, draw(ts) {
     plate("pl-sanh", ts, 4);
     panel(80, 300, 920, 860);
-    glowText("GIẢI ĐẤU SERVER", 540, 420, 76, NEON.gold, { k: pop(0.2, ts) });
-    glowText("ĐÁNH ĐƠN", 540, 510, 50, NEON.cyan, { k: pop(0.5, ts) });
-    glowText("Giải nhất: 5.000.000đ", 540, 660, 56, NEON.white, { k: pop(0.9, ts) });
-    glowText("+ bộ đồ Ngôi Sao ★", 540, 750, 50, NEON.pink, { k: pop(1.3, ts) });
-    glowText("Người thắng xưng tên thật", 540, 930, 46, NEON.white, { k: pop(2.4, ts) });
-    glowText("để nhận giải", 540, 1000, 46, NEON.white, { k: pop(2.6, ts) });
+    glowText("GIẢI ĐẤU SERVER", 540, 420, 76, NEON.gold, { k: 1 });
+    glowText("ĐÁNH ĐƠN", 540, 510, 50, NEON.cyan, { k: 1 });
+    glowText("Giải nhất: 5.000.000đ", 540, 660, 56, NEON.white, { k: pop(0.1, ts) });
+    glowText("+ bộ đồ Ngôi Sao ★", 540, 750, 50, NEON.pink, { k: pop(0.4, ts) });
+    glowText("Người thắng xưng tên thật", 540, 930, 46, NEON.white, { k: pop(0.9, ts) });
+    glowText("để nhận giải", 540, 1000, 46, NEON.white, { k: pop(1.1, ts) });
   } },
   // Minh asks; Tuấn shuts him out
   { shots: ["vi"], draw(ts, i, u, line) {
-    if (line === 0) {
-      push(0, 1.35 + 0.04 * ts, 0, 720, 1300, () => lesson(ts));
-      tag("5 TRIỆU ĐỂ LÀM GÌ?", 90, 620, -0.04, pop(0.2, ts), 60);
-    } else {
-      push(0, 1.4 + 0.05 * ts, 0, 330, 1350, () => lesson(ts));
-      tag("KHÔNG PHẢI VIỆC MÀY", 90, 600, -0.05, pop(firstLine("vi") + 0.2, u), 60);
-    }
+    if (line === 0) push(ts, 1.12, 0.04, 540, 1350, () => lesson(ts));
+    else close("pg-tuan-mat-lanh", u - firstLine("vi"));
   } },
   // that night, the entry list: one more name at the bottom
   { shots: ["ten"], flat: true, draw(ts) {
+    if (ts < 1.3) {
+      push(ts, 1.3, 0.04, 760, 1250, () => { cafe(ts); face("pg-coi-may-nghi", 620, 1660, 700, -1); });
+      return;
+    }
     plate("pl-sanh", ts, 4);
     panel(80, 260, 920, 940, NEON.cyan);
     glowText("DANH SÁCH ĐĂNG KÝ", 540, 360, 58, NEON.cyan);
@@ -105,15 +116,17 @@ const SCENES = [
     out.save(); out.fillStyle = "rgba(10,8,30,.6)"; out.fillRect(0, 0, 1080, 1920); out.restore();
     glowText("NHÁNH ĐẤU", 540, 300, 64, NEON.gold);
     const left = ["KingDance", "Bé_Bông", "Sói_Ca", "Rồng_Đỏ"], right = ["Mèo_Mun", "Gió_Bấc", "Cá_Mập", NICK];
-    left.forEach((nick, n) => slot(nick, 30, 440 + 170 * n, n === 0, pop(0.2 + 0.1 * n, ts)));
-    right.forEach((nick, n) => slot(nick, 750, 440 + 170 * n, n === 3, pop(0.2 + 0.1 * n, ts)));
+    left.forEach((nick, n) => slot(nick, 30, 420 + 125 * n, n === 0, pop(0.2 + 0.1 * n, ts)));
+    right.forEach((nick, n) => slot(nick, 750, 420 + 125 * n, n === 3, pop(0.2 + 0.1 * n, ts)));
     const k = Math.min(1, Math.max(0, (ts - 1.2) / 1.2));
     out.save(); out.strokeStyle = NEON.gold; out.lineWidth = 6; out.shadowColor = NEON.gold; out.shadowBlur = 16;
-    out.beginPath(); out.moveTo(330, 440); out.lineTo(330 + 210 * k, 440 + 400 * k); out.stroke();
-    out.beginPath(); out.moveTo(750, 950); out.lineTo(750 - 210 * k, 950 - 110 * k); out.stroke();
+    out.beginPath(); out.moveTo(330, 420); out.lineTo(330 + 210 * k, 420 + 230 * k); out.stroke();
+    out.beginPath(); out.moveTo(750, 795); out.lineTo(750 - 210 * k, 795 - 145 * k); out.stroke();
     out.restore();
-    glowText("CHUNG KẾT", 540, 800, 46, NEON.white, { k: pop(2.2, ts) });
-    glowText("?", 540, 900, 110, NEON.pink, { k: pop(2.5, ts) });
+    glowText("CHUNG KẾT", 540, 720, 46, NEON.white, { k: pop(2.2, ts) });
+    dancer(["pg-king-b", "pg-king-a", "pg-king-b", "pg-king-c"], ts, 240);
+    dancer(["pg-than-a", "pg-than-b"], ts, 840);
+    glowText("?", 540, 1120, 200, NEON.pink, { k: pop(2.5, ts) });
   } },
   // the phone again, and the bag he leaves behind with a hospital paper behind its flap
   { shots: ["kết"], draw(ts, i, u, line) {
@@ -128,7 +141,7 @@ const SCENES = [
       push(0, 1.0 + 0.1 * sm(0, 1, Math.min(1, (u - first) / 3)), 0, 560, 1200, () => {
         cafe(ts);
         dim(0.35);
-        pass(600, 920);
+        pass(600, 885);
         P("pc-cap", 540, 1520, 640);
       });
     }

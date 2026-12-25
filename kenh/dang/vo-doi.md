@@ -139,12 +139,12 @@ Same format (spoken conflict at 0 s, her nick revealed by 7 s). Scheduled 2026-1
     Caption: Cô ấy hỏi máy bên cạnh có ai ngồi chưa, rồi đăng nhập: HotGirl_9x. Cô ấy nhắn cho Vô Đối, và máy tôi kêu "ting" ngay sau lưng cô ấy. Tôi nói máy lỗi. Cô ấy nghiêng sang xem, tôi tắt cửa sổ chat chỉ một giây trước khi bị lộ. Rồi cô ấy cười tôi, lần thứ hai. Người cô ấy muốn cổ vũ đang ngồi ngay bên cạnh. Nếu là bạn, bạn có nói ra không? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 17 "Giải đấu" sắp ra. Theo dõi playlist Vô Đối.
 
-## vo-doi-17-giay.mp4 (36 s)
+## vo-doi-17-giay.mp4 (38 s)
 
-Same format (spoken conflict at 0 s). Scheduled 2026-12-19 for 27/12 19:00: YouTube shorts/ewcK9YMsSsM, Facebook reel.
+Same format (who the two boys are said at 0 s). Recut and scheduled 2026-12-26 for 27/12 19:00: YouTube shorts/03JkvVJ0Gxg, Facebook reel. The sum is no longer said aloud or named in the title and caption, so the viewer wonders why he wants first prize. The first cut (shorts/ewcK9YMsSsM and its reel) was deleted from both sites the same day.
 
-    Title:   Kẻ bắt nạt tôi cần 5 triệu, và không nói vì sao | Tập 17 #shorts
-    Caption: Tuấn nói nó phải vô địch giải đấu server, dù mới tập được một tuần. Giải nhất năm triệu, và chỉ người thắng phải xưng tên thật. Tôi hỏi tiền để làm gì, nó bảo không phải việc của tôi. Đêm đó, tôi trả lời HotGirl bằng một cái tên trong danh sách. Rồi nó chạy về, bỏ quên cái cặp, trong cặp có một tấm thẻ của bệnh viện. Bạn đoán năm triệu đó để làm gì? #audition #gamenhay #quannet #tuoitho #vodoi
+    Title:   Kẻ bắt nạt tôi phải thắng giải, và không nói vì sao | Tập 17 #shorts
+    Caption: Tuấn nói nó phải lấy giải nhất giải đấu server, dù mới tập được một tuần. Mà chỉ người thắng phải xưng tên thật. Tôi hỏi nó cần giải nhất để làm gì, nó bảo không phải việc của tôi. Đêm đó, tôi trả lời HotGirl bằng một cái tên trong danh sách. Rồi nó chạy về, bỏ quên cái cặp, trong cặp có một tấm thẻ của bệnh viện. Bạn đoán vì sao nó phải thắng? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 18 "Nhà Tuấn" sắp ra. Theo dõi playlist Vô Đối.
 
 ## vo-doi-18-giay.mp4 (35 s)

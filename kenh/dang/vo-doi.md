@@ -23,6 +23,10 @@ made on click, so a page script redirected HTMLInputElement.click for file input
 Rights (spec): the word "Audition" appears only in hashtags and descriptions, never in the picture; the game world, HUD and
 music are our own.
 
+Pinned comments, 2026-12-26 (YouTube's advanced features read "Đã bật" that day): episodes 1 to 13 and 15 carry one pinned comment by the
+channel, in place of each episode's `Pinned` line below: "Mới xem lần đầu? Xem từ Tập 1 ở đây: https://youtube.com/shorts/35FizKxWxTY" and
+"Cả series Vô Đối theo thứ tự: https://www.youtube.com/playlist?list=PLTJfcuaaEyUw" (episode 1 has the second line only).
+
 Every description ends with:
 
     Truyện hư cấu, thế giới game do kênh tự thiết kế, không dùng hình ảnh hay nhạc của game thật. Hình giấy tạo bằng mô hình AI chạy trên máy (FLUX.2 klein) và chuyển động bằng code; giọng đọc là giọng tổng hợp (VieNeu-TTS).

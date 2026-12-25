@@ -8,15 +8,17 @@
 // strangers who wait with her. The first cut had the son ask her to keep his account online; the user found that odd
 // (a son making his old mother mind his game), so on 2026-12-22 it became her own doing. chú Ba reads with Thiền Tâm
 // Đức, the old woman with Ngọc Huyền. The game screen and chat are drawn by code. Fiction.
+// Recut on 2026-12-26: the first three nostalgia Shorts kept under 50 % of their viewers, so it opens on her face and the
+// odd thing she does, whose character it is comes second, and her son is seen when he comes home.
 const TEMPO = 1; // VieNeu reads at its own pace, as the Vô Đối stories do
 const MUSIC = "dance";
 const SUBS = true;
 const VIENEU = { "": "Thiền Tâm Đức", "Bà": "Ngọc Huyền" };
 const N = (text) => [null, text];
 const SHOTS = [
-  { label: "mo", mood: "tense", hot: ["không biết chơi"], hold: 0.3, lines: [N("Đêm nào cũng có một bà cụ ngồi máy số năm. Bà không biết chơi game.")] },
-  { label: "con", mood: "sad", hot: ["cuốn vở"], hold: 0.4, lines: [N("Con trai bà đi bộ đội, hai năm không có điện thoại."), N("Bà tìm thấy mật khẩu trong cuốn vở của nó.")] },
-  { label: "nhin", mood: "sad", hot: ["đỡ nhớ"], hold: 0.5, lines: [N("Bà đăng nhập, rồi chỉ ngồi nhìn nhân vật Võ Lâm của con đứng giữa thành."), ["Bà", "Nhìn nó đứng đấy, tôi đỡ nhớ."]] },
+  { label: "mo", mood: "tense", hot: ["không biết chơi", "một nhân vật"], hold: 0.3, lines: [N("Bà không biết chơi game."), N("Mà đêm nào cũng ngồi máy số năm, nhìn đúng một nhân vật.")] },
+  { label: "con", mood: "sad", hot: ["con trai", "cuốn vở"], hold: 0.4, lines: [N("Nhân vật đó là của con trai bà. Nó đi bộ đội, hai năm không có điện thoại."), N("Bà tìm thấy mật khẩu trong cuốn vở của nó.")] },
+  { label: "nhin", mood: "sad", hot: ["đỡ nhớ"], hold: 0.5, lines: [N("Bà đăng nhập Võ Lâm, rồi chỉ ngồi nhìn nó đứng giữa thành."), ["Bà", "Nhìn nó đứng đấy, tôi đỡ nhớ."]] },
   { label: "hoi", mood: "tense", hot: ["sao im thế"], hold: 0.4, lines: [N("Bạn trong bang thấy Tùng đêm nào cũng online, mà không nói gì. Họ hỏi: Tùng ơi, sao im thế?")] },
   { label: "go", mood: "sad", hot: ["mẹ Tùng"], hold: 0.5, lines: [N("Bà không đọc được. Tôi gõ giúp: bác là mẹ Tùng. Tùng đi bộ đội rồi.")] },
   { label: "bang", mood: "calm", hot: ["chào bác"], hold: 0.8, lines: [N("Từ đó, đêm nào cả bang cũng nhắn: chào bác. Bác ngủ sớm nhé. Tùng sắp về rồi.")] },

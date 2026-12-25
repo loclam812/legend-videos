@@ -1,8 +1,8 @@
 // The scenes of "Đồ vật tuổi thơ": the cassette and the pencil. The engine is giay/may.js; the layers are listed in
-// anh.js. The tape in front of the dimmed home; the turning reels, the tape moving between them and the tangle are drawn
+// anh.js. The tape, the player and a child in front of the dimmed home; the turning reels, the tape moving between them and the tangle are drawn
 // by code. The first tag is on screen from frame 0.
 const PLATES = ["pl-nha-tuan"];
-const CUTS = ["pc-bang", "pc-but-chi"];
+const CUTS = ["pc-bang", "pc-but-chi", "pc-dai", "pg-be-go", "pg-be-canh"];
 // the two reel hubs (centre x, centre y, radius) as fractions of pc-bang's cropped box (the engine crops a cut-out to
 // what it keeps), measured on the image
 const HUBS = [[0.303, 0.49, 0.06], [0.697, 0.49, 0.06]];
@@ -52,20 +52,49 @@ function tangle(cx, y, w, ts, left) {
   out.restore();
 }
 
+// the player with its bottom at y, width w; returns the middle of its cassette window's lower edge
+function player(cx, y, w, shake = 0) {
+  const h = (w * L["pc-dai"].h) / L["pc-dai"].w;
+  P("pc-dai", cx + shake, y, w);
+  return [cx + shake, y - 0.15 * h];
+}
+// the song wobbling out of a stretched tape
+function notes(cx, y, ts) {
+  out.save(); out.textAlign = "center"; out.fillStyle = "#f2d27a"; out.font = `900 90px ${UI_FONT}`;
+  for (let n = 0; n < 5; n++) {
+    const k = (ts * 0.45 + n / 5) % 1;
+    out.save(); out.globalAlpha = Math.sin(Math.PI * k); out.translate(cx - 360 + 180 * n + 60 * Math.sin(ts * 5 + n), y - 320 * k); out.rotate(0.5 * Math.sin(ts * 4 + n * 2));
+    out.fillText(n % 2 ? "♪" : "♫", 0, 0); out.restore();
+  }
+  out.restore();
+}
+
 const SCENES = [
-  // frame 0: the pencil in the reel, the question
-  { shots: ["mo"], draw(ts) {
+  // frame 0: the player is already eating the tape; then what came out of it
+  { shots: ["mo"], draw(ts, i, u, line, v) {
+    home(ts, 0.35);
+    if (line === 0) {
+      const [x, y] = player(540, 1200, 980, 7 * Math.sin(ts * 38));
+      tangle(x, y, 820, ts * 6, Math.min(1, 0.4 + ts / 1.6));
+      tag("MÁY ĂN BĂNG!", 90, 380, -0.05, 1, 74);
+    } else P("pg-be-go", 540, 1600 - 14 * Math.abs(Math.sin(v * 5)), 1040);
+  } },
+  // the pencil: an afternoon untangling it, wound back turn by turn
+  { shots: ["cuu"], draw(ts, i, u, line, v) {
     home(ts);
-    const hubs = tape(540, 1180, 900, 0.5, ts * 2);
-    pencil(hubs[0][0], hubs[0][1], 560, ts * 2);
-    tag("CÂY BÚT CHÌ NÀY...", 90, 380, -0.05, 1, 66);
+    const left = line === 0 ? 1 : Math.max(0.1, 1 - v / (durOf("cuu") - firstLine("cuu")));
+    const hubs = tape(540, 850, 820, 0.5 - 0.3 * left, line === 0 ? 0 : v * 6);
+    tangle(540, 1090, 820, ts, left);
+    const drop = line === 0 ? 260 * (1 - sm(0, 1, Math.min(1, ts / 0.9))) : 0;
+    pencil(hubs[0][0], hubs[0][1] - drop, 500, line === 0 ? 0 : v * 6);
+    if (line === 1) tag("GỠ CẢ BUỔI", 560, 420, 0.04, pop(0.2, v), 62);
   } },
   // a cassette: thirty minutes a side
   { shots: ["ten"], draw(ts) {
     home(ts);
-    tape(540, 1100, 920, 0.3 + 0.05 * ts, ts * 1.5);
-    tag("BĂNG CÁT-XÉT", 120, 380, -0.04, pop(0.2, ts), 70);
-    tag("30 PHÚT MỖI MẶT", 300, 520, 0.04, pop(1.4, ts), 58);
+    player(540, 1000, 760);
+    tape(540, 1200, 760, 0.3 + 0.05 * ts, ts * 1.5);
+    tag("30 PHÚT MỖI MẶT", 120, 340, -0.04, pop(1.2, ts), 62);
   } },
   // winding by pencil to save batteries
   { shots: ["tua"], draw(ts) {
@@ -75,27 +104,12 @@ const SCENES = [
     pencil(hubs[0][0], hubs[0][1], 560, ts * 9);
     tag("ĐỠ TỐN PIN", 120, 380, -0.04, pop(0.8, ts), 70);
   } },
-  // the player eats the tape; an afternoon untangling it, wound back by pencil
-  { shots: ["roi"], draw(ts, i, u, line, v) {
-    home(ts);
-    if (line === 0) {
-      tape(540, 760, 820, 0.5, 0);
-      tangle(540, 1000, 820, ts, 1);
-      tag("MÁY ĂN BĂNG", 120, 380, -0.04, pop(0.3, ts), 70);
-    } else {
-      const left = Math.max(0.1, 1 - v / (durOf("roi") - firstLine("roi")));
-      const hubs = tape(540, 760, 820, 0.5 - 0.3 * left, v * 6);
-      tangle(540, 1000, 820, ts, left);
-      pencil(hubs[0][0], hubs[0][1], 500, v * 6);
-      tag("GỠ CẢ BUỔI", 120, 380, -0.04, pop(0.2, v), 70);
-    }
-  } },
   // recording songs off the radio; the presenter always talks over the start
   { shots: ["thu"], draw(ts, i, u, line) {
-    home(ts, 0.55);
-    tape(540, 1150, 880, 0.4 + 0.02 * ts, ts * 1.5);
-    const rec = Math.floor(ts * 2) % 2 === 0;
-    if (rec) { out.save(); out.fillStyle = "#d8352a"; out.beginPath(); out.arc(900, 700, 34, 0, Math.PI * 2); out.fill(); out.restore(); }
+    home(ts, 0.45);
+    player(600, 860, 660, line === 0 ? 0 : 4 * Math.sin(ts * 30));
+    P("pg-be-canh", 500, 1310, 820);
+    if (Math.floor(ts * 2) % 2 === 0) { out.save(); out.fillStyle = "#d8352a"; out.beginPath(); out.arc(960, 540, 34, 0, Math.PI * 2); out.fill(); out.restore(); }
     if (line === 0) tag("CANH RADIO CẢ TỐI", 90, 380, -0.04, pop(0.3, ts), 64);
     else tag("NGƯỜI DẪN NÓI ĐÈ", 90, 380, -0.04, pop(0.2, u), 64);
   } },
@@ -103,15 +117,17 @@ const SCENES = [
   { shots: ["gian"], draw(ts) {
     home(ts);
     out.save(); out.translate(540, 1150); out.rotate(0.05 * Math.sin(ts * 5)); out.translate(-540, -1150);
-    tape(540, 1150, 880, 0.5, ts * (1.5 + 0.8 * Math.sin(ts * 4)));
+    player(540, 1420, 940);
     out.restore();
+    notes(540, 760, ts);
     tag("BĂNG GIÃN", 120, 380, -0.04, pop(0.4, ts), 70);
   } },
   // the question back to the viewer
   { shots: ["kết"], draw(ts, i, u) {
     const said = durOf("kết");
     home(ts);
-    tape(540, 1150, 860, 0.5, ts * 1.2);
+    player(540, 1080, 700);
+    tape(540, 1220, 700, 0.5, ts * 1.2);
     tag("BĂNG ĐẦU TIÊN CỦA BẠN?", 60, 1650, -0.03, pop(said * 0.4, u), 58);
   } },
 ];

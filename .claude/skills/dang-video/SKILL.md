@@ -146,6 +146,7 @@ note needs the user's yes like any commit.
 | Playwright's `click()` waits for visibility and times out | click with `evaluate(() => element.click())` |
 | A time typed into Studio's field shows there and is not saved | pick the time from the list the field opens |
 | Typing into Facebook's date field does nothing | open its calendar with a click and press the day's button |
+| Facebook's caption box never loses focus, so the composer saves the reel with no caption though the box shows it (the reels made 22 to 26 December 2026) | call the box's own blur handler, then leave the step and come back: only a caption still there will be saved |
 | Key presses do not reach Facebook's time fields | dispatch `ArrowUp`/`ArrowDown` key events on each field, minutes first, then hours, then AM/PM, since a wrap carries over |
 | Facebook's scheduled-posts list loads eight rows and its search finds no reel that is still processing | read the planner (`content_calendar`) by the day's column |
 | A click that opens a file chooser leaves a modal that blocks the next call | end the call there and answer with `browser_file_upload` |

@@ -26,6 +26,26 @@ async (page) => {
     }
     written = (await box.evaluate((e) => e.innerText)).trim();
     if (written !== caption) throw new Error(`the description reads "${written.slice(0, 80)}"`);
+    // the composer takes the caption over only when the box loses focus, which never happens in a hidden tab: the box
+    // showed it and the reels of 22 to 26 December 2026 were saved without one. So the box's own blur handler is called,
+    // and the caption counts only when it is still there after leaving this step and coming back.
+    const handed = await page.evaluate(() => {
+      const e = document.querySelector('div[role=textbox][contenteditable=true]');
+      for (let f = e[Object.keys(e).find((k) => k.startsWith('__reactFiber'))]; f; f = f.return) {
+        for (const x of [f, f.alternate]) {
+          const p = x && x.memoizedProps;
+          if (p && p.editorState && p.mentionsSource && p.onBlur && p.editorState.getCurrentContent().getPlainText().trim() === e.innerText.trim()) { p.onBlur(); return true; }
+        }
+      }
+      return false;
+    });
+    if (!handed) throw new Error('found no blur handler on the description box: the reel would be saved without its caption');
+    await pause(1500);
+    await press('Next'); await pause(3500);
+    if (await box.count()) throw new Error('the composer did not leave its first step');
+    await press('Back'); await pause(3500);
+    const kept = (await box.evaluate((e) => e.innerText)).trim();
+    if (kept !== caption) throw new Error(`the composer kept "${kept.slice(0, 60)}" as the caption: the reel would be saved without it`);
     await page.evaluate((text) => sessionStorage.setItem('dang-captioned', text), caption);
   } else if ((await page.evaluate(() => sessionStorage.getItem('dang-captioned'))) !== caption) {
     throw new Error('the composer is past its first step and this job\'s caption was never written: look at the composer');

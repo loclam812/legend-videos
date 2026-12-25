@@ -42,17 +42,17 @@ Scheduled 2026-12-22 for 26/12 12:00: YouTube shorts/3Y5IYxd8y3o, Facebook reel.
     Title:   Ba năm chưa thắng bạn ván Đế chế nào, cho đến ván cuối | Chuyện quán net #shorts
     Caption: Chủ nhật nào cũng solo Đế chế ở máy bảy và máy tám, thua thì trả phở. Long thua ba năm. Chủ nhật cuối trước khi Hùng vào Sài Gòn học, Long thắng. Chú Ba đứng sau máy Hùng, và thấy một điều. Bạn từng nhường ai một ván chưa? #quannet #chuyenquannet #gamecu #hoainiem #9x
 
-## do-vat-03-giay.mp4 (40 s)
+## do-vat-03-giay.mp4 (41 s)
 
-Scheduled 2026-12-22 for 27/12 12:00: YouTube shorts/jJx6ChnmF54, Facebook reel.
+Recut and scheduled 2026-12-26 for 27/12 12:00: YouTube shorts/Pm_g5Lfi6PQ, Facebook reel. The first cut (shorts/jJx6ChnmF54 and its reel) was deleted from both sites the same day.
 
     Series:  Đồ vật tuổi thơ
     Title:   Cây bút chì này từng cứu bao nhiêu cuộn băng? | Đồ vật tuổi thơ #shorts
     Caption: Băng cát-xét: tua bằng bút chì cho đỡ tốn pin, máy ăn băng thì ngồi gỡ cả buổi, canh radio cả tối để thu một bài, nghe nhiều quá băng giãn. Cuộn băng đầu tiên của bạn là của ca sĩ nào? #tuoitho #hoainiem #dovattuoitho #cassette #9x
 
-## quan-net-03-giay.mp4 (56 s)
+## quan-net-03-giay.mp4 (59 s)
 
-Scheduled 2026-12-22 for 28/12 12:00: YouTube shorts/EXoS9GvDqXc, Facebook reel.
+Recut and scheduled 2026-12-26 for 28/12 12:00: YouTube shorts/lKGgS5q_dMc, Facebook reel. The first cut (shorts/EXoS9GvDqXc and its reel) was deleted from both sites the same day.
 
     Series:  Chuyện quán net chú Ba
     Title:   Bà không biết chơi game, đêm nào cũng ngồi máy số 5 | Chuyện quán net #shorts

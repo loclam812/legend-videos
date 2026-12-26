@@ -4,9 +4,9 @@
 // a sepia flashback to the phone call of episode 13 and the alley of episode 14; and the lesson at PC 9 to close.
 // The first tag is on screen from frame 0: it does not pop in.
 const PLATES = ["pl-nha-tuan", "pl-ngo", "pl-quan-net"];
-const CUTS = ["pg-tuan-cho", "pg-tuan-dien", "pg-coi-di", "pg-coi-dung", "pg-tuan-may", "pc-cap"];
+const CUTS = ["pg-tuan-cho", "pg-tuan-dien", "pg-tuan-choi", "pg-tuan-mat-lanh", "pg-tuan-mat-ngai", "pg-coi-di", "pg-coi-dung", "pg-coi-mat-cang", "pc-cap"];
 // which way the generated pieces face, found by looking at them: 1 means the piece faces left as generated
-const LEFT = { "tuan-cho": 1, "tuan-dien": 0, "coi-di": 1, "coi-dung": 1, "tuan-may": 0 };
+const LEFT = { "tuan-cho": 1, "tuan-dien": 0, "coi-di": 1, "coi-dung": 1, "tuan-choi": 0, "tuan-mat-lanh": 1, "tuan-mat-ngai": 1, "coi-mat-cang": 1 };
 
 const wide = (name, height) => (height * L[name].w) / L[name].h;
 function push(t, k0, rate, cx, cy, fn) {
@@ -31,6 +31,11 @@ const room = (ts, tuan = "pg-tuan-cho", minh = true) => {
   if (minh) { face("pg-coi-dung", 230, 1690, 720, 1); P("pc-cap", 380, 1700, 210); }
   if (tuan) face(tuan, 760, 1700, 800, -1);
 };
+// one face alone in front of the plate `at`: Tuấn on the right facing Minh, Minh on the left facing him
+const close = (name, t, at = "pl-nha-tuan") => push(t, 1.02, 0.03, 540, 1200, () => {
+  enlarged(at, t); dim(0.35);
+  if (name === "pg-coi-mat-cang") face(name, 470, 1960, 1300, 1); else face(name, 610, 1960, 1400, -1);
+});
 // one hospital bill lying on the table: a heading, lines, and a stamp saying it is still owed
 function bill(x, y, rot) {
   out.save(); out.translate(x, y); out.rotate(rot);
@@ -55,15 +60,15 @@ function sepia(fn) {
 }
 
 const SCENES = [
-  // frame 0: Tuấn inside, arms crossed; then Minh in the doorway with the bag
+  // frame 0: whose house it is, both boys in the room; then Tuấn's face; then Minh in the doorway with the bag
   { shots: ["mo"], draw(ts, i, u, line) {
+    const [who, tuan] = window.CUT.find((c) => c.label === "mo").lines.map((l) => l.dur);
     if (line === 0) {
-      push(0, 1.3 + 0.04 * ts, 0, 760, 1350, () => room(ts));
-      tag("AI CHO MÀY ĐẾN?", 90, 600, -0.05, 1, 66);
-    } else {
-      push(0, 1.3 + 0.04 * ts, 0, 300, 1350, () => room(ts));
-      tag("MÀY QUÊN CẶP", 420, 620, 0.04, pop(firstLine("mo") + 0.2, u), 62);
-    }
+      push(ts, 1.14, 0.02, 500, 1400, () => room(ts));
+      tag("KẺ BẮT NẠT TÔI", 500, 700, 0.04, 1, 58);
+      tag("TÔI", 90, 800, -0.05, 1, 58);
+    } else if (line === 1) close("pg-tuan-mat-lanh", u - who);
+    else push(u - who - tuan, 1.45, 0.04, 330, 1350, () => room(ts));
   } },
   // on the way there: the alley behind the cafe, Minh with Tuấn's bag
   { shots: ["dia"], draw(ts) {
@@ -77,14 +82,13 @@ const SCENES = [
   } },
   // the table, close: the bills
   { shots: ["ban"], draw(ts) {
-    onTable(ts, 1.7);
-    tag("CÒN NỢ", 90, 600, -0.05, pop(2.4, ts), 72);
+    const half = durOf("ban") * 0.55; // the cut lands on "Tờ nào cũng đóng dấu"
+    if (ts < half) onTable(ts, 1.7); else onTable(ts - half, 2.7);
   } },
   // the phone rings; Tuấn answers in front of Minh
   { shots: ["dien"], draw(ts) {
     push(0, 1.15 + 0.04 * ts, 0, 600, 1350, () => room(ts, "pg-tuan-dien"));
     tag("REENG... REENG...", 300 + shake(ts, 1, 8), 560, 0.05, pop(0.05, ts), 58);
-    tag("VÀO VIỆN NGAY", 380, 700, -0.04, pop(0.6, ts), 62);
   } },
   // the flashback: the call of episode 13, then the alley of episode 14; then the bills again
   { shots: ["hieu"], draw(ts, i, u, line, v) {
@@ -94,27 +98,25 @@ const SCENES = [
         sepia(() => push(0, 1.1 + 0.03 * v, 0, 420, 1350, () => { enlarged("pl-quan-net", ts); face("pg-tuan-dien", 380, 1690, 820, 1); }));
         tag("DẠ... CON VỀ NGAY", 90, 600, -0.04, pop(0.2, v), 58);
       } else {
-        sepia(() => push(0, 1.3 + 0.04 * (v - half), 0, 300, 1250, () => { enlarged("pl-ngo", ts); face("pg-tuan-cho", 300, 1700, 800, 1); face("pg-coi-dung", 780, 1700, 720, -1); }));
-        tag("DẠY TAO NHẢY.", 380, 620, 0.04, pop(half + 0.2, v), 64);
+        sepia(() => close("pg-tuan-mat-ngai", v - half, "pl-ngo"));
       }
     } else {
-      onTable(v, 2.0);
-      tag("5 TRIỆU", 90, 600, -0.05, pop(0.4, v), 76);
+      const half = (durOf("hieu") - firstLine("hieu")) * 0.5;
+      if (v < half) close("pg-coi-mat-cang", v);
+      else { onTable(v - half, 2.0); tag("GIẢI NHẤT: 5 TRIỆU", 90, 560, -0.05, pop(half + 0.2, v), 62); }
     }
   } },
   // Tuấn, close: keep it quiet; then the lesson that night, an hour longer
   { shots: ["kết"], draw(ts, i, u, line) {
     const said = durOf("kết"), first = firstLine("kết");
     if (line === 0) {
-      push(0, 1.4 + 0.04 * ts, 0, 760, 1300, () => room(ts));
-      tag("KHÔNG ĐƯỢC NÓI", 90, 600, -0.05, pop(0.2, ts), 64);
+      close("pg-tuan-mat-ngai", u);
     } else {
       push(0, 1.02 + 0.08 * sm(0, 1, Math.min(1, (u - first) / 3)), 0, 520, 1350, () => {
         enlarged("pl-quan-net", ts);
-        face("pg-tuan-may", 330, 1650, 560, 1);
-        face("pg-coi-dung", 720, 1660, 720, -1);
+        face("pg-tuan-choi", 330, 1650, 640, 1);
+        face("pg-coi-dung", 790, 1660, 720, -1);
       });
-      tag("THÊM MỘT TIẾNG", 90, 640, -0.04, pop(first + 2.4, u), 62);
     }
     if (u > said + 0.3) dim(0.25);
     tag("TẬP 19 · BÁN KẾT", 180, 1590, -0.03, pop(said + 0.8, u), 60);

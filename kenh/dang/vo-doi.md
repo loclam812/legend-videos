@@ -23,7 +23,7 @@ made on click, so a page script redirected HTMLInputElement.click for file input
 Rights (spec): the word "Audition" appears only in hashtags and descriptions, never in the picture; the game world, HUD and
 music are our own.
 
-Pinned comments, 2026-12-26 (YouTube's advanced features read "Đã bật" that day): episodes 1 to 13 and 15 carry one pinned comment by the
+Pinned comments, 2026-12-26 (YouTube's advanced features read "Đã bật" that day): episodes 1 to 15 carry one pinned comment by the
 channel, in place of each episode's `Pinned` line below: "Mới xem lần đầu? Xem từ Tập 1 ở đây: https://youtube.com/shorts/35FizKxWxTY" and
 "Cả series Vô Đối theo thứ tự: https://www.youtube.com/playlist?list=PLTJfcuaaEyUw" (episode 1 has the second line only).
 
@@ -151,12 +151,12 @@ Same format (who the two boys are said at 0 s). Recut and scheduled 2026-12-26 f
     Caption: Tuấn nói nó phải lấy giải nhất giải đấu server, dù mới tập được một tuần. Mà chỉ người thắng phải xưng tên thật. Tôi hỏi nó cần giải nhất để làm gì, nó bảo không phải việc của tôi. Đêm đó, tôi trả lời HotGirl bằng một cái tên trong danh sách. Rồi nó chạy về, bỏ quên cái cặp, trong cặp có một tấm thẻ của bệnh viện. Bạn đoán vì sao nó phải thắng? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 18 "Nhà Tuấn" sắp ra. Theo dõi playlist Vô Đối.
 
-## vo-doi-18-giay.mp4 (35 s)
+## vo-doi-18-giay.mp4 (38 s)
 
-Same format (spoken conflict at 0 s). Scheduled 2026-12-19 for 28/12 19:00: YouTube shorts/nZdN27Vq2Mk, Facebook reel.
+Same format (whose house it is said at 0 s). Recut and scheduled 2026-12-26 for 28/12 19:00: YouTube shorts/tWxUjreFosQ, Facebook reel. The first cut (shorts/nZdN27Vq2Mk and its reel) was deleted from both sites the same day.
 
     Title:   Tôi mang cặp đến nhà kẻ bắt nạt, và thấy xấp viện phí | Tập 18 #shorts
-    Caption: Tôi mang cái cặp Tuấn bỏ quên đến nhà nó. "Ai cho mày đến đây?" Trên bàn là một xấp phiếu viện phí, tờ nào cũng đóng dấu còn nợ. Điện thoại reo: "Dạ... con vào viện ngay." Giờ tôi mới hiểu năm triệu để làm gì. Tôi chưa tha thứ cho nó, nhưng tối đó tôi dạy nó thêm một tiếng. Nếu là bạn, bạn có giúp không? #audition #gamenhay #quannet #tuoitho #vodoi
+    Caption: Tôi mang cái cặp Tuấn bỏ quên đến nhà nó. "Ai cho mày đến đây?" Trên bàn là một xấp phiếu viện phí, tờ nào cũng đóng dấu còn nợ. Điện thoại reo: "Dạ... con vào viện ngay." Giờ tôi mới hiểu nó cần giải nhất để làm gì. Tôi chưa tha thứ cho nó, nhưng tối đó tôi dạy nó thêm một tiếng. Nếu là bạn, bạn có giúp không? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 19 "Bán kết" sắp ra. Theo dõi playlist Vô Đối.
 
 ## vo-doi-19-giay.mp4 (33 s)

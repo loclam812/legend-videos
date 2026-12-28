@@ -6,6 +6,7 @@
 // A Vietnamese story whose loi.js sets VIENEU = { "": "<narrator>", "<speaker>": "<voice>" } is read by VieNeu-TTS on this machine
 // instead (see giay/doc_vi.py), with the named preset voices; unlisted speakers read with the "" voice and "nam" means nothing.
 // [voice, pitch, pace] in place of a voice name shifts that speaker: ["Mỹ Duyên", 0.88, 1.02] is lower, then 2 % faster.
+// A fourth number makes the voice waver like an old person's, by that many cents (see giay/gia.py): ["Mỹ Duyên", 0.82, 0.9, 36].
 // A recording of your own at <project-folder>/thu/<shot label>-<line index>.wav (or .m4a, .mp3) replaces that line's voice.
 // A line written as [who, "", milliseconds] is a silent pause of that length (title cards).
 const fs = require("fs");
@@ -117,9 +118,15 @@ function speak(who, text, file, label, j) {
     execFileSync("sleep", ["45"]);
   }
   // sped up here, not at the voice service: the saved recording stays reusable and a change of pace needs no network
-  const [, shift = 1, pace = 1] = VIENEU ? viEntry(who) : [];
+  const [, shift = 1, pace = 1, waver = 0] = VIENEU ? viEntry(who) : [];
   const filters = [...(shift === 1 ? [] : [`aresample=48000,asetrate=${48000 * shift},aresample=48000`]), ...(TEMPO * pace === 1 ? [] : [`atempo=${TEMPO * pace}`])];
-  if (filters.length) ff(["-i", saved, "-af", filters.join(","), file]); else fs.copyFileSync(saved, file);
+  if (waver) {
+    const [plain, aged] = [file.replace(/\.mp3$/, ".plain.wav"), file.replace(/\.mp3$/, ".aged.wav")];
+    ff(["-i", saved, "-af", [...filters, "aresample=48000"].join(","), plain]);
+    execFileSync(VIENEU_PY, [path.join(__dirname, "giay", "gia.py"), plain, aged, String(waver)], { stdio: "inherit" });
+    ff(["-i", aged, file]);
+    [plain, aged].forEach((f) => fs.rmSync(f));
+  } else if (filters.length) ff(["-i", saved, "-af", filters.join(","), file]); else fs.copyFileSync(saved, file);
 }
 
 fs.rmSync(out, { recursive: true, force: true });

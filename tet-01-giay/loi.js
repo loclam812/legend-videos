@@ -7,8 +7,10 @@
 const TEMPO = 1;
 const MUSIC = "night";
 const SUBS = true;
-// chosen by the user on 2026-12-27; Nội is the narrator's voice lowered, which tells the two apart
-const VIENEU = { "": "Mỹ Duyên", "Nội": ["Mỹ Duyên", 0.88, 1.02], "Na": "Thục Đoan", "Thảo": "Kim Thanh" };
+// chosen by the user on 2026-12-27; Nội is the narrator's voice lowered and, since 2026-12-28, aged
+const VIENEU = { "": "Mỹ Duyên", "Nội": ["Mỹ Duyên", 0.82, 0.9, 36], "Na": "Thục Đoan", "Thảo": "Kim Thanh" };
+// Nội halts between words, as the old do; the subtitle keeps the plain sentence
+const READ = { "Không. Có thư nào đâu con.": "Không... Có thư nào đâu con." };
 const N = (text) => [null, text];
 const SHOTS = [
   { label: "mo", mood: "tense", hot: ["giấu thư"], hold: 0, lines: [["Na", "Chị ơi! Nội giấu thư của ba!"]] },

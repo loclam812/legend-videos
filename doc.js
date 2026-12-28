@@ -5,6 +5,7 @@
 // A story whose loi.js sets LANG = "en" is read by Kokoro-82M on this machine instead (see giay/doc_en.py); "nam" means nothing there.
 // A Vietnamese story whose loi.js sets VIENEU = { "": "<narrator>", "<speaker>": "<voice>" } is read by VieNeu-TTS on this machine
 // instead (see giay/doc_vi.py), with the named preset voices; unlisted speakers read with the "" voice and "nam" means nothing.
+// [voice, pitch, pace] in place of a voice name shifts that speaker: ["Mỹ Duyên", 0.88, 1.02] is lower, then 2 % faster.
 // A recording of your own at <project-folder>/thu/<shot label>-<line index>.wav (or .m4a, .mp3) replaces that line's voice.
 // A line written as [who, "", milliseconds] is a silent pause of that length (title cards).
 const fs = require("fs");
@@ -47,7 +48,8 @@ const EN_VOICE = VOICE || "af_heart";
 const enVoice = (who) => (who && CAST[who]) || EN_VOICE;
 const KOKORO = path.join(process.env.HOME, "ai-models", "kokoro", "bin", "python");
 const VIENEU_PY = path.join(process.env.HOME, "ai-models", "vieneu", "bin", "python");
-const viVoice = (who) => (who && VIENEU[who]) || VIENEU[""];
+const viEntry = (who) => [(who && VIENEU[who]) || VIENEU[""]].flat();
+const viVoice = (who) => viEntry(who)[0];
 
 const args = process.argv.slice(3);
 const useSay = args.includes("say");
@@ -115,7 +117,9 @@ function speak(who, text, file, label, j) {
     execFileSync("sleep", ["45"]);
   }
   // sped up here, not at the voice service: the saved recording stays reusable and a change of pace needs no network
-  if (TEMPO === 1) fs.copyFileSync(saved, file); else ff(["-i", saved, "-af", `atempo=${TEMPO}`, file]);
+  const [, shift = 1, pace = 1] = VIENEU ? viEntry(who) : [];
+  const filters = [...(shift === 1 ? [] : [`aresample=48000,asetrate=${48000 * shift},aresample=48000`]), ...(TEMPO * pace === 1 ? [] : [`atempo=${TEMPO * pace}`])];
+  if (filters.length) ff(["-i", saved, "-af", filters.join(","), file]); else fs.copyFileSync(saved, file);
 }
 
 fs.rmSync(out, { recursive: true, force: true });

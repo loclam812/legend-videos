@@ -73,6 +73,8 @@ their mean is a win, less than 5 either way is a draw (keep the camera and the l
 
 Scheduled 2026-12-24 for 27/12 10:00: YouTube 0ozlj6zfU3I. The first long video of Truyện Giấy. Thumbnail: `mot-ngay-quan-net-giay/xuat/thumb.jpg`:
 the boy close, his father behind him, "NÓ CHỜ AI?". No #shorts in the title.
+On 2026-12-29 16:40, at 56 views, 2.2K impressions, 1.4 % click-through and 3:54 average view, the title became "Bố nghỉ việc một tháng rồi, mà
+sáng nào cũng mặc đồ đi làm" and the thumbnail `xuat/bia-2.jpg` ("BỐ NÓI BỐ ĐI LÀM", dark, father and son); the title below is the first one.
 
     Series:  Chuyện quán net chú Ba
     Title:   Thằng bé ngồi quán net cả ngày mà không chạm vào bàn phím | Một ngày ở quán net năm 2008

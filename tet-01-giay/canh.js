@@ -65,6 +65,11 @@ function letter(x, y, w, rot, { back = 0, n = 0, alpha = 1 } = {}) {
     scrawl(-w * 0.08, h * 0.12, w * 0.48, n + 9); scrawl(-w * 0.02, h * 0.24, w * 0.4, n + 13);
     out.fillStyle = "#b8655a"; out.fillRect(w * 0.29, -h * 0.4, w * 0.14, h * 0.3); out.strokeRect(w * 0.29, -h * 0.4, w * 0.14, h * 0.3);
     out.globalAlpha = 0.5 * alpha; for (const r of [0.075, 0.055]) { out.beginPath(); out.arc(w * 0.27, -h * 0.17, w * r, 0, 7); out.stroke(); }
+    // a red stamp too faint and small to read here; episode 3 reads it: "KHÔNG CÓ NGƯỜI NHẬN"
+    out.save(); out.globalAlpha = 0.6 * alpha; out.translate(-w * 0.25, h * 0.16); out.rotate(-0.16 + 0.05 * (n % 3)); out.strokeStyle = "#c2232c";
+    out.lineWidth = w * 0.009; out.strokeRect(-w * 0.2, -h * 0.15, w * 0.4, h * 0.3);
+    out.lineWidth = w * 0.02; for (const [dy, half] of [[-0.06, 0.13], [0.055, 0.16]]) { out.setLineDash([w * 0.022, w * 0.03]); out.beginPath(); out.moveTo(-w * half, h * dy); out.lineTo(w * half, h * dy); out.stroke(); }
+    out.restore();
   }
   out.restore();
   out.lineWidth = w * 0.008; out.strokeRect(-w / 2, -h / 2, w, h);

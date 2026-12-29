@@ -151,9 +151,9 @@ Same format (who the two boys are said at 0 s). Recut and scheduled 2026-12-26 f
     Caption: Tuấn nói nó phải lấy giải nhất giải đấu server, dù mới tập được một tuần. Mà chỉ người thắng phải xưng tên thật. Tôi hỏi nó cần giải nhất để làm gì, nó bảo không phải việc của tôi. Đêm đó, tôi trả lời HotGirl bằng một cái tên trong danh sách. Rồi nó chạy về, bỏ quên cái cặp, trong cặp có một tấm thẻ của bệnh viện. Bạn đoán vì sao nó phải thắng? #audition #gamenhay #quannet #tuoitho #vodoi
     Pinned:  Tập 18 "Nhà Tuấn" sắp ra. Theo dõi playlist Vô Đối.
 
-## vo-doi-18-giay.mp4 (38 s)
+## vo-doi-18-giay.mp4 (36 s)
 
-Same format (whose house it is said at 0 s). Recut and scheduled 2026-12-26 for 28/12 19:00: YouTube shorts/tWxUjreFosQ, Facebook reel. The first cut (shorts/nZdN27Vq2Mk and its reel) was deleted from both sites the same day.
+Same format (whose house it is said at 0 s). Recut and scheduled 2026-12-26 for 28/12 19:00: YouTube shorts/tWxUjreFosQ, Facebook reel. The first cut (shorts/nZdN27Vq2Mk and its reel) was deleted from both sites the same day. YouTube stopped showing that recut (92 views in 21 hours, 35 % stayed, no restriction), so a third cut was scheduled 2026-12-29 for 30/12 12:00: YouTube shorts/6HghUZVEVb8, Facebook reel; tWxUjreFosQ was set to private. Facebook keeps the reel of 28/12.
 
     Title:   Tôi mang cặp đến nhà kẻ bắt nạt, và thấy xấp viện phí | Tập 18 #shorts
     Caption: Tôi mang cái cặp Tuấn bỏ quên đến nhà nó. "Ai cho mày đến đây?" Trên bàn là một xấp phiếu viện phí, tờ nào cũng đóng dấu còn nợ. Điện thoại reo: "Dạ... con vào viện ngay." Giờ tôi mới hiểu nó cần giải nhất để làm gì. Tôi chưa tha thứ cho nó, nhưng tối đó tôi dạy nó thêm một tiếng. Nếu là bạn, bạn có giúp không? #audition #gamenhay #quannet #tuoitho #vodoi

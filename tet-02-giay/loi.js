@@ -1,7 +1,7 @@
 // "Tết này ba có về không?", episode 2, "Nội đọc rồi" (2026-12-28): the 21st of the last lunar month before Tết 2000. The
 // outline is in .superpowers/specs/2026-12-27-tet-nay-ba-co-ve-khong.md. Na asks Nội why the letters are unopened; Nội
 // says she has read them and, cornered by the child's face, promises that their father is coming home. Nothing here may
-// hint that she cannot read: that is episode 3. Fiction.
+// hint that the letters are her own, returned by the post: that is episode 3. Fiction.
 const TEMPO = 1;
 const MUSIC = "night";
 const SUBS = true;

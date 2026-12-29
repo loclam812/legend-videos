@@ -2,8 +2,8 @@
 // the 20th to the 29th of the last month before Tết 2000, to be posted on the same lunar days before Tết 2027 (both
 // months have 29 days, so neither year has a "ba mươi Tết"; the last episodes turn on that). The outline is in
 // .superpowers/specs/2026-12-27-tet-nay-ba-co-ve-khong.md. Na (6) sees Nội hide a letter from their father; Nội says there
-// was none; at night Thảo finds seven under the pillow, all unopened, and Nội is awake. Why (she cannot read and is
-// ashamed of it) comes in episode 3 and must not be hinted at here. Thảo tells it as a grown woman. Fiction.
+// was none; at night Thảo finds seven under the pillow, all unopened, and Nội is awake. Why (they are
+// her own, returned by the post) comes in episode 3 and must not be hinted at here beyond a faint red stamp. Thảo tells it as a grown woman. Fiction.
 const TEMPO = 1;
 const MUSIC = "night";
 const SUBS = true;

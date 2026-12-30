@@ -32,10 +32,10 @@ Everything you say to the user is Vietnamese. The only argument is `tiep`.
 4. **Music.** `music=on` → `node giay/nhac.js <folder>`; `music=off` →
    `node giay/nhac.js <folder> off`. Needs the fresh `durs.json` from step 3.
 
-5. **Sheet + pause.** `set -a; . ./.env; set +a; node giay/quay.js <folder> sheet`
+5. **Sheet + pause.** `export PLAYWRIGHT_PATH=~/ai-models/playwright/node_modules/playwright; node giay/quay.js <folder> sheet`
    (needs `PLAYWRIGHT_PATH`; if Playwright reports a missing executable, relay the
    CLAUDE.md remedy: reinstall its Chromium build in `~/Library/Caches/ms-playwright`
-   or put `CHROME=<path>` in `.env`). `Read` `xuat/kiem.jpg` and describe it in
+   or run with `CHROME=<path>`). `Read` `xuat/kiem.jpg` and describe it in
    Vietnamese — the sheet is 12 columns per row (6 for a wide story), 3 cells per shot
    in order: shot n owns cells 3n−2, 3n−1, 3n; crop a suspect cell with ffmpeg and
    inspect it before judging. BEFORE pausing, save `content.json` with
@@ -43,7 +43,7 @@ Everything you say to the user is Vietnamese. The only argument is `tiep`.
    if the session dies. Then show the sheet and WAIT for the user's go. On a reject:
    fix `canh.js`, re-sheet, show it again. Nothing is recorded yet.
 
-6. **Record.** On the go (or a valid `tiep`): `node giay/quay.js <folder>` — alone,
+6. **Record.** On the go (or a valid `tiep`): `node giay/quay.js <folder>`, with the `PLAYWRIGHT_PATH` of step 5 — alone,
    nothing else heavy meanwhile (24 GB machine, it swaps). It writes
    `<folder>/<folder>.mp4` and `.srt`.
 

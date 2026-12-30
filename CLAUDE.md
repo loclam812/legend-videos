@@ -147,7 +147,7 @@ A paper-cut story folder holds three files and `anh/`; the engine is shared in `
 Build a story from the repo root, in this order:
 
 ```bash
-set -a; . ./.env; set +a
+export PLAYWRIGHT_PATH=~/ai-models/playwright/node_modules/playwright
 node giay/sinh.js <story-folder> all     # the layers that are missing; <name>:<seed> redoes one
 node doc.js <story-folder>               # narration into xuat/tieng and xuat/durs.json
 node giay/nhac.js <story-folder> [off]   # xuat/am.m4a: narration over the music, or narration only with "off"
@@ -176,9 +176,9 @@ node giay/quay.js <story-folder>         # <story-folder>/<story-folder>.mp4 and
   The root `nhac.js` restarts a random melody at every mood change, which sounds harsh in a cut of
   short shots, and the user disliked it.
 - `giay/quay.js` steps the page frame by frame (`window.renderAt(seconds)`), so no frame is dropped.
-  `.env` needs `PLAYWRIGHT_PATH`. When Playwright reports `Executable doesn't exist`, its own
-  Chromium build is gone from `~/Library/Caches/ms-playwright`: reinstall it, or put
-  `CHROME=<path to another chrome-headless-shell>` in `.env`. Every recorder in the repo reads it.
+  It needs `PLAYWRIGHT_PATH` in the environment (see Setup). When Playwright reports `Executable doesn't exist`, its own
+  Chromium build is gone from `~/Library/Caches/ms-playwright`: reinstall it, or run with
+  `CHROME=<path to another chrome-headless-shell>`. Every recorder in the repo reads it.
 - What the model gets wrong, so check for it: a sky plate often comes back as a sheet of paper with a
   pale border (draw it enlarged, see `back` in `300-trieu-nam-giay/canh.js`, or draw it by code, as
   `space` does); slim standing puppets are much taller than wide ones at the same width; an animal
@@ -225,9 +225,10 @@ cheap facts (file, size, mtime): exit 0 all pass, 1 something off, 2 `anh.js` br
 ## Setup
 
 Needs `node`, `ffmpeg`, Playwright with a Chromium build, and `edge-tts` in a venv at the repo root
-(`.venv/bin/edge-tts`, from `pip install edge-tts`). Playwright is not installed in this repo: `.env` at
-the repo root (ignored by git) holds `PLAYWRIGHT_PATH=<path-to>/node_modules/playwright` and, when needed,
-`CHROME`.
+(`.venv/bin/edge-tts`, from `pip install edge-tts`). Playwright 1.65.2 is
+installed outside the repo in `~/ai-models/playwright` (2026-12-30; `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install
+playwright@1.65.2` in that folder). Pass `PLAYWRIGHT_PATH` in the command. Do not read, source or edit `.env`: the user asked
+for that on 2026-12-30 and gives a value when one is needed.
 
 English narration needs Kokoro-82M (code and weights Apache 2.0) in a Python 3.12 venv outside the repo:
 `uv venv ~/ai-models/kokoro --python 3.12`, then `uv pip install kokoro==0.9.4 soundfile` and the spaCy

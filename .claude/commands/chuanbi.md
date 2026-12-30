@@ -60,7 +60,7 @@ consent first). Everything you say to the user is Vietnamese. No arguments.
    consent — generation takes 20–40 s per layer on an idle machine, minutes on a busy
    one, and the machine is slow meanwhile. On "no", stop after the report; `status`
    stays un-prepared. On "yes":
-   `set -a; . ./.env; set +a; node giay/sinh.js <folder> all` — as the ONLY heavy
+   `node giay/sinh.js <folder> all` — as the ONLY heavy
    job meanwhile (the machine has 24 GB and swaps).
 
 7. **Finish.** `node giay/soat.js <folder>`; if layers are still missing (generation

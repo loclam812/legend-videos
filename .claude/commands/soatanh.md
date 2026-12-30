@@ -12,7 +12,7 @@ Everything you say to the user is Vietnamese. No arguments.
    refuse: "chưa chuẩn bị ảnh, chạy /chuanbi trước". Never infer state from disk.
 
 2. **Programmatic pre-pass.** From the repo root run
-   `node giay/soat.js <folder> --json` (needs no `.env`): per layer it reports
+   `node giay/soat.js <folder> --json`: per layer it reports
    `exists`, `actual` vs `expected` pixel size, and `mtime`. Exit 2 means `anh.js`
    itself is broken — fix that first (it is a code error, not an image problem).
 
@@ -40,7 +40,7 @@ Everything you say to the user is Vietnamese. No arguments.
    `status.step = "soatanh"`, `updatedAt` (read it back, change only these fields).
 
 6. **Offer regeneration.** For each failed layer, offer
-   `set -a; . ./.env; set +a; node giay/sinh.js <folder> <name>:<seed + 1>` — one at
+   `node giay/sinh.js <folder> <name>:<seed + 1>` — one at
    a time, as the only heavy job. After each regeneration: rerun
    `node giay/soat.js <folder> --json`, visually re-Read just that file, update its
    `status.images` entry and `checkedAt`. Iterate until the user stops or all pass.

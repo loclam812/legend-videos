@@ -27,6 +27,10 @@ Pinned comments, 2026-12-26 (YouTube's advanced features read "Đã bật" that 
 channel, in place of each episode's `Pinned` line below: "Mới xem lần đầu? Xem từ Tập 1 ở đây: https://youtube.com/shorts/35FizKxWxTY" and
 "Cả series Vô Đối theo thứ tự: https://www.youtube.com/playlist?list=PLTJfcuaaEyUw" (episode 1 has the second line only).
 
+Related videos, 2026-12-30 (the user's choice): each public episode points at the next one, 1 to 13, 17 and 18, because links in Shorts
+comments cannot be tapped; 14, 15 and 16 keep pointing at the long video 0ozlj6zfU3I. The picker lists only public videos, so
+episode 19 on has to be set once the next one is out.
+
 Every description ends with:
 
     Truyện hư cấu, thế giới game do kênh tự thiết kế, không dùng hình ảnh hay nhạc của game thật. Hình giấy tạo bằng mô hình AI chạy trên máy (FLUX.2 klein) và chuyển động bằng code; giọng đọc là giọng tổng hợp (VieNeu-TTS).

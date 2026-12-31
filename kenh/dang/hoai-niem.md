@@ -69,6 +69,30 @@ their mean is a win, less than 5 either way is a draw (keep the camera and the l
     Title:   Đêm nào chú Ba cũng tắt máy của đúng một thằng | Chuyện quán net #shorts
     Caption: Thằng Sang lớp mười, mê Đột Kích, đi kể khắp quán: chú Ba là ông chủ khó nhất thị trấn. Cho đến cái đêm chú Ba đi ăn cưới, không ai tắt máy nó. Hồi đó có ai canh giờ về cho bạn không? #quannet #chuyenquannet #dotkich #hoainiem #9x
 
+## quan-net-05-giay.mp4 (61 s)
+
+Built 2026-12-31, not scheduled. Proposed slot: 11/1 12:00.
+
+    Series:  Chuyện quán net chú Ba
+    Title:   Ông bố cầm roi ra quán net, rồi ngồi xuống chơi | Chuyện quán net #shorts
+    Caption: Thằng Đạt trốn dưới gầm bàn. Bố nó ngồi chờ, đúng máy nó, đúng ván Đột Kích đang đánh dở. Bảy lần chết sau, dưới gầm bàn có tiếng nói nhỏ. Hồi đó bố mẹ bạn ra quán tìm bạn thế nào? #quannet #chuyenquannet #dotkich #hoainiem #9x
+
+## quan-net-06-giay.mp4 (65 s)
+
+Built 2026-12-31, not scheduled. Proposed slot: 14/1 12:00.
+
+    Series:  Chuyện quán net chú Ba
+    Title:   Nợ quán net 126 nghìn, mười năm sau mới dám quay lại trả | Chuyện quán net #shorts
+    Caption: "Chú ghi sổ cho cháu nhé!" Nợ kín một trang rồi Phát trốn luôn. Mười năm sau nó tìm tới trả, mà trang nợ đã gạch hết từ lâu. Hồi đó bạn có từng ghi sổ ở quán net không? #quannet #chuyenquannet #hoainiem #tuoitho #9x
+
+## quan-net-07-giay.mp4 (70 s)
+
+Built 2026-12-31, not scheduled. Proposed slot: 17/1 12:00.
+
+    Series:  Chuyện quán net chú Ba
+    Title:   Máy này không hỏng. Tờ giấy đó là tôi dán | Chuyện quán net #shorts
+    Caption: Thằng Tí chín tuổi, đi đánh giày, tối nào cũng đứng ngoài cửa quán nhìn vào. Cho chơi miễn phí thì nó không chịu: "Cháu không xin." Thế là máy số mười ba "hỏng" suốt một mùa đông. Hồi đó có ai từng giúp bạn mà giả vờ như không? #quannet #chuyenquannet #hoainiem #tuoitho #9x
+
 ## mot-ngay-quan-net-giay.mp4 (8:16, wide long video, YouTube only)
 
 Scheduled 2026-12-24 for 27/12 10:00: YouTube 0ozlj6zfU3I. The first long video of Truyện Giấy. Thumbnail: `mot-ngay-quan-net-giay/xuat/thumb.jpg`:

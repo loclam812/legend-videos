@@ -5,6 +5,9 @@
 // - Dunkleosteus: Engelman 2023, Diversity (abstract through search on 2026-12-29): lengths of 5 to 10 m were commonly cited without
 //   rigorous analysis; typical adults 3.4 m, the largest known about 4.1 m. No true teeth but bony cutting blades, and an age
 //   of about 360 million years (dunkleosteus-giay-en/loi.js). The gap is about 330 million years: "more than three hundred".
+// Rewritten on 2026-12-31 before release: the retention curves of the first two shorts of this shape fell where the size question was
+// already answered and at the five-second invitation to the long video, so a second question is asked at 0 s and answered last,
+// the sentences are shorter and the invitation is gone (the related-video link stays).
 const LANG = "en";
 const TEMPO = 1.1;
 const MUSIC = "earth";
@@ -12,9 +15,9 @@ const SUBS = true;
 const SFX = "swish";
 const S = (label, mood, hot, ...texts) => ({ label, mood, hot, lines: texts.map((t) => [null, t]) });
 const SHOTS = [
-  S("hook", "battle", ["Megalodon", "Dunkleosteus"], "Megalodon or Dunkleosteus: which one was really bigger?"),
-  S("1", "tense", ["past fifteen meters", "about four"], "Megalodon, and it is not even close: past fifteen meters.", "Dunkleosteus was often said to reach ten. A 2023 study says the biggest known were only about four."),
-  S("2", "battle", ["rows of teeth", "blades of bone"], "Megalodon bit with rows of teeth.", "Dunkleosteus had no real teeth at all, just blades of bone."),
-  S("3", "wonder", ["never met", "three hundred million years"], "And they never met. Dunkleosteus lived more than three hundred million years before the first Megalodon."),
-  S("kết", "bright", ["full video"], "So, teeth or blades: which bite wins? Nineteen more giants line up in the full video."),
+  S("hook", "battle", ["Megalodon", "Dunkleosteus", "ever meet"], "Megalodon or Dunkleosteus: which was bigger, and did they ever meet?"),
+  S("1", "tense", ["past fifteen meters", "about four"], "Megalodon, easily: past fifteen meters.", "Dunkleosteus was often said to reach ten. A 2023 study says the biggest were only about four."),
+  S("2", "battle", ["rows of teeth", "blades of bone"], "But look at the bite. Megalodon had rows of teeth.", "Dunkleosteus had no real teeth at all, just blades of bone."),
+  S("3", "wonder", ["Never", "three hundred million years"], "So did they ever meet? Never. More than three hundred million years lie between them."),
+  S("kết", "bright", ["which bite wins"], "Teeth or blades: which bite wins?"),
 ];

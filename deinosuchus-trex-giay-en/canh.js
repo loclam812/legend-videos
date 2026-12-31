@@ -56,6 +56,7 @@ const SCENES = [
       deino(560 - 12 * ts, 1270 + step(ts, 2), 72);
     });
     tag("WHICH WAS BIGGER?", 110, 130, -0.02, 1, 72);
+    tag("DID THEY EVER FIGHT?", 90, 1620, 0.015, 1, 72);
   } },
   { shots: ["1"], draw(ts, i, u, line, v) {
     back(ts, 11);
@@ -63,12 +64,12 @@ const SCENES = [
     shelf(770); shelf(1180);
     rex(x0 + (REX * s) / 2, 770, s);
     deino(x0 + (DEINO * s) / 2, 1180, s);
-    measure(x0, x0 + REX * s, 825, sm(1.2, 2.6, ts));
+    measure(x0, x0 + REX * s, 825, sm(0.8, 2, ts));
     measure(x0, x0 + OLD * s, 1240, sm(0.6, 2, second), 1);
-    measure(x0, x0 + DEINO * s, 1290, sm(3.2, 4.4, second));
-    tag("T. REX (SUE): ~12 M", 150, 130, -0.02, pop(1.6, ts), 66);
+    measure(x0, x0 + DEINO * s, 1290, sm(2.8, 3.8, second));
+    tag("T. REX (SUE): ~12 M", 150, 130, -0.02, pop(1.2, ts), 66);
     tag("OLD CLAIM: UP TO 12 M", 300, 900, 0.015, pop(1.2, second), 54);
-    tag("2025 STUDY: ~8 M", 130, 1620, -0.015, pop(3.6, second), 72);
+    tag("2025 STUDY: ~8 M", 130, 1620, -0.015, pop(3.2, second), 72);
   } },
   { shots: ["2"], draw(ts, i, u, line, v) {
     back(ts, 7);
@@ -80,16 +81,16 @@ const SCENES = [
     } else {
       view(540, 900, 1 + 0.03 * k, () => bone(540, 850, -0.12, k * 3));
       tag("TOOTH MARKS", 210, 420, -0.02, pop(0.5, k), 84);
-      tag("HUNTER OR SCAVENGER?", 80, 1620, 0.015, pop(2.2, k), 62);
+      tag("HUNTER OR SCAVENGER?", 80, 1620, 0.015, pop(1.1, k), 62);
     }
   } },
   { shots: ["3"], draw(ts) {
     half("pl-dam", 0, 760, ts, () => deino(560 - 14 * ts, 700 + step(ts), 90));
     half("pl-rung-thua", 760, 1920, ts, () => rex(520 + 14 * ts, 1290 + step(ts, 1), 52, { flip: 1 }));
     out.save(); out.fillStyle = "#fbf3df"; out.shadowColor = "rgba(40,20,10,.6)"; out.shadowBlur = 20; out.fillRect(-20, 746, 1120, 28); out.restore();
-    tag("GONE ~75 MILLION YEARS AGO", 24, 160, -0.02, pop(3.4, ts), 56);
+    tag("GONE ~75 MILLION YEARS AGO", 24, 160, -0.02, pop(2.8, ts), 56);
     tag("THEY NEVER MET", 170, 760, -0.015, pop(1.8, ts), 72);
-    tag("FROM ~68 MILLION YEARS AGO", 50, 1620, 0.015, pop(5, ts), 56);
+    tag("FROM ~68 MILLION YEARS AGO", 50, 1620, 0.015, pop(3.8, ts), 56);
   } },
   { shots: ["kết"], draw(ts) {
     back(ts, 6);

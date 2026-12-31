@@ -3,13 +3,18 @@
 Built on 2026-12-29 for Into Deep Time, because the user did not want a gap after the two Megalodon Shorts of `megalodon-vs.md`.
 Figures and sources are in the header of each folder's `loi.js`. Related video for both: the size comparison (ApqcTkX4_no).
 
+Both were recut on 2026-12-31. Retention of the first two Shorts of this shape (34 and 48 engaged views, so a hint, not proof):
+Megalodon vs Mosasaurus fell from 72 % to 44 % at 13 to 17 s, once the size question was answered, and from 47 % to 16 % during the
+invitation to the long video; Spinosaurus vs T. rex fell from 102 % to 60 % at 4 to 11 s and from 46 % to 25 % at the end. So the recuts
+ask a second question at 0 s, answer it in the last scene but one, and drop the spoken invitation.
+
 ## 1. deinosuchus-trex-giay-en.mp4
 
-Scheduled 2026-12-29 for 02/01 19:00 GMT+7: YouTube shorts/PyqtzJjbpWc.
+Recut and scheduled 2026-12-31 for 02/01 19:00 GMT+7: YouTube shorts/ptdpuuurJqQ. It replaces PyqtzJjbpWc, deleted unreleased.
 
 Title:
 
-    Deinosuchus vs T. rex: Which Was Really Bigger? #shorts
+    Deinosuchus vs T. rex: Which Was Bigger, and Did They Ever Fight? #shorts
 
 Description:
 
@@ -23,11 +28,11 @@ Description:
 
 ## 2. megalodon-dunkleosteus-giay-en.mp4
 
-Scheduled 2026-12-29 for 04/01 19:00 GMT+7: YouTube shorts/XOk2wI3R_kE.
+Recut and scheduled 2026-12-31 for 04/01 19:00 GMT+7: YouTube shorts/Ld_EjOZI6qM. It replaces XOk2wI3R_kE, deleted unreleased.
 
 Title:
 
-    Megalodon vs Dunkleosteus: Which Was Really Bigger? #shorts
+    Megalodon vs Dunkleosteus: Which Was Bigger, and Did They Ever Meet? #shorts
 
 Description:
 

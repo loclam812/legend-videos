@@ -38,16 +38,17 @@ const SCENES = [
       dunk(640 - 12 * ts, 1190, 62, ts + 2);
     });
     tag("WHICH WAS BIGGER?", 110, 130, -0.02, 1, 72);
+    tag("DID THEY EVER MEET?", 100, 1620, 0.015, 1, 72);
   } },
   { shots: ["1"], draw(ts, i, u, line, v) {
     back(ts, 9); bubbles(ts);
     const s = 60, x0 = 75, second = line >= 1 ? v : -1;
     meg(x0 + (MEG * s) / 2, 680, s, ts);
     dunk(x0 + (DUNK * s) / 2, 1120, s, ts + 2);
-    measure(x0, x0 + MEG * s, 745, sm(1.6, 3, ts));
+    measure(x0, x0 + MEG * s, 745, sm(0.8, 2, ts));
     measure(x0, x0 + OLD * s, 1185, sm(0.6, 2, second), 1);
     measure(x0, x0 + DUNK * s, 1250, sm(3.4, 4.4, second));
-    tag("MEGALODON: 15+ M", 150, 130, -0.02, pop(2, ts), 70);
+    tag("MEGALODON: 15+ M", 150, 130, -0.02, pop(1.2, ts), 70);
     tag("OLD CLAIM: 10 M", 400, 920, 0.015, pop(1.2, second), 58);
     tag("2023 STUDY: ~4 M", 130, 1620, -0.015, pop(3.8, second), 72);
   } },
@@ -56,16 +57,16 @@ const SCENES = [
     half(0, 760, ts, () => meg(130 + 10 * ts, 760, 90, ts));
     half(760, 1920, ts, () => dunk(1010 - 10 * ts, 1420, 370, ts + 2));
     divider();
-    tag("ROWS OF TEETH", 60, 110, -0.02, pop(0.6, ts), 72);
+    tag("ROWS OF TEETH", 60, 110, -0.02, pop(1.6, ts), 72);
     tag("BLADES OF BONE", 110, 1620, 0.015, pop(1.2, second), 76);
   } },
   { shots: ["3"], draw(ts) {
     half(0, 760, ts, () => dunk(560 - 14 * ts, 600, 100, ts + 2));
     half(760, 1920, ts, () => meg(520 + 14 * ts, 1290, 60, ts));
     divider();
-    tag("~360 MILLION YEARS AGO", 90, 160, -0.02, pop(1.6, ts), 60);
-    tag("300+ MILLION YEARS APART", 50, 760, -0.015, pop(3, ts), 60);
-    tag("MEGALODON CAME LATER", 90, 1620, 0.02, pop(4.6, ts), 62);
+    tag("~360 MILLION YEARS AGO", 90, 160, -0.02, pop(1, ts), 60);
+    tag("300+ MILLION YEARS APART", 50, 760, -0.015, pop(2.2, ts), 60);
+    tag("MEGALODON CAME LATER", 90, 1620, 0.02, pop(3.6, ts), 62);
   } },
   { shots: ["kết"], draw(ts) {
     back(ts, 6); rays(540, 0, ts); bubbles(ts);

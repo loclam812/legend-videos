@@ -24,11 +24,11 @@ Description:
 
 ## 2. megalodon-livyatan-giay-en.mp4
 
-Scheduled 2026-12-28 for 31/12 19:00 GMT+7: YouTube shorts/-RumaqYQ2AI.
+Scheduled 2026-12-28 for 31/12 19:00 GMT+7: YouTube shorts/-RumaqYQ2AI. Retitled on 2026-12-31, before release (was "Megalodon vs Livyatan: Who Had the Bigger Teeth?").
 
 Title:
 
-    Megalodon vs Livyatan: Who Had the Bigger Teeth? #shorts
+    Megalodon vs Livyatan Size Comparison: Who Had the Bigger Teeth? #shorts
 
 Description:
 

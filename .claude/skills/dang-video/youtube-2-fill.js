@@ -27,10 +27,10 @@ async (page) => {
     await page.evaluate(() => sessionStorage.removeItem('dang-filled'));
     for (let i = 0; i < 120; i++) {
       label = await page.evaluate(() => (document.querySelector('ytcp-video-upload-progress .progress-label') || {}).textContent || '');
-      if (/hoàn tất|xử lý|complete|processing/i.test(label)) break;
+      if (/hoàn tất|xử lý|kiểm tra xong|complete|processing/i.test(label)) break;
       await pause(2000);
     }
-    if (!/hoàn tất|xử lý|complete|processing/i.test(label)) throw new Error(`the upload is not through ("${label.trim()}"): run this step again`);
+    if (!/hoàn tất|xử lý|kiểm tra xong|complete|processing/i.test(label)) throw new Error(`the upload is not through ("${label.trim()}"): run this step again`);
 
     await page.locator('#title-textarea #textbox').fill(job.title, { force: true });
     await pause(500);
